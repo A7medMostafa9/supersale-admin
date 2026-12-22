@@ -60,7 +60,12 @@
     <div class="who" id="who">—</div>
   </div>
 
-  <div class="login" id="login">
+  <div class="login" id="boot">
+    <h3 style="font-size:16px">جاري التحقق…</h3>
+    <p class="muted" style="margin-top:6px">بنتأكد من التوكن المحفوظ، لحظة واحدة.</p>
+  </div>
+
+  <div class="login" id="login" style="display:none">
     <h3 style="font-size:16px">دخول الأدمن</h3>
     <p class="muted" style="margin-top:6px">اكتب توكن الأدمن اللي طلع من setupAdminToken في سكربت جوجل.</p>
     <input id="token" type="password" placeholder="توكن الأدمن">
@@ -88,6 +93,8 @@
     if (!value) return;
     TOKEN = value;
     localStorage.setItem('mixora.adminToken', value);
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('boot').style.display = 'block';
     load();
   }
 
@@ -172,6 +179,7 @@
     var runner = api();
     if (!runner) return;
     runner.withSuccessHandler(function (res) {
+      document.getElementById('boot').style.display = 'none';
       if (!res || !res.ok) {
         document.getElementById('loginErr').textContent = 'التوكن مش صح';
         document.getElementById('login').style.display = 'block';
@@ -187,6 +195,8 @@
       var rb2 = document.getElementById('retryBtn'); if (rb2) rb2.style.display = 'none';
       render();
     }).withFailureHandler(function (err) {
+      document.getElementById('boot').style.display = 'none';
+      document.getElementById('login').style.display = 'block';
       document.getElementById('loginErr').textContent = 'مش قادر أوصل للسيرفر — ' + String(err);
       var rb = document.getElementById('retryBtn'); if (rb) rb.style.display = 'block';
     }).adminList(TOKEN);
@@ -248,7 +258,13 @@
     }).adminAction(TOKEN, STATE.tab, code, action);
   }
 
-  if (TOKEN) load(); else document.getElementById('login').style.display = 'block';
+  if (TOKEN) {
+    load();
+  } else {
+    document.getElementById('boot').style.display = 'none';
+    document.getElementById('login').style.display = 'block';
+  }
 </script>
 </body>
 </html>
+
