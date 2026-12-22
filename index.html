@@ -36,6 +36,11 @@
     button.no{background:rgba(255,122,102,.13);border-color:rgba(255,122,102,.4);color:#ff9d8f}
     button:disabled{opacity:.5;cursor:default}
     .muted{color:#7fa9b9;font-size:11.5px}
+    .gen{background:#0b2431;border:1px solid #17465a;border-radius:16px;padding:16px;margin-top:16px}
+    .grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .gfield{height:42px;border-radius:10px;border:1px solid #17465a;background:#08202b;color:#e8f6fb;padding:0 10px;font-family:inherit;font-size:13px;min-width:170px;flex:1 1 170px}
+    .codebig{font-size:20px;letter-spacing:3px;font-weight:700;color:#37c2a8;background:#08202b;border:1px dashed #1f9d8b;border-radius:12px;padding:14px;text-align:center;word-break:break-all}
+    .gitem{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #123243;padding:7px 0;font-size:12px}
     .boot-card{max-width:420px;margin:60px auto;background:#0b2431;border:1px solid #17465a;border-radius:16px;padding:30px 20px;text-align:center}
     .boot-logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#1f9d8b,#0f6f7a);color:#fff;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;letter-spacing:1px;box-shadow:0 8px 20px rgba(31,157,139,.25)}
     .boot-title{font-size:20px;font-weight:700;color:#e8f6fb;line-height:1.5}
@@ -88,11 +93,39 @@
 
   <div class="wrap" id="app" style="display:none">
     <div class="tabs" id="tabs"></div>
+    <div style="margin:0 0 10px"><input id="flt" placeholder="فلترة بالاسم أو المنشأة أو التليفون أو كود الجهاز" oninput="render()" style="width:100%;height:40px"></div>
     <div class="stats" id="stats"></div>
     <table>
-      <thead><tr><th>الجهاز</th><th>كود الجهاز</th><th>الحالة</th><th>آخر اتصال</th><th></th></tr></thead>
+      <thead><tr><th>المنشأة</th><th>صاحب المكان</th><th>التليفون</th><th>الجهاز</th><th>كود الجهاز</th><th>الحالة</th><th>آخر اتصال</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
+    <div class="gen" id="gen">
+      <h3 style="font-size:15px;margin-bottom:8px">مولّد أكواد التفعيل</h3>
+      <div class="grow">
+        <select id="gprog" class="gfield">
+          <option value="super-sale-desktop">Super Sale — ديسكتوب</option>
+          <option value="mixora-clients">Mixora Clients — موبايل</option>
+        </select>
+        <input id="gdev" class="gfield" placeholder="كود الجهاز (مثال: SS-XXXX-XXXX-XXXX)" style="text-transform:uppercase" oninput="genHint()">
+        <select id="gdays" class="gfield" onchange="var c=document.getElementById('gcustom');c.style.display=(this.value==='-1')?'inline-block':'none';">
+          <option value="30">30 يوم</option>
+          <option value="90">90 يوم</option>
+          <option value="365" selected>سنة</option>
+          <option value="0">دائم</option>
+          <option value="-1">مدة مخصصة…</option>
+        </select>
+        <input id="gcustom" class="gfield" type="number" min="1" max="3650" placeholder="أيام" style="display:none">
+        <button class="btn-primary" onclick="genCode()" style="height:42px">توليد الكود</button>
+      </div>
+      <p class="muted" id="ghint" style="font-size:12px;margin:6px 0 0"></p>
+      <div id="gout" style="display:none;margin-top:10px">
+        <div class="codebig" id="gcode" dir="ltr"></div>
+        <button class="btn" onclick="copyCode()" style="margin-top:8px">نسخ الكود</button>
+        <span class="muted" id="gmeta" style="font-size:12px;margin-right:8px"></span>
+      </div>
+      <div id="glog" style="margin-top:14px"></div>
+    </div>
+
     <p class="muted" style="margin-top:12px">القفل التلقائي بعد 14 يوم من غير اتصال · الصفحة بتفتح من الموبايل والكمبيوتر على نفس البيانات.</p>
   </div>
 
@@ -182,6 +215,62 @@
     };
   }
 
+  function genHint() {
+    var v = (document.getElementById('gdev').value || '').trim().toUpperCase();
+    var hint = document.getElementById('ghint');
+    if (!v) { hint.textContent = ''; return; }
+    var known = STATE.devices.filter(function (d) { return (d.deviceCode || '').toUpperCase() === v; })[0];
+    hint.textContent = known ? ('الجهاز موجود: ' + (known.deviceName || 'بدون اسم') + ' — ' + known.status) : 'الجهاز مش مسجل في القايمة (هيشتغل برضه لو الكود صح).';
+  }
+  function genCode() {
+    var prog = document.getElementById('gprog').value;
+    var dev = (document.getElementById('gdev').value || '').trim().toUpperCase();
+    var days = document.getElementById('gdays').value;
+    if (days === '-1') days = (document.getElementById('gcustom').value || '0');
+    if (!dev) { alert('اكتب كود الجهاز'); return; }
+    var url = API_URL + (API_URL.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now()
+      + '&action=adminCode&token=' + encodeURIComponent(TOKEN)
+      + '&program=' + encodeURIComponent(prog) + '&deviceCode=' + encodeURIComponent(dev) + '&days=' + encodeURIComponent(days);
+    var out = document.getElementById('gout');
+    out.style.display = 'block';
+    document.getElementById('gcode').textContent = '…';
+    document.getElementById('gmeta').textContent = '';
+    fetch(url, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var d;
+      try { d = JSON.parse(t); } catch (e) { document.getElementById('gcode').textContent = 'رد غير مفهوم'; return; }
+      if (!d.ok) { document.getElementById('gcode').textContent = 'مش قادر أولّد: ' + (d.error || ''); return; }
+      document.getElementById('gcode').textContent = d.activationCode;
+      document.getElementById('gmeta').textContent = (d.days > 0 ? ('ينتهي ' + d.expires) : 'بدون انتهاء');
+      logCode(prog, dev, d.days, d.activationCode);
+    }).catch(function (e) {
+      document.getElementById('gcode').textContent = 'خطأ شبكة: ' + String(e).slice(0, 60);
+    });
+  }
+  function logCode(prog, dev, days, code) {
+    var url = API_URL + (API_URL.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now()
+      + '&action=adminCodeLog&token=' + encodeURIComponent(TOKEN)
+      + '&program=' + encodeURIComponent(prog) + '&deviceCode=' + encodeURIComponent(dev)
+      + '&days=' + encodeURIComponent(days) + '&code=' + encodeURIComponent(code);
+    fetch(url, { cache: 'no-store' }).then(loadCodes).catch(loadCodes);
+  }
+  function loadCodes() {
+    var url = API_URL + (API_URL.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now() + '&action=adminCodes&token=' + encodeURIComponent(TOKEN);
+    fetch(url, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var d;
+      try { d = JSON.parse(t); } catch (e) { return; }
+      var box = document.getElementById('glog');
+      if (!d.ok || !d.codes || !d.codes.length) { box.innerHTML = '<p class="muted" style="font-size:12px">لسه مفيش أكواد اتولدت.</p>'; return; }
+      box.innerHTML = '<h3 style="font-size:13px;margin-bottom:4px">آخر الأكواد</h3>' + d.codes.map(function (c) {
+        var when = new Date(c.at).toLocaleString('ar-EG');
+        return '<div class="gitem"><span>' + when + ' · ' + (c.program === 'mixora-clients' ? 'Mixora' : 'Super Sale') + ' · ' + c.deviceCode + ' · ' + (c.days > 0 ? c.days + ' يوم' : 'دائم') + '</span>'
+          + '<span class="code" dir="ltr" style="cursor:pointer" onclick="navigator.clipboard.writeText(\'' + c.code + '\')">' + c.code + '</span></div>';
+      }).join('');
+    }).catch(function () {});
+  }
+  function copyCode() {
+    var t = document.getElementById('gcode').textContent;
+    if (t && t.indexOf('-') > 0) { navigator.clipboard.writeText(t); alert('اتنسخ'); }
+  }
   function retry() {
     var rb = document.getElementById('retryBtn'); if (rb) rb.style.display = 'none';
     var e = document.getElementById('loginErr'); if (e) e.textContent = 'بحاول تاني…';
@@ -204,6 +293,7 @@
       document.getElementById('login').style.display = 'none';
       document.getElementById('app').style.display = 'block';
       document.getElementById('who').textContent = 'متصل';
+      loadCodes();
       var rb2 = document.getElementById('retryBtn'); if (rb2) rb2.style.display = 'none';
       render();
     }).withFailureHandler(function (err) {
@@ -221,7 +311,12 @@
       return '<div class="tab' + (STATE.tab === p.key ? ' on' : '') + '" onclick="pick(\'' + p.key + '\')">' + p.name + ' <span style="opacity:.7">(' + count + ')</span></div>';
     }).join('');
 
-    var mine = STATE.devices.filter(function (d) { return d.program === STATE.tab; });
+    var q = ((document.getElementById('flt') || {}).value || '').trim().toLowerCase();
+    var mine = STATE.devices.filter(function (d) {
+      if (d.program !== STATE.tab) return false;
+      if (!q) return true;
+      return [d.deviceName, d.deviceCode, d.company, d.contact, d.phone].join(' ').toLowerCase().indexOf(q) > -1;
+    });
     var pending = mine.filter(function (d) { return d.status === 'pending'; }).length;
     var active = mine.filter(function (d) { return d.status === 'active'; }).length;
     var stopped = mine.filter(function (d) { return d.status === 'stopped' || d.status === 'locked'; }).length;
@@ -229,7 +324,7 @@
       stat(mine.length, 'أجهزة') + stat(pending, 'طلبات معلّقة') + stat(active, 'مفعّل') + stat(stopped, 'موقوف/مقفول');
 
     var rows = document.getElementById('rows');
-    if (!mine.length) { rows.innerHTML = '<tr><td colspan="5" class="empty">لا توجد أجهزة في القسم ده</td></tr>'; return; }
+    if (!mine.length) { rows.innerHTML = '<tr><td colspan="8" class="empty">لا توجد أجهزة في القسم ده</td></tr>'; return; }
     rows.innerHTML = mine.map(function (d) {
       var cls = d.status === 'active' ? 'act' : d.status === 'pending' ? 'pend' : d.status === 'locked' ? 'lock' : 'stop';
       var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : d.status === 'locked' ? 'مقفول (14 يوم)' : 'موقوف';
@@ -238,7 +333,11 @@
         : (d.status === 'active'
           ? btn(d, 'stop', 'إيقاف', 'no')
           : btn(d, 'resume', 'إعادة تشغيل', '') ) + btn(d, 'delete', 'حذف', 'no');
-      return '<tr id="row-' + d.deviceCode + '"><td>' + (d.deviceName || '—') + '</td><td><span class="code">' + d.deviceCode + '</span></td>'
+      return '<tr id="row-' + d.deviceCode + '">'
+        + '<td>' + (d.company || '—') + '</td>'
+        + '<td>' + (d.contact || '—') + '</td>'
+        + '<td dir="ltr">' + (d.phone || '—') + '</td>'
+        + '<td>' + (d.deviceName || '—') + '</td><td><span class="code">' + d.deviceCode + '</span></td>'
         + '<td><span class="chip ' + cls + '">' + label + '</span></td><td class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
         + '<td><div class="btns">' + actions + '</div></td></tr>';
     }).join('');
