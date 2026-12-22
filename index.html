@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>أدمن ميكسورا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Cairo,Arial,sans-serif;background:#06161e;color:#eaf7fb;min-height:100vh;overflow-x:hidden}
+    .top{background:#0b2431;border-bottom:1px solid #17465a;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+    .logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04222e;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .who{font-size:12px;color:#8fc3d4}
+    .wrap{padding:16px;max-width:100%;overflow:hidden}
+    .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+    .tab{padding:10px 16px;border-radius:12px;border:1px solid #17465a;background:#0a2029;color:#9fc9d8;font-size:13px;font-weight:700;cursor:pointer}
+    .tab.on{background:rgba(34,211,238,.14);border-color:#22d3ee;color:#8ff0ff}
+    .stats{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+    .stat{flex:1;min-width:120px;background:#0b2431;border:1px solid #17465a;border-radius:14px;padding:10px 14px}
+    .stat b{display:block;font-size:20px}
+    .stat span{font-size:11.5px;color:#8fc3d4}
+    table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;background:#0a2029;border:1px solid #17465a;border-radius:14px;overflow:hidden}
+    th{font-size:11.5px;color:#8fc3d4;font-weight:700;padding:10px;text-align:right;border-bottom:1px solid #17465a;background:#0b2431}
+    td{padding:12px 10px;font-size:13px;border-bottom:1px solid #12333f;vertical-align:middle;word-break:break-word}
+    tr:last-child td{border-bottom:none}
+    .code{font-weight:700;color:#8ff0ff;letter-spacing:1px;direction:ltr;display:inline-block;font-size:12px}
+    .chip{border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;display:inline-block;white-space:nowrap}
+    .pend{background:rgba(240,165,58,.14);color:#f0a53a;border:1px solid rgba(240,165,58,.4)}
+    .act{background:rgba(62,203,128,.14);color:#3ecb80;border:1px solid rgba(62,203,128,.4)}
+    .stop{background:rgba(255,122,102,.14);color:#ff7a66;border:1px solid rgba(255,122,102,.4)}
+    .lock{background:rgba(160,160,200,.14);color:#b9c6ff;border:1px solid rgba(160,160,200,.4)}
+    .btns{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+    button{font-family:Cairo;font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid #1d4b5e;background:#123846;color:#cfeaf3;cursor:pointer}
+    button.ok{background:rgba(62,203,128,.16);border-color:rgba(62,203,128,.45);color:#7bf0b0}
+    button.no{background:rgba(255,122,102,.13);border-color:rgba(255,122,102,.4);color:#ff9d8f}
+    button:disabled{opacity:.5;cursor:default}
+    .muted{color:#7fa9b9;font-size:11.5px}
+    .login{max-width:420px;margin:60px auto;background:#0b2431;border:1px solid #17465a;border-radius:16px;padding:20px}
+    input{width:100%;height:46px;border-radius:10px;border:1px solid #1d4b5e;background:#08202b;color:#eaf7fb;font-family:Cairo;padding:0 12px;margin:10px 0}
+    .err{color:#ff9d8f;font-size:12px}
+    .empty{padding:26px;text-align:center;color:#8fc3d4}
+    /* الموبايل: الجدول بيتحول كروت — كل جهاز كارت لوحده عشان الأزرار ماتتكسرش. */
+    @media (max-width:640px){
+      table{border:none;background:transparent}
+      thead{display:none}
+      tbody,tr,td{display:block;width:100%}
+      tr{background:#0a2029;border:1px solid #17465a;border-radius:14px;margin-bottom:10px;padding:6px 2px}
+      td{border:none;padding:6px 12px;text-align:right}
+      td:first-child{font-weight:700;font-size:14px}
+      .btns{justify-content:flex-start;margin-top:4px}
+      button{white-space:nowrap;padding:9px 14px}
+      .stat{min-width:calc(50% - 6px)}
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><div class="logo">A</div><div>أدمن ميكسورا<span class="who" style="display:block;font-weight:400">إدارة تفعيل البرامج</span></div></div>
+    <div class="who" id="who">—</div>
+  </div>
+
+  <div class="login" id="login">
+    <h3 style="font-size:16px">دخول الأدمن</h3>
+    <p class="muted" style="margin-top:6px">اكتب توكن الأدمن اللي طلع من setupAdminToken في سكربت جوجل.</p>
+    <input id="token" type="password" placeholder="توكن الأدمن">
+    <button style="width:100%;height:44px" onclick="saveToken()">دخول</button>
+    <p class="err" id="loginErr"></p>
+  </div>
+
+  <div class="wrap" id="app" style="display:none">
+    <div class="tabs" id="tabs"></div>
+    <div class="stats" id="stats"></div>
+    <table>
+      <thead><tr><th>الجهاز</th><th>كود الجهاز</th><th>الحالة</th><th>آخر اتصال</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="muted" style="margin-top:12px">القفل التلقائي بعد 14 يوم من غير اتصال · الصفحة بتفتح من الموبايل والكمبيوتر على نفس البيانات.</p>
+  </div>
+
+<script>
+  var TOKEN = localStorage.getItem('mixora.adminToken') || '';
+  var STATE = { programs: [], devices: [], tab: '' };
+
+  function saveToken() {
+    var value = document.getElementById('token').value.trim();
+    if (!value) return;
+    TOKEN = value;
+    localStorage.setItem('mixora.adminToken', value);
+    load();
+  }
+
+  var API_URL = 'https://script.google.com/macros/s/AKfycbyMeX5H5hEnF3HCdENUMS_Ev97kNckTD9WDda_Au6vv7FpkjybCLe6ESQlwpG6IlZbnKw/exec';
+  function jsonp(params, ok, fail) {
+    var cb = 'ssCb' + Math.floor(Math.random() * 1e9);
+    var s = document.createElement('script');
+    var done = false;
+    var t = setTimeout(function () { finish(); fail('انتهت المهلة — اتأكد من النت'); }, 25000);
+    function finish() { if (done) return; done = true; clearTimeout(t); try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+    window[cb] = function (data) { finish(); ok(data); };
+    s.onerror = function () { finish(); fail('مش قادر أوصل للسيرفر'); };
+    s.src = API_URL + '?callback=' + cb + '&' + params;
+    document.body.appendChild(s);
+  }
+  function api() {
+    var ok = null, fail = null;
+    return {
+      withSuccessHandler: function (f) { ok = f; return this; },
+      withFailureHandler: function (f) { fail = f; return this; },
+      adminList: function (token) { jsonp('action=adminList&token=' + encodeURIComponent(token), ok, fail); },
+      adminAction: function (token, program, code, action) {
+        jsonp('action=adminAction&token=' + encodeURIComponent(token) + '&program=' + encodeURIComponent(program)
+          + '&deviceCode=' + encodeURIComponent(code) + '&do=' + encodeURIComponent(action), ok, fail);
+      }
+    };
+  }
+
+  function load() {
+    var runner = api();
+    if (!runner) return;
+    runner.withSuccessHandler(function (res) {
+      if (!res || !res.ok) {
+        document.getElementById('loginErr').textContent = 'التوكن مش صح';
+        document.getElementById('login').style.display = 'block';
+        document.getElementById('app').style.display = 'none';
+        return;
+      }
+      STATE.programs = res.programs || [];
+      STATE.devices = res.devices || [];
+      if (!STATE.tab) STATE.tab = STATE.programs[0] ? STATE.programs[0].key : '';
+      document.getElementById('login').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      document.getElementById('who').textContent = 'متصل';
+      render();
+    }).withFailureHandler(function (err) {
+      document.getElementById('loginErr').textContent = String(err);
+    }).adminList(TOKEN);
+  }
+
+  function render() {
+    var tabs = document.getElementById('tabs');
+    tabs.innerHTML = STATE.programs.map(function (p) {
+      var count = STATE.devices.filter(function (d) { return d.program === p.key; }).length;
+      return '<div class="tab' + (STATE.tab === p.key ? ' on' : '') + '" onclick="pick(\'' + p.key + '\')">' + p.name + ' <span style="opacity:.7">(' + count + ')</span></div>';
+    }).join('');
+
+    var mine = STATE.devices.filter(function (d) { return d.program === STATE.tab; });
+    var pending = mine.filter(function (d) { return d.status === 'pending'; }).length;
+    var active = mine.filter(function (d) { return d.status === 'active'; }).length;
+    var stopped = mine.filter(function (d) { return d.status === 'stopped' || d.status === 'locked'; }).length;
+    document.getElementById('stats').innerHTML =
+      stat(mine.length, 'أجهزة') + stat(pending, 'طلبات معلّقة') + stat(active, 'مفعّل') + stat(stopped, 'موقوف/مقفول');
+
+    var rows = document.getElementById('rows');
+    if (!mine.length) { rows.innerHTML = '<tr><td colspan="5" class="empty">لا توجد أجهزة في القسم ده</td></tr>'; return; }
+    rows.innerHTML = mine.map(function (d) {
+      var cls = d.status === 'active' ? 'act' : d.status === 'pending' ? 'pend' : d.status === 'locked' ? 'lock' : 'stop';
+      var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : d.status === 'locked' ? 'مقفول (14 يوم)' : 'موقوف';
+      var actions = d.status === 'pending'
+        ? btn(d, 'approve', 'موافقة', 'ok') + btn(d, 'delete', 'رفض', 'no')
+        : (d.status === 'active'
+          ? btn(d, 'stop', 'إيقاف', 'no')
+          : btn(d, 'resume', 'إعادة تشغيل', '') ) + btn(d, 'delete', 'حذف', 'no');
+      return '<tr id="row-' + d.deviceCode + '"><td>' + (d.deviceName || '—') + '</td><td><span class="code">' + d.deviceCode + '</span></td>'
+        + '<td><span class="chip ' + cls + '">' + label + '</span></td><td class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
+        + '<td><div class="btns">' + actions + '</div></td></tr>';
+    }).join('');
+  }
+
+  function stat(value, label) { return '<div class="stat"><b>' + value + '</b><span>' + label + '</span></div>'; }
+  function btn(d, action, label, cls) {
+    return '<button class="' + cls + '" onclick="act(\'' + d.deviceCode + '\',\'' + action + '\',this)">' + label + '</button>';
+  }
+  function pick(key) { STATE.tab = key; render(); }
+
+  // التحديث فوري في الشاشة (optimistic) والنداء للسيرفر في نفس اللحظة، ولو فشل بيرجع الحالة.
+  function act(code, action, el) {
+    var device = STATE.devices.filter(function (d) { return d.deviceCode === code && d.program === STATE.tab; })[0];
+    if (!device) return;
+    var before = device.status;
+    if (action === 'delete') STATE.devices = STATE.devices.filter(function (d) { return !(d.deviceCode === code && d.program === STATE.tab); });
+    else if (action === 'approve' || action === 'resume') device.status = 'active';
+    else if (action === 'stop') device.status = 'stopped';
+    if (el) el.disabled = true;
+    render();
+
+    var runner = api();
+    if (!runner) return;
+    runner.withSuccessHandler(function (res) {
+      if (!res || !res.ok) { device.status = before; render(); alert('مش قادر أنفذ: ' + (res && res.error)); }
+    }).withFailureHandler(function (err) {
+      device.status = before; render(); alert('مش قادر أنفذ: ' + err);
+    }).adminAction(TOKEN, STATE.tab, code, action);
+  }
+
+  if (TOKEN) load(); else document.getElementById('login').style.display = 'block';
+</script>
+</body>
+</html>
