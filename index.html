@@ -83,7 +83,7 @@
   var STATE = { programs: [], devices: [], tab: '' };
 
   function saveToken() {
-    var value = document.getElementById('token').value.trim();
+    var value = (document.getElementById('token').value || '').replace(/\s+/g, '');
     if (!value) return;
     TOKEN = value;
     localStorage.setItem('mixora.adminToken', value);
@@ -91,16 +91,23 @@
   }
 
   var API_URL = 'https://script.google.com/macros/s/AKfycbyMeX5H5hEnF3HCdENUMS_Ev97kNckTD9WDda_Au6vv7FpkjybCLe6ESQlwpG6IlZbnKw/exec';
-  function jsonp(params, ok, fail) {
+  function jsonpOnce(params, ok, fail) {
     var cb = 'ssCb' + Math.floor(Math.random() * 1e9);
     var s = document.createElement('script');
     var done = false;
-    var t = setTimeout(function () { finish(); fail('انتهت المهلة — اتأكد من النت'); }, 25000);
+    var t = setTimeout(function () { finish(); fail('timeout'); }, 45000);
     function finish() { if (done) return; done = true; clearTimeout(t); try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
     window[cb] = function (data) { finish(); ok(data); };
-    s.onerror = function () { finish(); fail('مش قادر أوصل للسيرفر'); };
-    s.src = API_URL + '?callback=' + cb + '&' + params;
+    s.onerror = function () { finish(); fail('network'); };
+    s.src = API_URL + '?callback=' + cb + '&_=' + Date.now() + '&' + params;
     document.body.appendChild(s);
+  }
+  function jsonp(params, ok, fail) {
+    jsonpOnce(params, ok, function () {
+      setTimeout(function () {
+        jsonpOnce(params, ok, function () { fail('مش قادر أوصل للسيرفر — اتأكد من النت وجرب تاني'); });
+      }, 1200);
+    });
   }
   function api() {
     var ok = null, fail = null;
