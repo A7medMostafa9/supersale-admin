@@ -66,6 +66,7 @@
     <input id="token" type="password" placeholder="توكن الأدمن">
     <button style="width:100%;height:44px" onclick="saveToken()">دخول</button>
     <p class="err" id="loginErr"></p>
+    <button id="retryBtn" style="width:100%;height:44px;display:none;margin-top:8px" onclick="retry()">جرّب تاني</button>
   </div>
 
   <div class="wrap" id="app" style="display:none">
@@ -91,37 +92,82 @@
   }
 
   var API_URL = 'https://script.google.com/macros/s/AKfycbyMeX5H5hEnF3HCdENUMS_Ev97kNckTD9WDda_Au6vv7FpkjybCLe6ESQlwpG6IlZbnKw/exec';
+  var LAST_ERR = '';
+  function qs(params) { return params; }
+  function buildUrl(params) { return API_URL + (API_URL.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now() + '&' + params; }
+
+  // الطريقة الأساسية: fetch عادي وقراءة النص. لو اترفض (CORS/شبكة) بنرجع لـ JSONP.
+  function callOnce(params, ok, fail) {
+    var url = buildUrl(params);
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; fail('timeout|' + url); } }, 45000);
+    fetch(url, { cache: 'no-store', redirect: 'follow', credentials: 'omit' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.text();
+      })
+      .then(function (txt) {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        var t = (txt || '').trim();
+        var open = t.indexOf('(');
+        if (t.charAt(0) !== '{' && open > 0) t = t.slice(open + 1, t.lastIndexOf(')'));
+        var data;
+        try { data = JSON.parse(t); } catch (e) { fail('badjson|' + url + '|' + t.slice(0, 60)); return; }
+        ok(data);
+      })
+      .catch(function (err) {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        fail('fetch|' + url + '|' + (err && err.message ? err.message : String(err)));
+      });
+  }
+
   function jsonpOnce(params, ok, fail) {
     var cb = 'ssCb' + Math.floor(Math.random() * 1e9);
     var s = document.createElement('script');
     var done = false;
-    var t = setTimeout(function () { finish(); fail('timeout'); }, 45000);
+    var t = setTimeout(function () { finish(); fail('jsonp-timeout|' + buildUrl(params)); }, 45000);
     function finish() { if (done) return; done = true; clearTimeout(t); try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
     window[cb] = function (data) { finish(); ok(data); };
-    s.onerror = function () { finish(); fail('network'); };
-    s.src = API_URL + '?callback=' + cb + '&_=' + Date.now() + '&' + params;
+    s.onerror = function () { finish(); fail('jsonp-network|' + buildUrl(params)); };
+    s.src = buildUrl(params) + '&callback=' + cb;
     document.body.appendChild(s);
   }
-  function jsonp(params, ok, fail) {
-    jsonpOnce(params, ok, function () {
-      setTimeout(function () {
-        jsonpOnce(params, ok, function () { fail('مش قادر أوصل للسيرفر — اتأكد من النت وجرب تاني'); });
-      }, 1200);
-    });
+
+  // 3 محاولات: fetch ثم JSONP ثم fetch تاني — وبيتسجل سبب آخر فشل عشان يظهر للمستخدم.
+  function callApi(params, ok, fail) {
+    var plan = [callOnce, jsonpOnce, callOnce];
+    var i = 0;
+    function next() {
+      if (i >= plan.length) { fail(LAST_ERR || 'unknown'); return; }
+      var fn = plan[i++];
+      fn(params, ok, function (why) {
+        LAST_ERR = why;
+        setTimeout(next, 800 * i);
+      });
+    }
+    next();
   }
+
   function api() {
     var ok = null, fail = null;
     return {
       withSuccessHandler: function (f) { ok = f; return this; },
       withFailureHandler: function (f) { fail = f; return this; },
-      adminList: function (token) { jsonp('action=adminList&token=' + encodeURIComponent(token), ok, fail); },
+      adminList: function (token) { callApi('action=adminList&token=' + encodeURIComponent(token), ok, fail); },
       adminAction: function (token, program, code, action) {
-        jsonp('action=adminAction&token=' + encodeURIComponent(token) + '&program=' + encodeURIComponent(program)
+        callApi('action=adminAction&token=' + encodeURIComponent(token) + '&program=' + encodeURIComponent(program)
           + '&deviceCode=' + encodeURIComponent(code) + '&do=' + encodeURIComponent(action), ok, fail);
       }
     };
   }
 
+  function retry() {
+    var rb = document.getElementById('retryBtn'); if (rb) rb.style.display = 'none';
+    var e = document.getElementById('loginErr'); if (e) e.textContent = 'بحاول تاني…';
+    load();
+  }
   function load() {
     var runner = api();
     if (!runner) return;
@@ -138,9 +184,11 @@
       document.getElementById('login').style.display = 'none';
       document.getElementById('app').style.display = 'block';
       document.getElementById('who').textContent = 'متصل';
+      var rb2 = document.getElementById('retryBtn'); if (rb2) rb2.style.display = 'none';
       render();
     }).withFailureHandler(function (err) {
-      document.getElementById('loginErr').textContent = String(err);
+      document.getElementById('loginErr').textContent = 'مش قادر أوصل للسيرفر — ' + String(err);
+      var rb = document.getElementById('retryBtn'); if (rb) rb.style.display = 'block';
     }).adminList(TOKEN);
   }
 
