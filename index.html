@@ -36,6 +36,9 @@
     button.no{background:rgba(255,122,102,.13);border-color:rgba(255,122,102,.4);color:#ff9d8f}
     button:disabled{opacity:.5;cursor:default}
     .muted{color:#7fa9b9;font-size:11.5px}
+    .tablewrap{overflow-x:auto;border-radius:12px}
+    .tablewrap table{min-width:860px}
+    .tablewrap th,.tablewrap td{padding:8px 6px;font-size:12px}
     .gen{background:#0b2431;border:1px solid #17465a;border-radius:16px;padding:16px;margin-top:16px}
     .grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
     .gfield{height:42px;border-radius:10px;border:1px solid #17465a;background:#08202b;color:#e8f6fb;padding:0 10px;font-family:inherit;font-size:13px;min-width:170px;flex:1 1 170px}
@@ -95,10 +98,12 @@
     <div class="tabs" id="tabs"></div>
     <div style="margin:0 0 10px"><input id="flt" placeholder="فلترة بالاسم أو المنشأة أو التليفون أو كود الجهاز" oninput="render()" style="width:100%;height:40px"></div>
     <div class="stats" id="stats"></div>
+    <div class="tablewrap">
     <table>
       <thead><tr><th>المنشأة</th><th>صاحب المكان</th><th>التليفون</th><th>الجهاز</th><th>كود الجهاز</th><th>الحالة</th><th>آخر اتصال</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
+    </div>
     <div class="gen" id="gen">
       <h3 style="font-size:15px;margin-bottom:8px">مولّد أكواد التفعيل</h3>
       <div class="grow">
@@ -289,7 +294,10 @@
       }
       STATE.programs = res.programs || [];
       STATE.devices = res.devices || [];
-      if (!STATE.tab) STATE.tab = STATE.programs[0] ? STATE.programs[0].key : '';
+      if (!STATE.tab) {
+        var withDev = STATE.programs.filter(function (p) { return STATE.devices.some(function (d) { return d.program === p.key; }); })[0];
+        STATE.tab = (withDev || STATE.programs[0] || {}).key || '';
+      }
       document.getElementById('login').style.display = 'none';
       document.getElementById('app').style.display = 'block';
       document.getElementById('who').textContent = 'متصل';
