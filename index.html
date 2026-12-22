@@ -36,6 +36,7 @@
     button.no{background:rgba(255,122,102,.13);border-color:rgba(255,122,102,.4);color:#ff9d8f}
     button:disabled{opacity:.5;cursor:default}
     .muted{color:#7fa9b9;font-size:11.5px}
+    @media (max-width:640px){ .tablewrap td.dash{display:none} .tablewrap th:nth-child(1),.tablewrap th:nth-child(2),.tablewrap th:nth-child(3){display:none} }
     .tablewrap{overflow-x:auto;border-radius:12px}
     .tablewrap table{min-width:860px}
     .tablewrap th,.tablewrap td{padding:8px 6px;font-size:12px}
@@ -342,9 +343,9 @@
           ? btn(d, 'stop', 'إيقاف', 'no')
           : btn(d, 'resume', 'إعادة تشغيل', '') ) + btn(d, 'delete', 'حذف', 'no');
       return '<tr id="row-' + d.deviceCode + '">'
-        + '<td>' + (d.company || '—') + '</td>'
-        + '<td>' + (d.contact || '—') + '</td>'
-        + '<td dir="ltr">' + (d.phone || '—') + '</td>'
+        + '<td class="' + (d.company ? '' : 'dash') + '">' + (d.company || '—') + '</td>'
+        + '<td class="' + (d.contact ? '' : 'dash') + '">' + (d.contact || '—') + '</td>'
+        + '<td dir="ltr" class="' + (d.phone ? '' : 'dash') + '">' + (d.phone || '—') + '</td>'
         + '<td>' + (d.deviceName || '—') + '</td><td><span class="code">' + d.deviceCode + '</span></td>'
         + '<td><span class="chip ' + cls + '">' + label + '</span></td><td class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
         + '<td><div class="btns">' + actions + '</div></td></tr>';
