@@ -137,7 +137,7 @@
 
 <script>
   var TOKEN = localStorage.getItem('mixora.adminToken') || '';
-  var STATE = { programs: [], devices: [], tab: '' };
+  var STATE = { programs: [], devices: [], requests: [], tab: '' };
 
   function saveToken() {
     var value = (document.getElementById('token').value || '').replace(/\s+/g, '');
@@ -214,6 +214,10 @@
       withSuccessHandler: function (f) { ok = f; return this; },
       withFailureHandler: function (f) { fail = f; return this; },
       adminList: function (token) { callApi('action=adminList&token=' + encodeURIComponent(token), ok, fail); },
+      requests: function (token) { callApi('action=requests&token=' + encodeURIComponent(token), ok, fail); },
+      requestAction: function (token, requestNumber, action) {
+        callApi('action=requestAction&token=' + encodeURIComponent(token) + '&requestNumber=' + encodeURIComponent(requestNumber) + '&do=' + encodeURIComponent(action), ok, fail);
+      },
       adminAction: function (token, program, code, action) {
         callApi('action=adminAction&token=' + encodeURIComponent(token) + '&program=' + encodeURIComponent(program)
           + '&deviceCode=' + encodeURIComponent(code) + '&do=' + encodeURIComponent(action), ok, fail);
@@ -303,6 +307,7 @@
       document.getElementById('app').style.display = 'block';
       document.getElementById('who').textContent = 'متصل';
       loadCodes();
+      loadRequests();
       var rb2 = document.getElementById('retryBtn'); if (rb2) rb2.style.display = 'none';
       render();
     }).withFailureHandler(function (err) {
@@ -319,6 +324,9 @@
       var count = STATE.devices.filter(function (d) { return d.program === p.key; }).length;
       return '<div class="tab' + (STATE.tab === p.key ? ' on' : '') + '" onclick="pick(\'' + p.key + '\')">' + p.name + ' <span style="opacity:.7">(' + count + ')</span></div>';
     }).join('');
+    tabs.innerHTML += '<div class="tab' + (STATE.tab === 'trial-requests' ? ' on' : '') + '" onclick="pick(\'trial-requests\')">طلبات التجربة <span style="opacity:.7">(' + (STATE.requests || []).length + ')</span></div>';
+    if (STATE.tab === 'trial-requests') { renderRequests(); return; }
+    setDeviceHead();
 
     var q = ((document.getElementById('flt') || {}).value || '').trim().toLowerCase();
     var mine = STATE.devices.filter(function (d) {
@@ -378,6 +386,68 @@
     }).adminAction(TOKEN, STATE.tab, code, action);
   }
 
+  var REQ_HEAD = '<tr><th>رقم الطلب</th><th>الاسم</th><th>النشاط</th><th>الواتساب</th><th>المحافظة</th><th>الفروع</th><th>البرنامج</th><th>نوع الطلب</th><th>التاريخ</th><th>الحالة</th><th></th></tr>';
+  var DEV_HEAD = '<tr><th>المنشأة</th><th>صاحب المكان</th><th>التليفون</th><th>الجهاز</th><th>كود الجهاز</th><th>الحالة</th><th>آخر اتصال</th><th></th></tr>';
+
+  function setDeviceHead() {
+    var th = document.querySelector('.tablewrap table thead');
+    if (th && th.getAttribute('data-kind') !== 'dev') { th.innerHTML = DEV_HEAD; th.setAttribute('data-kind', 'dev'); }
+    var g = document.getElementById('gen'); if (g) g.style.display = '';
+    var f = document.getElementById('flt'); if (f) f.placeholder = 'فلترة بالاسم أو المنشأة أو التليفون أو كود الجهاز';
+  }
+
+  function loadRequests() {
+    var runner = api();
+    if (!runner) return;
+    runner.withSuccessHandler(function (res) {
+      STATE.requests = (res && res.ok && res.requests) ? res.requests : [];
+      STATE.requestsError = (res && !res.ok) ? (res.error || 'خطأ') : '';
+      if (STATE.tab === 'trial-requests') render();
+    }).withFailureHandler(function () { STATE.requestsError = 'مش قادر أقرأ الطلبات'; }).requests(TOKEN);
+  }
+
+  function renderRequests() {
+    var th = document.querySelector('.tablewrap table thead');
+    if (th) { th.innerHTML = REQ_HEAD; th.setAttribute('data-kind', 'req'); }
+    var g = document.getElementById('gen'); if (g) g.style.display = 'none';
+    var f = document.getElementById('flt'); if (f) f.placeholder = 'فلترة بالاسم أو النشاط أو الواتساب أو المحافظة';
+    var q = ((document.getElementById('flt') || {}).value || '').trim().toLowerCase();
+    var all = STATE.requests || [];
+    var list = all.filter(function (r) {
+      if (!q) return true;
+      return [r.requestNumber, r.name, r.business, r.whatsapp, r.governorate, r.program, r.type].join(' ').toLowerCase().indexOf(q) > -1;
+    });
+    var fresh = all.filter(function (r) { return r.status !== 'تم'; }).length;
+    document.getElementById('stats').innerHTML = stat(all.length, 'طلبات') + stat(fresh, 'لسه جديدة') + stat(all.length - fresh, 'تم التواصل');
+    var rows = document.getElementById('rows');
+    if (STATE.requestsError) { rows.innerHTML = '<tr><td colspan="11" class="empty">قسم الطلبات لسه مش متفعّل على السيرفر — ' + STATE.requestsError + '</td></tr>'; return; }
+    if (!list.length) { rows.innerHTML = '<tr><td colspan="11" class="empty">لا توجد طلبات تجربة لسه</td></tr>'; return; }
+    rows.innerHTML = list.map(function (r) {
+      var when = r.createdAt ? new Date(r.createdAt).toLocaleString('ar-EG') : '—';
+      var cls = r.status === 'تم' ? 'act' : 'pend';
+      var wa = String(r.whatsapp || '').replace(/[^0-9]/g, '');
+      var waCell = wa ? '<a href="https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '" target="_blank" style="color:#8ff0ff;text-decoration:none" dir="ltr">' + r.whatsapp + '</a>' : '—';
+      var acts = (r.status === 'تم'
+        ? '<button onclick="reqAct(\'' + r.requestNumber + '\',\'new\',this)">رجّعها جديدة</button>'
+        : '<button class="ok" onclick="reqAct(\'' + r.requestNumber + '\',\'done\',this)">تم</button>')
+        + '<button class="no" onclick="reqAct(\'' + r.requestNumber + '\',\'delete\',this)">حذف</button>';
+      return '<tr><td><span class="code">' + (r.requestNumber || '—') + '</span></td><td>' + (r.name || '—') + '</td><td>' + (r.business || '—') + '</td>'
+        + '<td>' + waCell + '</td><td>' + (r.governorate || '—') + '</td><td>' + (r.branches || '—') + '</td><td>' + (r.program || '—') + '</td>'
+        + '<td>' + (r.type || '—') + '</td><td class="muted">' + when + '</td><td><span class="chip ' + cls + '">' + (r.status || 'جديد') + '</span></td>'
+        + '<td><div class="btns">' + acts + '</div></td></tr>';
+    }).join('');
+  }
+
+  function reqAct(num, action, el) {
+    if (el) el.disabled = true;
+    var runner = api();
+    if (!runner) return;
+    runner.withSuccessHandler(function (res) {
+      if (!res || !res.ok) { if (el) el.disabled = false; alert('مش قادر أنفذ: ' + (res && res.error)); return; }
+      loadRequests();
+    }).withFailureHandler(function (err) { if (el) el.disabled = false; alert('مش قادر أنفذ: ' + err); }).requestAction(TOKEN, num, action);
+  }
+
   if (TOKEN) {
     load();
   } else {
@@ -387,4 +457,5 @@
 </script>
 </body>
 </html>
+
 
