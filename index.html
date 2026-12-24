@@ -535,10 +535,10 @@
   function renewDev(code, program) {
     var d = STATE.devices.filter(function (x) { return x.deviceCode === code && x.program === program; })[0] || {};
     var cur = expOf(d);
-    if (!confirm('تجديد سنة للجهاز ' + code + '؟\n' + (cur ? 'الانتهاء الحالي: ' + cur : 'لسه مفيش انتهاء') + '\nهيتحسب سنة من النهارده.')) return;
+    if (!confirm('تجديد سنة للجهاز ' + code + '؟\n' + (cur ? 'الانتهاء الحالي: ' + fmtDay(cur) : 'لسه مفيش انتهاء') + '\nهيتحسب سنة من النهارده.')) return;
     renewApi(code, program, '', 365, function (res) {
       if (!res.ok) { alert('مش قادر أجدّد: ' + (res.error || '')); return; }
-      alert('اتجدد لحد ' + res.expires + (res.pushed === false ? ('\n\nالكود اتولد بس ما وصلش للسيرفر. ابعت الكود ده للعميل يدوي:\n' + (res.code || '(مفيش كود)')) : ''));
+      alert('اتجدد لحد ' + fmtDay(res.expires) + (res.pushed === false ? ('\n\nالكود اتولد بس ما وصلش للسيرفر. ابعت الكود ده للعميل يدوي:\n' + (res.code || '(مفيش كود)')) : ''));
       load();
     });
   }
@@ -553,7 +553,7 @@
     if (isNaN(dt.getTime()) || dt.getFullYear() !== yy || dt.getMonth() + 1 !== mm || dt.getDate() !== dd) { alert('التاريخ ده مش موجود في التقويم — اكتب تاريخ حقيقي'); return; }
     renewApi(code, program, v.trim(), 0, function (res) {
       if (!res.ok) { alert('مش قادر أعدّل: ' + (res.error || '')); return; }
-      alert('بقى بينتهي ' + res.expires + (res.pushed === false ? ('\n\nالكود اتولد بس ما وصلش للسيرفر. ابعت الكود ده للعميل يدوي:\n' + (res.code || '(مفيش كود)')) : ''));
+      alert('بقى بينتهي ' + fmtDay(res.expires) + (res.pushed === false ? ('\n\nالكود اتولد بس ما وصلش للسيرفر. ابعت الكود ده للعميل يدوي:\n' + (res.code || '(مفيش كود)')) : ''));
       load();
     });
   }
@@ -608,9 +608,9 @@
   }
   function expText(d) {
     var fromLic = licExp(d);
-    if (fromLic && fromLic !== '0') return fromLic;
+    if (fromLic && fromLic !== '0') return fmtDay(fromLic);
     var ex = expOf(d);
-    if (ex && ex !== '0') return ex;
+    if (ex && ex !== '0') return fmtDay(ex);
     if (STATE.licFailed) return '— (مش قادر أقرأ)';
     if (!STATE.licLoaded) return '…';
     return 'مدى الحياة';
@@ -682,6 +682,12 @@
     if (!x || isNaN(dt.getTime())) return ['—', ''];
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
     return [p(dt.getDate()) + '/' + p(dt.getMonth() + 1) + '/' + dt.getFullYear(), p(dt.getHours()) + ':' + p(dt.getMinutes())];
+  }
+  function fmtDay(x) {
+    var v = String(x == null ? '' : x).trim();
+    var m = v.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[3] + '/' + m[2] + '/' + m[1];
+    return x;
   }
   function fmtDT(x) { var q = dtParts(x); return q[1] ? q[0] + ' ' + q[1] : q[0]; }
   function fmtDT2(x) { var q = dtParts(x); return '<span class="dt1">' + q[0] + '</span><span class="dt2">' + q[1] + '</span>'; }
