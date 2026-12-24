@@ -811,12 +811,12 @@
     var _te=document.getElementById("tempty"); if(_te) _te.style.display="none";
     var _ds=document.getElementById("dashsum"); if(_ds) _ds.style.display="none";
     var _cb=document.getElementById("cards"); if(_cb && STATE.view!=="trial-requests"){ _cb.className="cards"; _cb.innerHTML=""; }
-    var _fl=document.getElementById("flt"), _sw=_fl?_fl.parentNode:null;
-    if(_sw) _sw.style.display = (STATE.view==="dash") ? "none" : "";
     document.body.setAttribute('data-view', STATE.view || 'dash');
     renderWarn();
     renderNav();
     showGen(STATE.view === 'gen');
+    var _fl=document.getElementById("flt"), _sw=_fl?_fl.parentNode:null;
+    if(_sw) _sw.style.display = (STATE.view==="dash") ? "none" : "";
     var title = document.getElementById('ptitle'), sub = document.getElementById('psub');
     var progsw = document.getElementById('progsw');
     progsw.innerHTML = '';
