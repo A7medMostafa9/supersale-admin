@@ -411,8 +411,7 @@
       }
       var cls = d.status === 'active' ? 'act' : d.status === 'pending' ? 'pend' : d.status === 'locked' ? 'lock' : 'stop';
       var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : d.status === 'locked' ? 'مقفول (14 يوم)' : 'موقوف';
-      var extra2 = '<button onclick="renewDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تجديد سنة</button>'
-        + '<button onclick="setExpDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تعديل التاريخ</button>';
+      var extra2 = '<button onclick="setExpDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تعديل التاريخ</button>';
       var acts = d.status === 'pending'
         ? btn(d, 'approve', 'موافقة', 'ok') + btn(d, 'delete', 'رفض', 'no')
         : (d.status === 'active' ? btn(d, 'stop', 'إيقاف', 'no') : btn(d, 'resume', 'إعادة تشغيل', '')) + btn(d, 'delete', 'حذف', 'no') + extra2;
@@ -423,7 +422,7 @@
         + '<div class="cf"><b>صاحب المكان</b><span>' + esc(d.contact || d.company || '—') + '</span></div>'
         + '<div class="cf"><b>التليفون</b><span dir="ltr" style="text-align:right">' + (d.phone || '—') + '</span></div>'
         + '<div class="cf"><b>آخر اتصال</b><span>' + fmtDate(d.lastSeen) + '</span></div>'
-        + '<div class="cf"><b>الانتهاء</b><span>' + (ex || (STATE.licFailed ? '— (مش قادر أقرأ)' : 'لسه')) + '</span></div>'
+        + '<div class="cf"><b>الانتهاء</b><span>' + (ex || (STATE.licFailed ? '— (مش قادر أقرأ)' : 'مدى الحياة')) + '</span></div>'
         + '<div class="cf wide"><b>كود الجهاز</b><span class="codeln">' + d.deviceCode + '</span></div>'
         + '</div><div class="cacts">' + acts + '</div></div>';
     }).join('');
@@ -460,8 +459,7 @@
     rows.innerHTML = mine.map(function (d) {
       var cls = d.status === 'active' ? 'act' : d.status === 'pending' ? 'pend' : d.status === 'locked' ? 'lock' : 'stop';
       var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : d.status === 'locked' ? 'مقفول (14 يوم)' : 'موقوف';
-      var extra = '<button onclick="renewDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تجديد سنة</button>'
-        + '<button onclick="setExpDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تعديل التاريخ</button>';
+      var extra = '<button onclick="setExpDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تعديل التاريخ</button>';
       var actions = d.status === 'pending'
         ? btn(d, 'approve', 'موافقة', 'ok') + btn(d, 'delete', 'رفض', 'no')
         : (d.status === 'active'
@@ -472,7 +470,7 @@
         + '<td data-l="صاحب المكان" class="' + (d.contact ? '' : 'dash') + '">' + esc(d.contact || '—') + '</td>'
         + '<td data-l="التليفون" dir="ltr" class="' + (d.phone ? '' : 'dash') + '">' + (d.phone || '—') + '</td>'
         + '<td data-l="الجهاز">' + (d.deviceName || '—') + '</td><td data-l="كود الجهاز"><span class="code">' + d.deviceCode + '</span></td>'
-        + '<td data-l="الحالة"><span class="chip ' + cls + '">' + label + '</span></td><td data-l="الانتهاء" class="muted">' + (expOf(d) || (STATE.licFailed ? '—' : 'لسه')) + '</td><td data-l="آخر اتصال" class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
+        + '<td data-l="الحالة"><span class="chip ' + cls + '">' + label + '</span></td><td data-l="الانتهاء" class="muted">' + (expOf(d) || (STATE.licFailed ? '—' : 'مدى الحياة')) + '</td><td data-l="آخر اتصال" class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
         + '<td class="acts"><div class="btns">' + actions + '</div></td></tr>';
     }).join('');
   }
