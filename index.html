@@ -7,6 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
+    html,body{max-width:100%;overflow-x:hidden}
     body{font-family:Cairo,Arial,sans-serif;background:#06161e;color:#eaf7fb;min-height:100vh;overflow-x:hidden}
     .top{padding-top:calc(12px + env(safe-area-inset-top));background:#0b2431;border-bottom:1px solid #17465a;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
     .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
@@ -24,7 +25,9 @@
     th{font-size:11.5px;color:#8fc3d4;font-weight:700;padding:10px;text-align:right;border-bottom:1px solid #17465a;background:#0b2431}
     td{padding:12px 10px;font-size:13px;border-bottom:1px solid #12333f;vertical-align:middle;word-break:break-word}
     tr:last-child td{border-bottom:none}
-    .code{font-weight:700;color:#8ff0ff;letter-spacing:1px;direction:ltr;display:inline-block;font-size:12px}
+    .code{font-weight:700;color:#8ff0ff;letter-spacing:1px;direction:ltr;display:inline-block;font-size:12px;max-width:100%;overflow-wrap:anywhere;word-break:break-all;white-space:normal}
+    #glog{min-width:0;overflow:hidden}
+    #gcode{overflow-wrap:anywhere;word-break:break-all}
     .chip{border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;display:inline-block;white-space:nowrap}
     .pend{background:rgba(240,165,58,.14);color:#f0a53a;border:1px solid rgba(240,165,58,.4)}
     .act{background:rgba(62,203,128,.14);color:#3ecb80;border:1px solid rgba(62,203,128,.4)}
@@ -44,7 +47,9 @@
     .grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
     .gfield{height:42px;border-radius:10px;border:1px solid #17465a;background:#08202b;color:#e8f6fb;padding:0 10px;font-family:inherit;font-size:13px;min-width:170px;flex:1 1 170px}
     .codebig{font-size:20px;letter-spacing:3px;font-weight:700;color:#37c2a8;background:#08202b;border:1px dashed #1f9d8b;border-radius:12px;padding:14px;text-align:center;word-break:break-all}
-    .gitem{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #123243;padding:7px 0;font-size:12px}
+    .gitem{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #123243;padding:7px 0;font-size:12px;min-width:0;flex-wrap:wrap}
+    .gitem > *{min-width:0}
+    .gitem .code{flex:1 1 100%}
     .boot-card{max-width:420px;margin:60px auto;background:#0b2431;border:1px solid #17465a;border-radius:16px;padding:30px 20px;text-align:center}
     .boot-logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#1f9d8b,#0f6f7a);color:#fff;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;letter-spacing:1px;box-shadow:0 8px 20px rgba(31,157,139,.25)}
     .boot-title{font-size:20px;font-weight:700;color:#e8f6fb;line-height:1.5}
