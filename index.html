@@ -117,6 +117,7 @@
   </div>
 
   <div class="wrap" id="app" style="display:none">
+    <div id="warn" style="display:none"></div>
     <div class="tabs" id="tabs"></div>
     <div class="filters" id="filters"></div>
     <div style="margin:0 0 10px"><input id="flt" placeholder="فلترة بالاسم أو المنشأة أو التليفون أو كود الجهاز" oninput="render()" style="width:100%;height:40px"></div>
@@ -429,6 +430,7 @@
   }
 
   function render() {
+    renderWarn();
     var tabs = document.getElementById('tabs');
     tabs.innerHTML = STATE.programs.map(function (p) {
       var count = STATE.devices.filter(function (d) { return d.program === p.key; }).length;
@@ -480,6 +482,37 @@
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
+  function revMsg(action) {
+    if (action === 'stop') return 'الإيقاف اتسجل في القايمة بس مش وصل لسيرفر الأجهزة — التطبيق على الجهاز ممكن يفضل شغال.';
+    if (action === 'delete') return 'الجهاز اتشال من القايمة بس الإيقاف مش وصل لسيرفر الأجهزة — هيرجع يبان أول ما يتصل بالإنترنت.';
+    if (action === 'approve') return 'الموافقة اتسجلت بس مش وصلت لسيرفر الأجهزة — التطبيق ممكن يفضل على شاشة التفعيل.';
+    return 'التغيير اتسجل بس مش وصل لسيرفر الأجهزة.';
+  }
+  function renderWarn() {
+    var w = document.getElementById('warn');
+    if (!w) return;
+    var v = STATE.revWarn;
+    if (!v) { w.style.display = 'none'; w.innerHTML = ''; return; }
+    w.style.display = 'block';
+    var retry = (v.action === 'stop' || v.action === 'approve' || v.action === 'resume')
+      ? '<button onclick="retryRev()" style="margin-top:8px">جرّب تاني</button> ' : '';
+    w.innerHTML = '<div style="background:rgba(255,122,102,.12);border:1px solid rgba(255,122,102,.55);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:12.5px;line-height:1.7">'
+      + '<b style="color:#ff9d8f">تحذير:</b> ' + esc(v.msg)
+      + (v.err ? '<br><span style="color:#ffb3a6;font-size:11.5px">' + esc(v.err) + '</span>' : '')
+      + '<br>' + retry
+      + '<button onclick="STATE.revWarn=null;render()" style="margin-top:8px">إخفاء</button></div>';
+  }
+  function retryRev() {
+    var v = STATE.revWarn;
+    if (!v) return;
+    var runner = api();
+    if (!runner) return;
+    runner.withSuccessHandler(function (res) {
+      if (res && res.ok && res.revPushed !== false) { STATE.revWarn = null; alert('تم'); load(); }
+      else { STATE.revWarn.err = (res && (res.revErr || res.error)) || 'لسه فاشل'; render(); }
+    }).withFailureHandler(function (e) { STATE.revWarn.err = String(e); render(); })
+      .adminAction(TOKEN, v.program, v.code, v.action);
+  }
   function stat(value, label) { return '<div class="stat"><b>' + value + '</b><span>' + label + '</span></div>'; }
   function btn(d, action, label, cls) {
     return '<button class="' + cls + '" onclick="act(\'' + d.deviceCode + '\',\'' + action + '\',this)">' + label + '</button>';
@@ -514,6 +547,12 @@
     }
     runner.withSuccessHandler(function (res) {
       if (!res || !res.ok) { undo(); alert('مش قادر أنفذ: ' + (res && res.error)); return; }
+      if (res.revPushed === false) {
+        STATE.revWarn = { code: code, program: STATE.tab, action: action, err: res.revErr || '', msg: revMsg(action) };
+      } else {
+        STATE.revWarn = null;
+      }
+      render();
       loadLicences();
     }).withFailureHandler(function (err) {
       undo(); alert('مش قادر أنفذ: ' + err);
