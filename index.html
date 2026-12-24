@@ -133,8 +133,8 @@
       .chip{font-size:9.5px;padding:2px 7px}
       .fch{font-size:10.5px;padding:5px 9px}
     }
-    @media (max-width:640px){
-      /* الموبايل: القايمة شريط سفلي بعرض الشاشة — كل البنود في سطر واحد */
+    @media (max-width:999px){
+      /* أقل من 1000: القايمة شريط سفلي بعرض الشاشة — كل البنود في سطر واحد */
       .shell{display:block;min-height:100vh;padding-bottom:58px}
       .side{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:56px;flex:0 0 auto;flex-direction:row;align-items:stretch;gap:0;padding:0;border-left:0;border-top:1px solid #17465a;background:#08202b;z-index:60}
       .side .brand,.side .sfoot{display:none}
@@ -231,6 +231,20 @@
       .tablewrap td.devname{white-space:nowrap}
       .tablewrap td .code,.tablewrap .code{font-size:9px;letter-spacing:0}
       .csm{font-size:8px;letter-spacing:.2px}
+    }
+    /* === responsive: table fits without horizontal scroll (target 1093) === */
+    @media (max-width:1199px){
+      .tablewrap th,.tablewrap td{padding:6px 8px;font-size:11px}
+      .tablewrap th{font-size:10.5px;padding:8px}
+      .tablewrap td .code,.tablewrap .code{font-size:11px;letter-spacing:0}
+      .tablewrap th:last-child,.tablewrap td.acts{width:104px;min-width:104px;max-width:104px;padding:6px 4px}
+      .tablewrap table.no-org th:nth-child(1),.tablewrap table.no-org td:nth-child(1),
+      .tablewrap table.no-org th:nth-child(2),.tablewrap table.no-org td:nth-child(2),
+      .tablewrap table.no-org th:nth-child(3),.tablewrap table.no-org td:nth-child(3){display:none}
+      /* ضيّق: كود الجهاز ينزل تحت اسمه في نفس العمود بدل عمود لوحده */
+      .tablewrap th:nth-child(5),.tablewrap td:nth-child(5){display:none}
+      .tablewrap .csm{display:block;font-size:9px;color:#7fa9b9;direction:ltr;letter-spacing:.3px;margin-top:1px}
+      .tablewrap td.devname{white-space:nowrap;text-align:center}
     }
   </style>
 </head>
@@ -738,6 +752,8 @@
     var rows = document.getElementById('rows');
     if (!mine.length) { rows.innerHTML = '<tr><td colspan="9" class="empty">لا توجد أجهزة في القسم ده</td></tr>'; return; }
     rows.innerHTML = mine.map(devRow).join('');
+    var tw = document.querySelector('.tablewrap table');
+    if (tw) tw.classList.toggle('no-org', mine.every(function (d) { return !d.company && !d.contact && !d.phone; }));
   }
 
   function esc(x) {
