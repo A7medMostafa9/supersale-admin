@@ -69,7 +69,8 @@
     .cf.wide{grid-column:span 2}
     .cf .codeln{font-size:13px;letter-spacing:.5px;direction:ltr;text-align:center}
     .cacts{display:flex;gap:6px;margin-top:10px}
-    .cacts button{flex:1;padding:9px 4px;font-size:11.5px;white-space:nowrap}
+    .cacts{flex-wrap:wrap}
+    .cacts button{flex:1 1 46%;padding:9px 4px;font-size:11.5px;white-space:nowrap}
     /* الموبايل: الجدول بيتحول كروت — كل جهاز كارت لوحده عشان الأزرار ماتتكسرش. */
     @media (max-width:640px){
       .tablewrap{display:none}
@@ -341,6 +342,33 @@
     }).adminList(TOKEN);
   }
 
+  function renewApi(code, program, date, days, cb) {
+    var q = 'action=adminRenew&token=' + encodeURIComponent(TOKEN) + '&program=' + encodeURIComponent(program) + '&deviceCode=' + encodeURIComponent(code);
+    if (date) q += '&date=' + encodeURIComponent(date); else q += '&days=' + encodeURIComponent(days || 365);
+    callApi(q, function (res) { cb(res || { ok: false, error: 'no response' }); }, function (err) { cb({ ok: false, error: String(err) }); });
+  }
+  function renewDev(code, program) {
+    var d = STATE.devices.filter(function (x) { return x.deviceCode === code && x.program === program; })[0] || {};
+    var cur = expOf(d);
+    if (!confirm('تجديد سنة للجهاز ' + code + '؟\n' + (cur ? 'الانتهاء الحالي: ' + cur : 'لسه مفيش انتهاء') + '\nهيتحسب سنة من النهارده.')) return;
+    renewApi(code, program, '', 365, function (res) {
+      if (!res.ok) { alert('مش قادر أجدّد: ' + (res.error || '')); return; }
+      alert('اتجدد لحد ' + res.expires + (res.pushed === false ? '\n(الكود اتولد بس ما وصلش للسيرفر — ابعته يدوي)' : ''));
+      load();
+    });
+  }
+  function setExpDev(code, program) {
+    var d = STATE.devices.filter(function (x) { return x.deviceCode === code && x.program === program; })[0] || {};
+    var cur = expOf(d);
+    var v = prompt('تاريخ الانتهاء الجديد (سنة-شهر-يوم)', cur || '');
+    if (!v) return;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v.trim())) { alert('التاريخ لازم يكون بالشكل 2027-01-31'); return; }
+    renewApi(code, program, v.trim(), 0, function (res) {
+      if (!res.ok) { alert('مش قادر أعدّل: ' + (res.error || '')); return; }
+      alert('بقى بينتهي ' + res.expires + (res.pushed === false ? '\n(الكود اتولد بس ما وصلش للسيرفر — ابعته يدوي)' : ''));
+      load();
+    });
+  }
   function fkeyDev(d) { return d.status === 'active' ? 'ok' : d.status === 'pending' ? 'pend' : 'stop'; }
   function renderFilters(kind) {
     var box = document.getElementById('filters');
@@ -380,9 +408,11 @@
       }
       var cls = d.status === 'active' ? 'act' : d.status === 'pending' ? 'pend' : d.status === 'locked' ? 'lock' : 'stop';
       var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : d.status === 'locked' ? 'مقفول (14 يوم)' : 'موقوف';
+      var extra2 = '<button onclick="renewDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تجديد سنة</button>'
+        + '<button onclick="setExpDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تعديل التاريخ</button>';
       var acts = d.status === 'pending'
         ? btn(d, 'approve', 'موافقة', 'ok') + btn(d, 'delete', 'رفض', 'no')
-        : (d.status === 'active' ? btn(d, 'stop', 'إيقاف', 'no') : btn(d, 'resume', 'إعادة تشغيل', '')) + btn(d, 'delete', 'حذف', 'no');
+        : (d.status === 'active' ? btn(d, 'stop', 'إيقاف', 'no') : btn(d, 'resume', 'إعادة تشغيل', '')) + btn(d, 'delete', 'حذف', 'no') + extra2;
       var ex = expOf(d);
       var title = d.deviceName || d.company || d.deviceCode;
       return '<div class="card"><div class="chd"><div class="cnm">' + title + '</div><span class="chip ' + cls + '">' + label + '</span></div>'
@@ -426,11 +456,13 @@
     rows.innerHTML = mine.map(function (d) {
       var cls = d.status === 'active' ? 'act' : d.status === 'pending' ? 'pend' : d.status === 'locked' ? 'lock' : 'stop';
       var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : d.status === 'locked' ? 'مقفول (14 يوم)' : 'موقوف';
+      var extra = '<button onclick="renewDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تجديد سنة</button>'
+        + '<button onclick="setExpDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تعديل التاريخ</button>';
       var actions = d.status === 'pending'
         ? btn(d, 'approve', 'موافقة', 'ok') + btn(d, 'delete', 'رفض', 'no')
         : (d.status === 'active'
           ? btn(d, 'stop', 'إيقاف', 'no')
-          : btn(d, 'resume', 'إعادة تشغيل', '') ) + btn(d, 'delete', 'حذف', 'no');
+          : btn(d, 'resume', 'إعادة تشغيل', '') ) + btn(d, 'delete', 'حذف', 'no') + extra;
       return '<tr id="row-' + d.deviceCode + '">'
         + '<td data-l="المنشأة" class="' + (d.company ? '' : 'dash') + '">' + (d.company || '—') + '</td>'
         + '<td data-l="صاحب المكان" class="' + (d.contact ? '' : 'dash') + '">' + (d.contact || '—') + '</td>'
