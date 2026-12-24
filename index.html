@@ -38,8 +38,7 @@
     .muted{color:#7fa9b9;font-size:11.5px}
     @media (max-width:640px){ .tablewrap td.dash{display:none} .tablewrap th:nth-child(1),.tablewrap th:nth-child(2),.tablewrap th:nth-child(3){display:none} }
     .tablewrap{overflow-x:auto;border-radius:12px}
-    .tablewrap table{min-width:960px}
-    .tablewrap th:last-child,.tablewrap td.acts{width:204px;white-space:nowrap}
+    .tablewrap th:last-child,.tablewrap td.acts{width:110px;white-space:nowrap}
     .btns button{white-space:nowrap}
     .tablewrap th,.tablewrap td{padding:8px 6px;font-size:12px}
     .gen{background:#0b2431;border:1px solid #17465a;border-radius:16px;padding:16px;margin-top:16px}
@@ -198,7 +197,6 @@
     .ibtn.teal:hover:not(:disabled){background:rgba(55,194,168,.2);border-color:rgba(55,194,168,.55)}
     .btns{gap:6px}
     .tablewrap th:last-child,.tablewrap td.acts{width:118px}
-    .tablewrap th:nth-child(4){width:190px}
     td.devname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
     .nav a[data-k="dash"] .ic{color:#2ad8d8}
     .nav a[data-k="devices"] .ic{color:#6fa8ff}
@@ -218,28 +216,20 @@
     @media (max-width:640px){ .tablewrap td.acts{width:106px} .ibtn{width:26px;height:26px;min-width:26px;border-radius:8px} .ibtn svg{width:13px;height:13px} }
     .btns{flex-wrap:nowrap!important;gap:6px}
     @media (max-width:640px){ .btns{flex-wrap:nowrap!important;gap:4px;justify-content:flex-start} }
-    .tablewrap{overflow-x:auto}
-    .tablewrap table{width:100%;min-width:0;table-layout:fixed}
-    .tablewrap th,.tablewrap td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
-    .tablewrap th:nth-child(1){width:104px}
-    .tablewrap th:nth-child(2){width:92px}
-    .tablewrap th:nth-child(3){width:100px}
-    .tablewrap th:nth-child(4){width:auto}
-    .tablewrap th:nth-child(5){width:178px}
-    .tablewrap th:nth-child(6){width:74px}
-    .tablewrap th:nth-child(7){width:92px}
-    .tablewrap th:nth-child(8){width:104px}
-    .tablewrap th:last-child,.tablewrap td.acts{width:112px}
-    .code{white-space:nowrap;font-variant-numeric:tabular-nums}
-    td.devname{max-width:none}
+    /* === measured table alignment === */
+    .tablewrap{overflow-x:auto;border-radius:12px}
+    .tablewrap table{width:100%;min-width:0;table-layout:auto;border-collapse:collapse}
+    .tablewrap th,.tablewrap td{padding:8px 10px;text-align:center;vertical-align:middle;white-space:nowrap;font-size:12px;line-height:1.5;overflow:visible;text-overflow:clip}
+    .tablewrap th{font-size:11.5px;padding:10px 10px}
+    .tablewrap td.devname{max-width:none;white-space:nowrap}
+    .tablewrap td .code{white-space:nowrap;font-variant-numeric:tabular-nums}
+    .tablewrap th:last-child,.tablewrap td.acts{width:110px;min-width:110px;max-width:110px;padding:8px 4px;text-align:center}
+    .tablewrap td.acts .btns{justify-content:center;gap:4px;flex-wrap:nowrap}
     @media (max-width:640px){
-      .tablewrap table{table-layout:auto;width:100%}
-      .tablewrap th:nth-child(1),.tablewrap th:nth-child(2),.tablewrap th:nth-child(3),.tablewrap th:nth-child(5),.tablewrap th:nth-child(8){width:0}
-      .tablewrap th:nth-child(4){width:auto}
-      .tablewrap th:nth-child(6){width:46px}
-      .tablewrap th:nth-child(7){width:58px}
-      .tablewrap th:last-child,.tablewrap td.acts{width:104px}
-      .tablewrap td.devname{max-width:none;white-space:nowrap}
+      .tablewrap th,.tablewrap td{padding:5px 4px;font-size:10.5px}
+      .tablewrap th:last-child,.tablewrap td.acts{width:104px;min-width:104px;max-width:104px}
+      .tablewrap td.devname{white-space:nowrap}
+      .tablewrap td .code,.tablewrap .code{font-size:9px;letter-spacing:0}
       .csm{font-size:8px;letter-spacing:.2px}
     }
   </style>
