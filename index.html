@@ -396,12 +396,12 @@
           <option value="mixora-clients">Mixora Clients — موبايل</option>
         </select>
         <div class="mut" style="font-size:11px;line-height:1.7;margin:-4px 0 8px">الديسكتوب: كود 20 حرف. الموبايل: ترخيص طويل موقّع (بايلود.توقيع) — ده الوحيد اللي تطبيق Mixora Clients بيقبله، وبيتبعت للجهاز على السيرفر كمان.</div>
-        <input id="gdev" class="gfield" placeholder="كود الجهاز (مثال: SS-XXXX-XXXX-XXXX)" style="text-transform:uppercase" oninput="genHint()">
+        <input id="gdev" class="gfield" placeholder="كود الجهاز زي ما هو على الشاشة (بمسافات أو شرطات)" style="text-transform:uppercase" oninput="genHint()">
         <select id="gdays" class="gfield" onchange="var c=document.getElementById('gcustom');c.style.display=(this.value==='-1')?'inline-block':'none';">
+          <option value="0" selected>مدى الحياة (بدون انتهاء)</option>
           <option value="30">30 يوم</option>
           <option value="90">90 يوم</option>
-          <option value="365" selected>سنة</option>
-          <option value="0">دائم</option>
+          <option value="365">سنة</option>
           <option value="-1">مدة مخصصة…</option>
         </select>
         <input id="gcustom" class="gfield" type="number" min="1" max="3650" placeholder="أيام" style="display:none">
@@ -530,8 +530,15 @@
     };
   }
 
+  function cleanDev(raw) {
+    var v = String(raw || '').replace(/[\s\u00A0\u200B\u200E\u200F\-]+/g, '').toUpperCase();
+    if (!v) return '';
+    if (/^[0-9A-Z]{16}$/.test(v)) return v.slice(0,4) + '-' + v.slice(4,8) + '-' + v.slice(8,12) + '-' + v.slice(12,16);
+    if (/^[0-9A-Z]{20}$/.test(v)) return v.slice(0,5) + '-' + v.slice(5,10) + '-' + v.slice(10,15) + '-' + v.slice(15,20);
+    return v;
+  }
   function genHint() {
-    var v = (document.getElementById('gdev').value || '').trim().toUpperCase();
+    var v = cleanDev(document.getElementById('gdev').value);
     var hint = document.getElementById('ghint');
     if (!v) { hint.textContent = ''; return; }
     var known = STATE.devices.filter(function (d) { return (d.deviceCode || '').toUpperCase() === v; })[0];
@@ -539,31 +546,46 @@
   }
   function genCode() {
     var prog = document.getElementById('gprog').value;
-    var dev = (document.getElementById('gdev').value || '').trim().toUpperCase();
+    var dev = cleanDev(document.getElementById('gdev').value);
+    document.getElementById('gdev').value = dev;
     var days = document.getElementById('gdays').value;
     if (days === '-1') days = (document.getElementById('gcustom').value || '0');
+    var dnum = Number(days); if (isNaN(dnum) || dnum < 0) dnum = 0;
     if (!dev) { alert('اكتب كود الجهاز'); return; }
     if (prog === 'mixora-clients') {
       var out2 = document.getElementById('gout');
       out2.style.display = 'block';
       document.getElementById('gcode').textContent = '…';
       document.getElementById('gmeta').textContent = '';
-      renewApi(dev, 'mixora-clients', '', Number(days) || 365, function (res) {
+      var cb = function (res) {
         if (!res || !res.ok || !res.code) {
-          document.getElementById('gcode').textContent = 'مش قادر أولّد: ' + ((res && (res.error || res.pushErr)) || 'رد غير متوقع');
+          document.getElementById('gcode').textContent = 'مش قادر أولّد: ' + ((res && (res.error || res.err || res.pushErr)) || 'رد غير متوقع');
           return;
         }
         document.getElementById('gcode').textContent = res.code;
         document.getElementById('gmeta').textContent = 'ترخيص Mixora Clients — الصقه في التطبيق. '
-          + (res.expires ? ('ينتهي ' + fmtDay(res.expires)) : 'بدون انتهاء')
+          + ((dnum > 0 && res.expires) ? ('ينتهي ' + fmtDay(res.expires)) : 'بدون انتهاء (مدى الحياة)')
           + (res.pushed === false ? ' (اتولّد بس مش وصل للسيرفر)' : '');
-        logCode(prog, dev, Number(days) || 365, res.code);
-      });
+        logCode(prog, dev, dnum, res.code);
+      };
+      if (dnum === 0) {
+        var kn = STATE.devices.filter(function (d) { return (d.deviceCode || '').toUpperCase() === dev; })[0] || {};
+        var nm = kn.deviceName || '';
+        var payload = 'v1|' + dev + '|0|' + nm;
+        callApi('a=sign&tok=' + encodeURIComponent(TOKEN) + '&p=' + encodeURIComponent(payload), function (r1) {
+          if (!r1 || !r1.ok || !r1.s) { cb({ ok: false, error: (r1 && (r1.err || r1.error)) || 'sign failed' }); return; }
+          callApi('a=setlic&tok=' + encodeURIComponent(TOKEN) + '&d=' + encodeURIComponent(dev) + '&lic=' + encodeURIComponent(r1.s) + '&n=' + encodeURIComponent(nm), function (r2) {
+            cb({ ok: true, code: r1.s, pushed: !!(r2 && r2.ok), pushErr: (r2 && r2.err) || '' });
+          }, function (e2) { cb({ ok: true, code: r1.s, pushed: false, pushErr: String(e2) }); });
+        }, function (e1) { cb({ ok: false, error: String(e1) }); });
+      } else {
+        renewApi(dev, 'mixora-clients', '', dnum, cb);
+      }
       return;
     }
     var url = API_URL + (API_URL.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now()
       + '&action=adminCode&token=' + encodeURIComponent(TOKEN)
-      + '&program=' + encodeURIComponent(prog) + '&deviceCode=' + encodeURIComponent(dev) + '&days=' + encodeURIComponent(days);
+      + '&program=' + encodeURIComponent(prog) + '&deviceCode=' + encodeURIComponent(dev) + '&days=' + encodeURIComponent(dnum);
     var out = document.getElementById('gout');
     out.style.display = 'block';
     document.getElementById('gcode').textContent = '…';
@@ -645,7 +667,7 @@
 
   function renewApi(code, program, date, days, cb) {
     var q = 'action=adminRenew&token=' + encodeURIComponent(TOKEN) + '&program=' + encodeURIComponent(program) + '&deviceCode=' + encodeURIComponent(code);
-    if (date) q += '&date=' + encodeURIComponent(date); else q += '&days=' + encodeURIComponent(days || 365);
+    if (date) q += '&date=' + encodeURIComponent(date); else q += '&days=' + encodeURIComponent(days > 0 ? days : 365);
     callApi(q, function (res) { cb(res || { ok: false, error: 'no response' }); }, function (err) { cb({ ok: false, error: String(err) }); });
   }
   function renewDev(code, program) {
