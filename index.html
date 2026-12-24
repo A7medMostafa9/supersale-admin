@@ -552,7 +552,7 @@
     var box = document.getElementById('filters');
     var defs = kind === 'req'
       ? [['all', 'الكل'], ['new', 'جديد'], ['done', 'تم']]
-      : [['all', 'الكل'], ['ok', 'شغال'], ['pend', 'مستني موافقة'], ['stop', 'موقوف/منتهي']];
+      : [['all', 'الكل'], ['ok', 'شغال'], ['pend', 'مستني موافقة'], ['stop', 'موقوف/مقفول']];
     box.innerHTML = defs.map(function (f) {
       return '<div class="fch' + (STATE.filter === f[0] ? ' on' : '') + '" onclick="setFilter(\'' + f[0] + '\')">' + f[1] + '</div>';
     }).join('');
@@ -574,7 +574,7 @@
             return '<div class="row" style="justify-content:space-between;align-items:center;border-top:1px solid #123243;padding:8px 0">'
               + '<span class="codeln" dir="ltr">' + x.d + (x.n ? ' · ' + x.n : '') + '</span>'
               + '<button onclick="restoreDev(\'' + x.d + '\',this)">رجّع</button></div>';
-          }).join('') : '<div class="mut">مفيش أجهزة محذوفة.</div>');
+          }).join('') : '<div class="mut">سلة المحذوفات فاضية</div>');
     }, function (err) { alert('مش قادر أقرأ المحذوفة: ' + err); });
   }
   function restoreDev(code, el) {
@@ -699,7 +699,7 @@
     var active = devs.filter(function (d) { return d.status === 'active'; }).length;
     var pend = devs.filter(function (d) { return d.status === 'pending'; }).length;
     var stop = devs.filter(function (d) { return d.status === 'stopped' || d.status === 'locked'; }).length;
-    document.getElementById('stats').innerHTML = stat(devs.length, 'أجهزة') + stat(active, 'مفعّل') + stat(pend, 'مستني موافقة') + stat(stop, 'موقوف');
+    document.getElementById('stats').innerHTML = stat(devs.length, 'أجهزة') + stat(active, 'مفعّل') + stat(pend, 'مستني موافقة') + stat(stop, 'موقوف/مقفول');
     document.getElementById('filters').innerHTML = '';
     document.querySelector('.tablewrap').style.display = '';
     setDeviceHead();
