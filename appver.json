@@ -18,12 +18,12 @@
       "notes": "تحديث من جوه التطبيق"
     },
     "mixora-admin": {
-      "versionCode": 32,
-      "versionName": "3.3.3",
-      "url": "https://github.com/A7medMostafa9/supersale-admin/releases/download/v3.3.3/Mixora-Admin-3.3.3.apk",
-      "md5": "1bbcd379f81577669c1e48374da13814",
-      "size": 1487929,
-      "notes": "تصميم الموبايل الجديد في وضع التطبيق بس، وزرار واتساب في كارت الجهاز، وإصلاحات الهيدر وسويتش البرنامج والفلاتر. الديسكتوب زي ما هو."
+      "versionCode": 33,
+      "versionName": "3.3.4",
+      "url": "https://a7medmostafa9.github.io/supersale-admin/apps/Mixora-Admin-3.3.4.apk",
+      "md5": "dd8e907bf0bc8eb25226e272f9074264",
+      "size": 1488970,
+      "notes": "تحميل التحديث بقى مباشر من نفس السيرفر (من غير redirect لجيتهاب)، والتطبيق بيتابع التحويلات بنفسه ويعيد المحاولة ويكمّل التحميل لو الاتصال قطع، ويتأكد من الحجم والبصمة قبل التثبيت."
     }
   }
 }
