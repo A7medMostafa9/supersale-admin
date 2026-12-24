@@ -18,12 +18,12 @@
       "notes": "تحديث من جوه التطبيق"
     },
     "mixora-admin": {
-      "versionCode": 27,
-      "versionName": "3.2.0",
-      "url": "https://a7medmostafa9.github.io/supersale-admin/apps/Mixora-Admin-3.2.0.apk",
-      "md5": "d01847e03f20eb5f1c084f7cfbb95e85",
-      "size": 1486393,
-      "notes": "إصلاح التحديث: التثبيت بقى على الـUI thread، ولو إذن التثبيت مقفول بيفتح الإعدادات بدل ما يرمي استثناء، ومش هيسأل تاني عن نفس النسخة لو قلت لاحقًا"
+      "versionCode": 31,
+      "versionName": "3.3.2",
+      "url": "https://github.com/A7medMostafa9/supersale-admin/releases/download/v3.3.2/Mixora-Admin-3.3.2.apk",
+      "md5": "e761c1a9e641ae8b1cd126b32f32cf21",
+      "size": 1487933,
+      "notes": "تصميم الموبايل الجديد (كروت + شريط سفلي) في وضع التطبيق بس، وزرار واتساب في كارت الجهاز. الديسكتوب زي ما هو."
     }
   }
 }
