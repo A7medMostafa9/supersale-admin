@@ -38,7 +38,6 @@
     .muted{color:#7fa9b9;font-size:11.5px}
     @media (max-width:640px){ .tablewrap table.dev td.dash{display:none} .tablewrap table.dev th:nth-child(1),.tablewrap table.dev th:nth-child(2),.tablewrap table.dev th:nth-child(3){display:none} }
     .tablewrap{overflow-x:auto;border-radius:12px}
-    .tablewrap th:last-child,.tablewrap td.acts{width:110px;white-space:nowrap}
     .btns button{white-space:nowrap}
     .tablewrap th,.tablewrap td{padding:8px 6px;font-size:12px}
     .gen{background:#0b2431;border:1px solid #17465a;border-radius:16px;padding:16px;margin-top:16px}
@@ -118,7 +117,6 @@
       .tablewrap th:nth-child(4){width:27%}
       .tablewrap th:nth-child(6){width:15%}
       .tablewrap th:nth-child(7){width:19%}
-      .tablewrap th:last-child,.tablewrap td.acts{width:39%}
       .tablewrap .code{font-size:9px;letter-spacing:0}
       .csm{display:block;font-size:8.5px;color:#7fa9b9;direction:ltr;letter-spacing:.3px;margin-top:1px}
       .tablewrap .chip{font-size:8.5px;padding:1px 5px}
@@ -216,14 +214,12 @@
     .ibtn.teal{color:#5fdcc4;background:rgba(55,194,168,.10);border-color:rgba(55,194,168,.32)}
     .ibtn.teal:hover:not(:disabled){background:rgba(55,194,168,.2);border-color:rgba(55,194,168,.55)}
     .btns{gap:6px}
-    .tablewrap th:last-child,.tablewrap td.acts{width:118px}
     td.devname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
     .nav a[data-k="dash"] .ic{color:#2ad8d8}
     .nav a[data-k="devices"] .ic{color:#6fa8ff}
     .nav a[data-k="trial-requests"] .ic{color:#f5bd6b}
     .nav a[data-k="gen"] .ic{color:#b28dff}
     .nav a[data-k="trash"] .ic{color:#ff9d8f}
-    @media (max-width:640px){ .ibtn{width:28px;height:28px;min-width:28px} .ibtn svg{width:14px;height:14px} .btns{gap:4px} .tablewrap td.acts{width:100px} td.devname{max-width:none} }
     .tablewrap td,.stat b,.cnm,.cf span,.gitem,.gfield,select,input{color:#ffffff}
     .tablewrap th{color:#b9d8e4}
     .tablewrap td.muted{color:#e2f2f8}
@@ -233,9 +229,6 @@
     .chip.pend{color:#ffcb7d}
     .chip.stop,.chip.lock{color:#ffb3a6}
     .chip.life{color:#6fe8cf}
-    @media (max-width:640px){ .tablewrap td.acts{width:106px} .ibtn{width:26px;height:26px;min-width:26px;border-radius:8px} .ibtn svg{width:13px;height:13px} }
-    .btns{flex-wrap:wrap!important;gap:6px}
-    @media (max-width:640px){ .btns{flex-wrap:nowrap!important;gap:4px;justify-content:flex-start} }
     /* === measured table alignment === */
     .tablewrap{overflow-x:auto;border-radius:12px}
     .tablewrap table{width:100%;min-width:0;table-layout:auto;border-collapse:collapse}
@@ -243,15 +236,42 @@
     .tablewrap th{font-size:12px;padding:10px 10px;font-weight:700}
     .tablewrap td.devname{max-width:none;white-space:nowrap}
     .tablewrap td .code{white-space:nowrap;font-variant-numeric:tabular-nums}
-    .tablewrap th:last-child,.tablewrap td.acts{width:110px;min-width:110px;max-width:110px;padding:8px 4px;text-align:center}
-    .tablewrap td.acts .btns{justify-content:center;gap:4px;flex-wrap:wrap}
     .dt1,.dt2{display:block;line-height:1.3;white-space:nowrap}
     @media (max-width:640px){
       .tablewrap th,.tablewrap td{padding:5px 4px;font-size:10.5px}
-      .tablewrap th:last-child,.tablewrap td.acts{width:104px;min-width:104px;max-width:104px}
       .tablewrap td.devname{white-space:nowrap}
       .tablewrap td .code,.tablewrap .code{font-size:9px;letter-spacing:0}
       .csm{font-size:8px;letter-spacing:.2px}
+    }
+    /* === جوّه تطبيق Mixora Admin: القايمة شريط سفلي دايمًا === */
+    html.inapp .shell{display:block;min-height:100vh;padding-bottom:58px}
+    html.inapp .side{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:56px;flex:0 0 auto;flex-direction:row;align-items:stretch;gap:0;padding:0;border-left:0;border-top:1px solid #17465a;background:#08202b;z-index:60}
+    html.inapp .side .brand,html.inapp .side .sfoot{display:none}
+    html.inapp .nav{flex-direction:row;width:100%;gap:0;align-items:stretch}
+    html.inapp .nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:6px 1px;border-radius:0;border:0;font-size:9px}
+    html.inapp .nav a.on{background:rgba(42,216,216,.14);border:0}
+    html.inapp .nav a .ic{font-size:15px;line-height:1}
+    html.inapp .nav a .lbl{font-size:8px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    html.inapp .nav a .cnt{display:none}
+    html.inapp .main{padding:8px 7px 14px}
+
+    /* === عمود الأزرار: قاعدة واحدة محسوبة === */
+    .tablewrap th:last-child,.tablewrap td.acts{width:110px;min-width:110px;max-width:110px;padding:8px 4px;text-align:center}
+    .tablewrap td.acts .btns{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center}
+    .tablewrap table.dev th:last-child,.tablewrap table.dev td.acts{width:110px;min-width:110px;max-width:110px}
+    .tablewrap table.dev td.acts .btns{flex-wrap:nowrap;gap:4px;justify-content:center}
+    @media (max-width:1199px){
+      .tablewrap th:last-child,.tablewrap td.acts{width:auto;min-width:74px;max-width:none;padding:6px 4px}
+      .tablewrap table.dev th:last-child,.tablewrap table.dev td.acts{width:auto;min-width:90px;max-width:none}
+    }
+    @media (max-width:640px){
+      .tablewrap table.req{display:none}
+      #cards.req{display:block!important}
+      .tablewrap th:last-child,.tablewrap td.acts{width:auto;min-width:60px;padding:5px 2px}
+      .tablewrap table.dev th:last-child,.tablewrap table.dev td.acts{width:90px;min-width:90px;max-width:90px;padding:5px 2px}
+      .tablewrap table.dev td.acts .btns{flex-wrap:nowrap;gap:4px;justify-content:center}
+      .tablewrap .ibtn{width:26px;height:26px;min-width:26px;border-radius:8px;padding:0}
+      .tablewrap .ibtn svg{width:13px;height:13px}
     }
     /* === responsive: table fits without horizontal scroll (target 1093) === */
     @media (max-width:1199px){
@@ -259,8 +279,6 @@
       .tablewrap th{font-size:12px;padding:8px 6px;font-weight:700}
       .tablewrap td{font-weight:500}
       .tablewrap td .code,.tablewrap .code{font-size:11px;letter-spacing:0}
-      .tablewrap th:last-child,.tablewrap td.acts{width:auto;min-width:74px;max-width:none;padding:6px 4px}
-      .tablewrap td.acts .btns{flex-wrap:wrap;gap:4px;justify-content:center}
       .tablewrap table.no-org th:nth-child(1),.tablewrap table.no-org td:nth-child(1),
       .tablewrap table.no-org th:nth-child(2),.tablewrap table.no-org td:nth-child(2),
       .tablewrap table.no-org th:nth-child(3),.tablewrap table.no-org td:nth-child(3){display:none}
@@ -351,6 +369,7 @@
   </div>
 
 <script>
+  if (/MixoraAdmin/i.test(navigator.userAgent)) { try { document.documentElement.classList.add('inapp'); } catch (e) {} }
   var TOKEN = localStorage.getItem('mixora.adminToken') || '';
   var STATE = { programs: [], devices: [], requests: [], tab: '', filter: 'all', lic: {}, view: 'dash', trash: [] };
 
@@ -645,6 +664,7 @@
   function expOf(d) { var e = STATE.lic[String(d.deviceCode || '').toUpperCase()]; if (!e || e === '-' || e === '0') return ''; return String(e); }
   function renderCards(list, kind) {
     var box = document.getElementById('cards');
+    if (box) box.className = 'cards ' + kind;
     if (!list.length) { box.innerHTML = '<div class="empty">مفيش حاجة في القسم ده</div>'; return; }
     box.innerHTML = list.map(function (d) {
       if (kind === 'req') {
