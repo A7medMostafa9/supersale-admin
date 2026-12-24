@@ -384,7 +384,7 @@
     box.innerHTML = defs.map(function (f) {
       return '<div class="fch' + (STATE.filter === f[0] ? ' on' : '') + '" onclick="setFilter(\'' + f[0] + '\')">' + f[1] + '</div>';
     }).join('');
-    if (kind !== 'req') box.innerHTML += '<div class="fch" onclick="showHidden()">المحذوفة</div>';
+
   }
   function setFilter(f) { STATE.filter = f; render(); }
   function showHidden() {
@@ -409,7 +409,7 @@
     if (el) el.disabled = true;
     callApi('action=adminHide&token=' + encodeURIComponent(TOKEN) + '&deviceCode=' + encodeURIComponent(code) + '&show=1', function (res) {
       if (!res || !res.ok) { alert('مش قادر أرجّع: ' + (res && res.error)); if (el) el.disabled = false; return; }
-      showHidden(); load();
+      STATE.trash = (STATE.trash || []).filter(function (x) { return x.d !== code; }); loadTrash(); load();
     }, function (err) { alert('مش قادر أرجّع: ' + err); if (el) el.disabled = false; });
   }
   function fmtDate(x) { try { return x ? new Date(x).toLocaleString('ar-EG', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'; } catch (e) { return '—'; } }
@@ -485,7 +485,9 @@
       return '<div class="tab' + (STATE.tab === p.key ? ' on' : '') + '" onclick="pick(\'' + p.key + '\')">' + p.name + ' <span style="opacity:.7">(' + count + ')</span></div>';
     }).join('');
     tabs.innerHTML += '<div class="tab' + (STATE.tab === 'trial-requests' ? ' on' : '') + '" onclick="pick(\'trial-requests\')">طلبات التجربة <span style="opacity:.7">(' + (STATE.requests || []).length + ')</span></div>';
+    tabs.innerHTML += '<div class="tab' + (STATE.tab === 'trash' ? ' on' : '') + '" onclick="pick(\'trash\')">سلة المحذوفات <span style="opacity:.7">(' + (STATE.trash || []).length + ')</span></div>';
     if (STATE.tab === 'trial-requests') { renderRequests(); return; }
+    if (STATE.tab === 'trash') { renderTrash(); return; }
     setDeviceHead();
 
     var q = ((document.getElementById('flt') || {}).value || '').trim().toLowerCase();
@@ -568,7 +570,42 @@
   function pick(key) {
     STATE.tab = key; STATE.filter = 'all';
     var f = document.getElementById('flt'); if (f) f.value = '';
+    if (key === 'trash') loadTrash();
     render();
+  }
+  function loadTrash() {
+    callApi('action=adminHidden&token=' + encodeURIComponent(TOKEN), function (res) {
+      STATE.trash = (res && res.ok && res.hidden) ? res.hidden : [];
+      STATE.trashErr = (res && !res.ok) ? (res.error || '') : '';
+      render();
+    }, function (err) { STATE.trashErr = String(err); render(); });
+  }
+  function renderTrash() {
+    var th = document.querySelector('.tablewrap table thead');
+    if (th) { th.innerHTML = '<tr><th>الجهاز</th><th>كود الجهاز</th><th>تاريخ الحذف</th><th></th></tr>'; th.setAttribute('data-kind', 'trash'); }
+    var g = document.getElementById('gen'); if (g) g.style.display = 'none';
+    var cards = document.getElementById('cards');
+    var rows = document.getElementById('rows');
+    var list = STATE.trash || [];
+    if (!list.length) {
+      cards.innerHTML = '<div class="empty">سلة المحذوفات فاضية</div>';
+      rows.innerHTML = '';
+      return;
+    }
+    var when = function (t) { return t ? new Date(t).toLocaleString('ar-EG') : '—'; };
+    cards.innerHTML = list.map(function (x) {
+      return '<div class="card"><div class="chd"><div class="cnm">' + esc(x.n || 'بدون اسم') + '</div><span class="chip stop">محذوف</span></div>'
+        + '<div class="cgrid">'
+        + '<div class="cf wide"><b>كود الجهاز</b><span class="codeln">' + x.d + '</span></div>'
+        + '<div class="cf"><b>تاريخ الحذف</b><span>' + when(x.t) + '</span></div>'
+        + '</div><div class="cacts"><button onclick="restoreDev(\'' + x.d + '\',this)">رجّع</button></div></div>';
+    }).join('');
+    rows.innerHTML = list.map(function (x) {
+      return '<tr><td data-l="الجهاز">' + esc(x.n || '—') + '</td>'
+        + '<td data-l="كود الجهاز"><span class="code">' + x.d + '</span></td>'
+        + '<td data-l="تاريخ الحذف" class="muted">' + when(x.t) + '</td>'
+        + '<td class="acts"><div class="btns"><button onclick="restoreDev(\'' + x.d + '\',this)">رجّع</button></div></td></tr>';
+    }).join('');
   }
 
   // التحديث فوري في الشاشة (optimistic) والنداء للسيرفر في نفس اللحظة، ولو فشل بيرجع الحالة.
