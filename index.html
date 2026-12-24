@@ -336,6 +336,7 @@
       <tbody id="rows"></tbody>
     </table>
     </div>
+    <div class="empty" id="tempty" style="display:none">سلة المحذوفات فاضية</div>
     <div class="cards" id="cards"></div>
     <div class="gen" id="gen">
       <h3 style="font-size:15px;margin-bottom:8px">مولّد أكواد التفعيل</h3>
@@ -786,6 +787,7 @@
     var tw = document.querySelector('.tablewrap'); if (tw && on) tw.style.display = 'none';
   }
   function render() {
+    var _te=document.getElementById("tempty"); if(_te) _te.style.display="none";
     document.body.setAttribute('data-view', STATE.view || 'dash');
     renderWarn();
     renderNav();
@@ -900,11 +902,14 @@
     var cards = document.getElementById('cards');
     var rows = document.getElementById('rows');
     var list = STATE.trash || [];
+    var te = document.getElementById('tempty');
     if (!list.length) {
-      cards.innerHTML = '<div class="empty">سلة المحذوفات فاضية</div>';
+      cards.innerHTML = '';
       rows.innerHTML = '';
+      if (te) te.style.display = 'block';
       return;
     }
+    if (te) te.style.display = 'none';
     var when = function (t) { return fmtDT(t); };
     cards.innerHTML = list.map(function (x) {
       return '<div class="card"><div class="chd"><div class="cnm">' + esc(x.n || 'بدون اسم') + '</div><span class="chip stop">محذوف</span></div>'
@@ -994,6 +999,7 @@
   }
 
   function renderRequests() {
+    var _te=document.getElementById("tempty"); if(_te) _te.style.display="none";
     var tb = document.querySelector('.tablewrap table');
     if (tb) { tb.classList.remove('dev', 'no-org'); tb.classList.add('req'); }
     var th = document.querySelector('.tablewrap table thead');
