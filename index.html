@@ -220,7 +220,7 @@
     .tablewrap{overflow-x:auto;border-radius:12px}
     .tablewrap table{width:100%;min-width:0;table-layout:auto;border-collapse:collapse}
     .tablewrap th,.tablewrap td{padding:8px 10px;text-align:center;vertical-align:middle;white-space:nowrap;font-size:12px;line-height:1.5;overflow:visible;text-overflow:clip}
-    .tablewrap th{font-size:11.5px;padding:10px 10px}
+    .tablewrap th{font-size:12px;padding:10px 10px;font-weight:700}
     .tablewrap td.devname{max-width:none;white-space:nowrap}
     .tablewrap td .code{white-space:nowrap;font-variant-numeric:tabular-nums}
     .tablewrap th:last-child,.tablewrap td.acts{width:110px;min-width:110px;max-width:110px;padding:8px 4px;text-align:center}
@@ -234,10 +234,11 @@
     }
     /* === responsive: table fits without horizontal scroll (target 1093) === */
     @media (max-width:1199px){
-      .tablewrap th,.tablewrap td{padding:6px 8px;font-size:11px}
-      .tablewrap th{font-size:10.5px;padding:8px}
+      .tablewrap th,.tablewrap td{padding:6px 6px;font-size:11.5px}
+      .tablewrap th{font-size:12px;padding:8px 6px;font-weight:700}
+      .tablewrap td{font-weight:500}
       .tablewrap td .code,.tablewrap .code{font-size:11px;letter-spacing:0}
-      .tablewrap th:last-child,.tablewrap td.acts{width:104px;min-width:104px;max-width:104px;padding:6px 4px}
+      .tablewrap th:last-child,.tablewrap td.acts{width:98px;min-width:98px;max-width:98px;padding:6px 2px}
       .tablewrap table.no-org th:nth-child(1),.tablewrap table.no-org td:nth-child(1),
       .tablewrap table.no-org th:nth-child(2),.tablewrap table.no-org td:nth-child(2),
       .tablewrap table.no-org th:nth-child(3),.tablewrap table.no-org td:nth-child(3){display:none}
@@ -283,7 +284,7 @@
     <div id="warn" style="display:none"></div>
     <div class="progsw" id="progsw"></div>
     <div class="filters" id="filters"></div>
-    <div style="margin:0 0 10px"><input id="flt" placeholder="فلترة بالاسم أو المنشأة أو التليفون أو كود الجهاز" oninput="render()" style="width:100%;height:40px"></div>
+    <div style="margin:0 0 10px"><input id="flt" placeholder="ابحث بالاسم أو المنشأة أو التليفون أو كود الجهاز" oninput="render()" style="width:100%;height:40px"></div>
     <div class="stats" id="stats"></div>
     <div class="tablewrap">
     <table>
@@ -658,7 +659,7 @@
   function renderNav() {
     var items = [['dash', 'لوحة التحكم', IC.dash, ''], ['devices', 'أجهزتي', IC.devices, STATE.devices.length],
                  ['trial-requests', 'طلبات التجربة', IC.req, (STATE.requests || []).length],
-                 ['gen', 'مولد أكواد يدوي', IC.gen, ''],
+                 ['gen', 'مولّد أكواد يدوي', IC.gen, ''],
                  ['trash', 'سلة المحذوفات', IC.trash, (STATE.trash || []).length]];
     document.getElementById('nav').innerHTML = items.map(function (it) {
       return '<a data-k="' + it[0] + '" class="' + (STATE.view === it[0] ? 'on' : '') + '" onclick="pick(\'' + it[0] + '\')">'
@@ -721,7 +722,7 @@
     var title = document.getElementById('ptitle'), sub = document.getElementById('psub');
     var progsw = document.getElementById('progsw');
     progsw.innerHTML = '';
-    if (STATE.view === 'gen') { title.textContent = 'مولد أكواد يدوي'; sub.textContent = 'كود تفعيل لجهاز أوفلاين — من غير ما يتصل بالسيرفر'; document.querySelector('.tablewrap').style.display = 'none'; document.getElementById('cards').innerHTML = ''; return; }
+    if (STATE.view === 'gen') { title.textContent = 'مولّد أكواد يدوي'; sub.textContent = 'كود تفعيل لجهاز أوفلاين — من غير ما يتصل بالسيرفر'; document.querySelector('.tablewrap').style.display = 'none'; document.getElementById('cards').innerHTML = ''; return; }
     if (STATE.view === 'trash') { title.textContent = 'سلة المحذوفات'; sub.textContent = 'الأجهزة المحذوفة — تقدر ترجّع أي واحد'; renderTrash(); return; }
     if (STATE.view === 'trial-requests') { title.textContent = 'طلبات التجربة'; sub.textContent = 'طلبات النسخة التجريبية'; renderRequests(); return; }
     if (STATE.view !== 'devices') { title.textContent = 'لوحة التحكم'; sub.textContent = 'نظرة سريعة على الأجهزة والطلبات'; renderDash(); return; }
@@ -891,7 +892,7 @@
   function setDeviceHead() {
     var th = document.querySelector('.tablewrap table thead');
     if (th && th.getAttribute('data-kind') !== 'dev') { th.innerHTML = DEV_HEAD; th.setAttribute('data-kind', 'dev'); }
-    var f = document.getElementById('flt'); if (f) f.placeholder = 'فلترة بالاسم أو المنشأة أو التليفون أو كود الجهاز';
+    var f = document.getElementById('flt'); if (f) f.placeholder = 'ابحث بالاسم أو المنشأة أو التليفون أو كود الجهاز';
   }
 
   function loadLicences() {
@@ -923,7 +924,7 @@
     var th = document.querySelector('.tablewrap table thead');
     if (th) { th.innerHTML = REQ_HEAD; th.setAttribute('data-kind', 'req'); }
     var g = document.getElementById('gen'); if (g) g.style.display = 'none';
-    var f = document.getElementById('flt'); if (f) f.placeholder = 'فلترة بالاسم أو النشاط أو الواتساب أو المحافظة';
+    var f = document.getElementById('flt'); if (f) f.placeholder = 'ابحث بالاسم أو النشاط أو الواتساب أو المحافظة';
     var q = ((document.getElementById('flt') || {}).value || '').trim().toLowerCase();
     var all = STATE.requests || [];
     var list = all.filter(function (r) {
