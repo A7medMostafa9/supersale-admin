@@ -417,7 +417,16 @@
     html.inapp #gcode{flex:1;min-height:130px;display:flex;align-items:center;justify-content:center;font-size:13.5px;line-height:1.85;border-radius:16px;padding:16px}
     html.inapp #gout .btn{height:58px;border-radius:15px;font-size:16px}
     html.inapp #gmeta{font-size:13px}
-    html.inapp #glog{overflow:hidden;margin-top:auto!important}
+    html.inapp #glog{flex:1 1 auto;min-height:0;overflow:auto;margin-top:12px!important;background:#0b1b29;border:1px solid #14344a;border-radius:16px;padding:12px 14px}
+    html.inapp #mlist{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+    html.inapp #mlist:empty{display:none}
+    html.inapp #mlist .mrow:only-child{flex:1 1 auto;justify-content:space-between;padding:18px 16px}
+    html.inapp #mlist .mrow:only-child .g2{gap:12px}
+    html.inapp #mlist .mrow:only-child .g2 .cell{padding:16px 13px}
+    html.inapp #mlist .mrow:only-child .g2 .cell span{font-size:14.5px}
+    html.inapp #mlist .mrow:only-child .l3 .code{font-size:16.5px}
+    html.inapp #mlist .mrow:only-child .ics .ibtn{height:54px}
+    html.inapp #dashsum{min-height:0}
     @media (max-width:345px){
       html.inapp .progsw > .fch{font-size:12.5px;padding:11px 5px}
       html.inapp .filters > .fch{font-size:13px;padding:10px 11px}
