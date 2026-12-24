@@ -393,8 +393,8 @@
       <div class="grow">
         <select id="gprog" class="gfield">
           <option value="super-sale-desktop">Super Sale — ديسكتوب</option>
-          <option value="mixora-clients">Mixora Clients — موبايل</option>
         </select>
+        <div class="mut" style="font-size:11px;line-height:1.7;margin:-4px 0 8px">الأكواد دي لبرامج الديسكتوب بس. أجهزة Mixora Clients (الموبايل) بتتفعّل من تاب «أجهزتي» — موافقة أو إزالة إيقاف، والترخيص بيوصلها لوحدها.</div>
         <input id="gdev" class="gfield" placeholder="كود الجهاز (مثال: SS-XXXX-XXXX-XXXX)" style="text-transform:uppercase" oninput="genHint()">
         <select id="gdays" class="gfield" onchange="var c=document.getElementById('gcustom');c.style.display=(this.value==='-1')?'inline-block':'none';">
           <option value="30">30 يوم</option>
@@ -694,6 +694,20 @@
     }, function (err) { alert('مش قادر أرجّع: ' + err); if (el) el.disabled = false; });
   }
   function fmtDate(x) { return fmtDT(x); }
+  function parseRevoke(p) {
+    var out = {};
+    try {
+      var b = String(p || '').split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var txt = atob(b);
+      var f = txt.split('|');
+      if (f.length >= 4 && f[0] === 'r1') {
+        for (var i = 3; i < f.length; i++) { var c = String(f[i] || '').trim().toUpperCase(); if (c) out[c] = 1; }
+      }
+    } catch (e) {}
+    return out;
+  }
+  function isRevoked(d) { return !!(STATE.rev || {})[String(d.deviceCode || '').toUpperCase()]; }
   function licExp(d) {
     var raw = (STATE.licPayload || {})[String(d.deviceCode || '').toUpperCase()];
     if (!raw) return '';
@@ -724,7 +738,9 @@
     var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : 'موقوف';
     var acts = d.status === 'pending'
       ? ibtn(d, 'approve', 'موافقة', 'ok', BI.check) + ibtn(d, 'delete', 'رفض', 'no', BI.x)
-      : (d.status === 'active' ? ibtn(d, 'stop', 'إيقاف', 'no', BI.pause) : ibtn(d, 'resume', 'إعادة تشغيل', 'ok', BI.play))
+      : (d.status === 'active'
+          ? (isRevoked(d) ? ibtn(d, 'resume', 'إزالة الإيقاف', 'ok', BI.play) : ibtn(d, 'stop', 'إيقاف', 'no', BI.pause))
+          : ibtn(d, 'resume', 'إعادة تشغيل', 'ok', BI.play))
         + ibtn(d, 'delete', 'حذف', 'no', BI.trash) + idate(d, 'تعديل تاريخ الانتهاء');
     var pr = [];
     if (d.company) pr.push(pairM('المنشأة', esc(d.company)));
@@ -732,7 +748,7 @@
     if (d.phone) pr.push(pairM('تليفون', d.phone, 1));
     var ident = pr.length ? pr.join('<span class="dot">•</span>') : '<span class="pair"><span class="k">منشأة / صاحب المكان / تليفون</span><span class="v">—</span></span>';
     return '<div class="mrow">'
-      + '<div class="l1"><div class="nm">' + esc(d.deviceName || d.company || d.deviceCode) + '</div><span class="chip ' + cls + '">' + label + '</span>'
+      + '<div class="l1"><div class="nm">' + esc(d.deviceName || d.company || d.deviceCode) + '</div><span class="chip ' + cls + '">' + label + '</span>' + (isRevoked(d) ? '<span class="chip lock">موقوف من السيرفر</span>' : '')
       + '<div class="ics">' + acts + '</div></div>'
       + '<div class="idl">' + ident + '</div>'
       + '<div class="l3"><span class="k">كود الجهاز</span><span class="code">' + d.deviceCode + '</span></div>'
@@ -854,7 +870,9 @@
     var extra = idate(d, 'تعديل تاريخ الانتهاء');
     var actions = d.status === 'pending'
       ? ibtn(d, 'approve', 'موافقة', 'ok', BI.check) + ibtn(d, 'delete', 'رفض', 'no', BI.x)
-      : (d.status === 'active' ? ibtn(d, 'stop', 'إيقاف', 'no', BI.pause) : ibtn(d, 'resume', 'إعادة تشغيل', 'ok', BI.play)) + ibtn(d, 'delete', 'حذف', 'no', BI.trash) + extra;
+      : (d.status === 'active'
+          ? (isRevoked(d) ? ibtn(d, 'resume', 'إزالة الإيقاف', 'ok', BI.play) : ibtn(d, 'stop', 'إيقاف', 'no', BI.pause))
+          : ibtn(d, 'resume', 'إعادة تشغيل', 'ok', BI.play)) + ibtn(d, 'delete', 'حذف', 'no', BI.trash) + extra;
     var exv = expText(d);
     var exHtml = (exv === 'مدى الحياة') ? '<span class="chip life">مدى الحياة</span>' : exv;
     return '<tr id="row-' + d.deviceCode + '">'
@@ -863,7 +881,7 @@
       + '<td data-l="التليفون" dir="ltr" class="' + (d.phone ? '' : 'dash') + '">' + (d.phone || '—') + '</td>'
       + '<td data-l="الجهاز" class="devname">' + esc(d.deviceName || '—') + '<span class="csm">' + d.deviceCode + '</span></td>'
       + '<td data-l="كود الجهاز"><span class="code">' + d.deviceCode + '</span></td>'
-      + '<td data-l="الحالة"><span class="chip ' + cls + '">' + label + '</span></td>'
+      + '<td data-l="الحالة"><span class="chip ' + cls + '">' + label + '</span>' + (isRevoked(d) ? ' <span class="chip lock">موقوف من السيرفر</span>' : '') + '</td>'
       + '<td data-l="الانتهاء" class="muted">' + exHtml + '</td>'
       + '<td data-l="آخر اتصال" class="muted">' + fmtDT2(d.lastSeen) + '</td>'
       + '<td class="acts"><div class="btns">' + actions + '</div></td></tr>';
@@ -1099,6 +1117,7 @@
       STATE.licFailed = false;
       STATE.licLoaded = true;
       STATE.licPayload = {};
+      STATE.rev = parseRevoke(res.p);
       res.devices.forEach(function (x) {
         var k = String(x.d || '').toUpperCase();
         STATE.lic[k] = String(x.e || '');
