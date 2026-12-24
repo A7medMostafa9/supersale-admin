@@ -66,6 +66,9 @@
       .btns{justify-content:flex-start;margin-top:4px}
       button{white-space:nowrap;padding:9px 14px}
       .stat{min-width:calc(50% - 6px)}
+      td[data-l]:before{content:attr(data-l);display:block;color:#8fc3d4;font-size:10.5px;font-weight:600;margin-bottom:1px}
+      td:first-child:before{content:none}
+      td.acts{padding-top:8px}
     }
   </style>
 </head>
@@ -351,12 +354,12 @@
           ? btn(d, 'stop', 'إيقاف', 'no')
           : btn(d, 'resume', 'إعادة تشغيل', '') ) + btn(d, 'delete', 'حذف', 'no');
       return '<tr id="row-' + d.deviceCode + '">'
-        + '<td class="' + (d.company ? '' : 'dash') + '">' + (d.company || '—') + '</td>'
-        + '<td class="' + (d.contact ? '' : 'dash') + '">' + (d.contact || '—') + '</td>'
-        + '<td dir="ltr" class="' + (d.phone ? '' : 'dash') + '">' + (d.phone || '—') + '</td>'
-        + '<td>' + (d.deviceName || '—') + '</td><td><span class="code">' + d.deviceCode + '</span></td>'
-        + '<td><span class="chip ' + cls + '">' + label + '</span></td><td class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
-        + '<td><div class="btns">' + actions + '</div></td></tr>';
+        + '<td data-l="المنشأة" class="' + (d.company ? '' : 'dash') + '">' + (d.company || '—') + '</td>'
+        + '<td data-l="صاحب المكان" class="' + (d.contact ? '' : 'dash') + '">' + (d.contact || '—') + '</td>'
+        + '<td data-l="التليفون" dir="ltr" class="' + (d.phone ? '' : 'dash') + '">' + (d.phone || '—') + '</td>'
+        + '<td data-l="الجهاز">' + (d.deviceName || '—') + '</td><td data-l="كود الجهاز"><span class="code">' + d.deviceCode + '</span></td>'
+        + '<td data-l="الحالة"><span class="chip ' + cls + '">' + label + '</span></td><td data-l="آخر اتصال" class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
+        + '<td class="acts"><div class="btns">' + actions + '</div></td></tr>';
     }).join('');
   }
 
@@ -431,10 +434,10 @@
         ? '<button onclick="reqAct(\'' + r.requestNumber + '\',\'new\',this)">رجّعها جديدة</button>'
         : '<button class="ok" onclick="reqAct(\'' + r.requestNumber + '\',\'done\',this)">تم</button>')
         + '<button class="no" onclick="reqAct(\'' + r.requestNumber + '\',\'delete\',this)">حذف</button>';
-      return '<tr><td><span class="code">' + (r.requestNumber || '—') + '</span></td><td>' + (r.name || '—') + '</td><td>' + (r.business || '—') + '</td>'
-        + '<td>' + waCell + '</td><td>' + (r.governorate || '—') + '</td><td>' + (r.branches || '—') + '</td><td>' + (r.program || '—') + '</td>'
-        + '<td>' + (r.type || '—') + '</td><td class="muted">' + when + '</td><td><span class="chip ' + cls + '">' + (r.status || 'جديد') + '</span></td>'
-        + '<td><div class="btns">' + acts + '</div></td></tr>';
+      return '<tr><td data-l="رقم الطلب"><span class="code">' + (r.requestNumber || '—') + '</span></td><td data-l="الاسم">' + (r.name || '—') + '</td><td data-l="النشاط">' + (r.business || '—') + '</td>'
+        + '<td data-l="الواتساب">' + waCell + '</td><td data-l="المحافظة">' + (r.governorate || '—') + '</td><td data-l="الفروع">' + (r.branches || '—') + '</td><td data-l="البرنامج">' + (r.program || '—') + '</td>'
+        + '<td data-l="نوع الطلب">' + (r.type || '—') + '</td><td data-l="التاريخ" class="muted">' + when + '</td><td data-l="الحالة"><span class="chip ' + cls + '">' + (r.status || 'جديد') + '</span></td>'
+        + '<td class="acts"><div class="btns">' + acts + '</div></td></tr>';
     }).join('');
   }
 
