@@ -135,7 +135,16 @@
       .fch{font-size:10.5px;padding:5px 9px}
     }
     @media (max-width:640px){
-      .side{width:58px;flex:0 0 58px;padding:8px 4px}
+      /* الموبايل: القايمة شريط سفلي بعرض الشاشة — كل البنود في سطر واحد */
+      .shell{display:block;min-height:100vh;padding-bottom:58px}
+      .side{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:56px;flex:0 0 auto;flex-direction:row;align-items:stretch;gap:0;padding:0;border-left:0;border-top:1px solid #17465a;background:#08202b;z-index:60}
+      .side .brand,.side .sfoot{display:none}
+      .nav{flex-direction:row;width:100%;gap:0;align-items:stretch}
+      .nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:4px 1px;border-radius:0;border:0;font-size:9px}
+      .nav a.on{background:rgba(42,216,216,.14);border:0}
+      .nav a .ic{font-size:15px;line-height:1}
+      .nav a .lbl{font-size:8px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+      .nav a .cnt{display:none}
       .nav a{padding:6px 0;gap:2px}
       .nav a .lbl{font-size:8px}
       .main{padding:8px 7px 14px}
@@ -548,6 +557,7 @@
   function renderNav() {
     var items = [['dash', 'لوحة التحكم', '▦', ''], ['devices', 'أجهزتي', '▤', STATE.devices.length],
                  ['trial-requests', 'طلبات التجربة', '✉', (STATE.requests || []).length],
+                 ['gen', 'مولد أكواد يدوي', '🔑', ''],
                  ['trash', 'سلة المحذوفات', '🗑', (STATE.trash || []).length]];
     document.getElementById('nav').innerHTML = items.map(function (it) {
       return '<a class="' + (STATE.view === it[0] ? 'on' : '') + '" onclick="pick(\'' + it[0] + '\')">'
@@ -586,13 +596,22 @@
     if (!devs.length) { rows.innerHTML = '<tr><td colspan="9" class="empty">مفيش أجهزة لسه</td></tr>'; return; }
     rows.innerHTML = devs.map(devRow).join('');
   }
+  function showGen(on) {
+    var g = document.getElementById('gen'); if (g) g.style.display = on ? '' : 'none';
+    var st = document.getElementById('stats'); if (st) st.style.display = on ? 'none' : '';
+    var fl = document.getElementById('flt'); if (fl && fl.parentNode) fl.parentNode.style.display = on ? 'none' : '';
+    var fi = document.getElementById('filters'); if (fi) fi.style.display = on ? 'none' : '';
+    var tw = document.querySelector('.tablewrap'); if (tw && on) tw.style.display = 'none';
+  }
   function render() {
     document.body.setAttribute('data-view', STATE.view || 'dash');
     renderWarn();
     renderNav();
+    showGen(STATE.view === 'gen');
     var title = document.getElementById('ptitle'), sub = document.getElementById('psub');
     var progsw = document.getElementById('progsw');
     progsw.innerHTML = '';
+    if (STATE.view === 'gen') { title.textContent = 'مولد أكواد يدوي'; sub.textContent = 'كود تفعيل لجهاز أوفلاين — من غير ما يتصل بالسيرفر'; document.querySelector('.tablewrap').style.display = 'none'; document.getElementById('cards').innerHTML = ''; return; }
     if (STATE.view === 'trash') { title.textContent = 'سلة المحذوفات'; sub.textContent = 'الأجهزة المحذوفة — تقدر ترجّع أي واحد'; renderTrash(); return; }
     if (STATE.view === 'trial-requests') { title.textContent = 'طلبات التجربة'; sub.textContent = 'طلبات النسخة التجريبية'; renderRequests(); return; }
     if (STATE.view !== 'devices') { title.textContent = 'لوحة التحكم'; sub.textContent = 'نظرة سريعة على الأجهزة والطلبات'; renderDash(); return; }
@@ -749,7 +768,6 @@
   function setDeviceHead() {
     var th = document.querySelector('.tablewrap table thead');
     if (th && th.getAttribute('data-kind') !== 'dev') { th.innerHTML = DEV_HEAD; th.setAttribute('data-kind', 'dev'); }
-    var g = document.getElementById('gen'); if (g) g.style.display = '';
     var f = document.getElementById('flt'); if (f) f.placeholder = 'فلترة بالاسم أو المنشأة أو التليفون أو كود الجهاز';
   }
 
