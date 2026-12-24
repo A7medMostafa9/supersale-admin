@@ -218,6 +218,30 @@
     @media (max-width:640px){ .tablewrap td.acts{width:106px} .ibtn{width:26px;height:26px;min-width:26px;border-radius:8px} .ibtn svg{width:13px;height:13px} }
     .btns{flex-wrap:nowrap!important;gap:6px}
     @media (max-width:640px){ .btns{flex-wrap:nowrap!important;gap:4px;justify-content:flex-start} }
+    .tablewrap{overflow-x:auto}
+    .tablewrap table{width:100%;min-width:0;table-layout:fixed}
+    .tablewrap th,.tablewrap td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+    .tablewrap th:nth-child(1){width:104px}
+    .tablewrap th:nth-child(2){width:92px}
+    .tablewrap th:nth-child(3){width:100px}
+    .tablewrap th:nth-child(4){width:auto}
+    .tablewrap th:nth-child(5){width:178px}
+    .tablewrap th:nth-child(6){width:74px}
+    .tablewrap th:nth-child(7){width:92px}
+    .tablewrap th:nth-child(8){width:104px}
+    .tablewrap th:last-child,.tablewrap td.acts{width:112px}
+    .code{white-space:nowrap;font-variant-numeric:tabular-nums}
+    td.devname{max-width:none}
+    @media (max-width:640px){
+      .tablewrap table{table-layout:auto;width:100%}
+      .tablewrap th:nth-child(1),.tablewrap th:nth-child(2),.tablewrap th:nth-child(3),.tablewrap th:nth-child(5),.tablewrap th:nth-child(8){width:0}
+      .tablewrap th:nth-child(4){width:auto}
+      .tablewrap th:nth-child(6){width:46px}
+      .tablewrap th:nth-child(7){width:58px}
+      .tablewrap th:last-child,.tablewrap td.acts{width:104px}
+      .tablewrap td.devname{max-width:none;white-space:nowrap}
+      .csm{font-size:8px;letter-spacing:.2px}
+    }
   </style>
 </head>
 <body>
@@ -638,6 +662,13 @@
         + (it[3] === '' ? '' : '<span class="cnt">' + it[3] + '</span>') + '</a>';
     }).join('');
   }
+  function fmtShort(x) {
+    try {
+      var dt = new Date(x);
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return p(dt.getDate()) + '/' + p(dt.getMonth() + 1) + ' ' + p(dt.getHours()) + ':' + p(dt.getMinutes());
+    } catch (e) { return '—'; }
+  }
   function devRow(d) {
     var cls = d.status === 'active' ? 'act' : d.status === 'pending' ? 'pend' : d.status === 'locked' ? 'lock' : 'stop';
     var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : 'موقوف';
@@ -655,7 +686,7 @@
       + '<td data-l="كود الجهاز"><span class="code">' + d.deviceCode + '</span></td>'
       + '<td data-l="الحالة"><span class="chip ' + cls + '">' + label + '</span></td>'
       + '<td data-l="الانتهاء" class="muted">' + exHtml + '</td>'
-      + '<td data-l="آخر اتصال" class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
+      + '<td data-l="آخر اتصال" class="muted">' + (d.lastSeen ? fmtShort(d.lastSeen) : '—') + '</td>'
       + '<td class="acts"><div class="btns">' + actions + '</div></td></tr>';
   }
   function renderDash() {
