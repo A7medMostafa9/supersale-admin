@@ -350,6 +350,66 @@
       .tablewrap .csm{display:block;font-size:9px;color:#7fa9b9;direction:ltr;letter-spacing:.3px;margin-top:1px}
       .tablewrap td.devname{white-space:nowrap;text-align:center}
     }
+
+    /* ==== وضع التطبيق: تصميم الموبايل v2 (موك أب) ==== */
+    html.inapp .main{display:flex;flex-direction:column;min-height:calc(100vh - 72px);padding:14px 14px 12px;gap:12px}
+    html.inapp .side{height:72px}
+    html.inapp .nav a .ic svg{width:22px;height:22px}
+    html.inapp .nav a .lbl{font-size:11px;margin-top:4px}
+    html.inapp .top{margin-bottom:0!important}
+    html.inapp .ptitle{font-size:21px}
+    html.inapp .psub{font-size:12.5px;margin-top:4px}
+    html.inapp .out{height:44px;border-radius:13px;font-size:14px;padding:0 16px}
+    html.inapp #verBtn{height:44px;border-radius:13px}
+    html.inapp .stats{grid-template-columns:1fr 1fr;gap:12px}
+    html.inapp .stat{padding:20px 16px;min-height:104px;border-radius:18px;display:flex;flex-direction:column;justify-content:center}
+    html.inapp .stat b{font-size:34px}
+    html.inapp .stat span{font-size:13.5px;margin-top:9px;white-space:normal}
+    html.inapp .progsw{display:flex;gap:9px;flex-wrap:nowrap}
+    html.inapp .progsw > *{flex:1 1 0;min-width:0;text-align:center;padding:12px 8px;font-size:14px;border-radius:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    html.inapp .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    html.inapp .filters > *{flex:0 0 auto}
+    html.inapp body[data-view="devices"] #stats,html.inapp body[data-view="trial-requests"] #stats,html.inapp body[data-view="trash"] #stats{display:none}
+    html.inapp body[data-view="devices"] .filters,html.inapp body[data-view="trial-requests"] .filters{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px}
+    html.inapp .filters::-webkit-scrollbar{display:none}
+    html.inapp .fch{font-size:14px;padding:11px 14px}
+    html.inapp .search{height:50px;border-radius:14px;font-size:14px}
+    html.inapp .mrow{background:#0f2032;border:1px solid #16394f;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;margin-bottom:11px}
+    html.inapp .mrow .l1{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
+    html.inapp .mrow .nm{font-size:17.5px;font-weight:700}
+    html.inapp .mrow .chip{font-size:12px;padding:5px 11px}
+    html.inapp .mrow .idl{font-size:12px;color:#9dbdcd;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    html.inapp .mrow .l3{display:flex;flex-direction:column;gap:4px}
+    html.inapp .mrow .l3 .k{font-size:11px;color:#7fa6bb}
+    html.inapp .mrow .l3 .code{font-size:15.5px}
+    html.inapp .mrow .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    html.inapp .mrow .g2 .cell{background:#0b1b29;border:1px solid #14344a;border-radius:12px;padding:10px 11px}
+    html.inapp .mrow .g2 .cell b{display:block;font-size:11px;color:#7fa6bb;margin-bottom:5px}
+    html.inapp .mrow .g2 .cell span{font-size:13.5px}
+    html.inapp .mrow .ics{display:flex;gap:9px;width:100%}
+    html.inapp .mrow .ics .ibtn{flex:1;height:48px;width:auto;border-radius:13px}
+    html.inapp .mrow .ics .ibtn svg{width:20px;height:20px}
+    html.inapp .mrow .ics .ibtn.wa{color:#4ade80;border-color:#1f7a4a;background:rgba(37,211,102,.14)}
+    html.inapp .mrow .ics .ibtn.wa svg{fill:currentColor;stroke:none}
+    html.inapp #mlist .brow{display:flex;gap:9px;width:100%;min-width:0}
+    html.inapp #mlist .brow .b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    html.inapp #mlist .brow .b{flex:1;height:48px;border-radius:13px;font-size:14px;display:flex;align-items:center;justify-content:center}
+    html.inapp #mlist .brow .b[href]{background:rgba(37,211,102,.14);border-color:#1f7a4a;color:#4ade80;font-weight:700}
+    html.inapp #dashsum{display:none!important}
+    html.inapp body[data-view="dash"] #dashsum{display:flex!important;flex-direction:column;gap:12px;flex:1;min-height:0;padding:0}
+    html.inapp .sumcard{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin:0;border-radius:18px;padding:16px;background:#0f2032;border:1px solid #16394f}
+    html.inapp .sumhd{font-size:15.5px;color:#e8f2f7;margin-bottom:6px}
+    html.inapp .drowsum{font-size:14.5px;padding:9px 0}
+    html.inapp .drowsum b{font-size:16px}
+    html.inapp #gen{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+    html.inapp #gen h3{font-size:18px}
+    html.inapp #gen .gfield{height:56px;border-radius:14px;font-size:16px}
+    html.inapp #gen .btn-primary{height:58px;border-radius:15px;font-size:17px}
+    html.inapp #gout[style*="block"]{display:flex!important;flex-direction:column;gap:10px;flex:1;min-height:0;margin-top:0}
+    html.inapp #gcode{flex:1;min-height:130px;display:flex;align-items:center;justify-content:center;font-size:13.5px;line-height:1.85;border-radius:16px;padding:16px}
+    html.inapp #gout .btn{height:58px;border-radius:15px;font-size:16px}
+    html.inapp #gmeta{font-size:13px}
+    html.inapp #glog{overflow:hidden}
   </style>
 </head>
 <body>
@@ -819,18 +879,25 @@
           ? (isRevoked(d) ? ibtn(d, 'resume', 'إزالة الإيقاف', 'ok', BI.play) : ibtn(d, 'stop', 'إيقاف', 'no', BI.pause))
           : ibtn(d, 'resume', 'إعادة تشغيل', 'ok', BI.play))
         + ibtn(d, 'delete', 'حذف', 'no', BI.trash) + idate(d, 'تعديل تاريخ الانتهاء');
+    var inapp = document.documentElement.className.indexOf('inapp') > -1;
+    if (inapp) {
+      var waNum = String(d.phone || '').replace(/[^0-9]/g, '');
+      if (waNum) acts += '<a class="ibtn wa" title="واتساب" aria-label="واتساب" target="_blank" href="https://wa.me/' + (waNum.charAt(0) === '0' ? '2' + waNum : waNum) + '">' + BI.wa + '</a>';
+    }
     var pr = [];
     if (d.company) pr.push(pairM('المنشأة', esc(d.company)));
     if (d.contact) pr.push(pairM('صاحب المكان', esc(d.contact)));
     if (d.phone) pr.push(pairM('تليفون', d.phone, 1));
     var ident = pr.length ? pr.join('<span class="dot">•</span>') : '<span class="pair"><span class="k">منشأة / صاحب المكان / تليفون</span><span class="v">—</span></span>';
+    var actsHtml = '<div class="ics">' + acts + '</div>';
     return '<div class="mrow">'
       + '<div class="l1"><div class="nm">' + esc(d.deviceName || d.company || d.deviceCode) + '</div><span class="chip ' + cls + '">' + label + '</span>'
-      + '<div class="ics">' + acts + '</div></div>'
+      + (inapp ? '' : actsHtml) + '</div>'
       + '<div class="idl">' + (isRevoked(d) ? '<span class="chip lock">موقوف من السيرفر</span>' : '') + ident + '</div>'
       + '<div class="l3"><span class="k">كود الجهاز</span><span class="code">' + d.deviceCode + '</span></div>'
       + '<div class="g2"><div class="cell"><b>آخر اتصال</b><span class="num">' + fmtDT2(d.lastSeen) + '</span></div>'
       + '<div class="cell"><b>الانتهاء</b><span class="num">' + expText(d) + '</span></div></div>'
+      + (inapp ? actsHtml : '')
       + '</div>';
   }
   function reqCardM(r) {
@@ -997,6 +1064,7 @@
     var tw = document.querySelector('.tablewrap'); if (tw && on) tw.style.display = 'none';
   }
   function render() {
+    document.body.setAttribute('data-view', STATE.view || '');
     var _te=document.getElementById("tempty"); if(_te) _te.style.display="none";
     var _ds=document.getElementById("dashsum"); if(_ds) _ds.style.display="none";
     var _cb=document.getElementById("cards"); if(_cb && STATE.view!=="trial-requests"){ _cb.className="cards"; _cb.innerHTML=""; }
@@ -1090,7 +1158,8 @@
     ver: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6M12 7.6v.1"/></svg>',
     cal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.2" width="17" height="15" rx="2.6"/><path d="M8 3.2v4M16 3.2v4M3.5 10.2h17"/></svg>',
     check: '<svg viewBox="0 0 24 24"><path d="M5 12.4l4.6 4.6L19 7.4"/></svg>',
-    x: '<svg viewBox="0 0 24 24"><path d="M6.2 6.2l11.6 11.6M17.8 6.2L6.2 17.8"/></svg>'
+    x: '<svg viewBox="0 0 24 24"><path d="M6.2 6.2l11.6 11.6M17.8 6.2L6.2 17.8"/></svg>',
+    wa: '<svg viewBox="0 0 24 24"><path d="M12.04 2.5c-5.23 0-9.48 4.24-9.48 9.47 0 1.67.44 3.3 1.27 4.74L2.5 21.5l4.93-1.29a9.46 9.46 0 0 0 4.61 1.18c5.22 0 9.47-4.25 9.47-9.48 0-2.53-.99-4.91-2.78-6.7a9.4 9.4 0 0 0-6.69-2.71zm5.5 13.4c-.23.65-1.35 1.25-1.86 1.32-.5.08-.97.11-1.66-.1-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36l.56.01c.18 0 .42-.07.65.5.23.56.8 1.95.87 2.09.07.14.12.3.02.49-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.23 1.6 1.99 1.1.98 2.02 1.28 2.31 1.43.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.13.07.73-.16 1.38z"/></svg>'
   };
   function ibtn(d, action, title, cls, icon) {
     return '<button class="ibtn ' + cls + '" title="' + title + '" aria-label="' + title + '" onclick="act(\'' + d.deviceCode + '\',\'' + action + '\',this)">' + icon + '</button>';
