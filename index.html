@@ -353,7 +353,8 @@
     if (!confirm('تجديد سنة للجهاز ' + code + '؟\n' + (cur ? 'الانتهاء الحالي: ' + cur : 'لسه مفيش انتهاء') + '\nهيتحسب سنة من النهارده.')) return;
     renewApi(code, program, '', 365, function (res) {
       if (!res.ok) { alert('مش قادر أجدّد: ' + (res.error || '')); return; }
-      alert('اتجدد لحد ' + res.expires + (res.pushed === false ? '\n(الكود اتولد بس ما وصلش للسيرفر — ابعته يدوي)' : ''));
+      if (res.pushed === false) alert('اتجدد لحد ' + res.expires + '\nبس الكود ما وصلش للسيرفر تلقائيًا. ابعت الكود ده للجهاز يدوي:\n\n' + (res.code || '(الكود مش رجع من السيرفر)'));
+      else alert('اتجدد لحد ' + res.expires + (res.pushed === true ? ' واتدفع للجهاز.' : ''));
       load();
     });
   }
@@ -365,7 +366,8 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(v.trim())) { alert('التاريخ لازم يكون بالشكل 2027-01-31'); return; }
     renewApi(code, program, v.trim(), 0, function (res) {
       if (!res.ok) { alert('مش قادر أعدّل: ' + (res.error || '')); return; }
-      alert('بقى بينتهي ' + res.expires + (res.pushed === false ? '\n(الكود اتولد بس ما وصلش للسيرفر — ابعته يدوي)' : ''));
+      if (res.pushed === false) alert('بقى بينتهي ' + res.expires + '\nبس الكود ما وصلش للسيرفر تلقائيًا. ابعت الكود ده للجهاز يدوي:\n\n' + (res.code || '(الكود مش رجع من السيرفر)'));
+      else alert('بقى بينتهي ' + res.expires + (res.pushed === true ? ' واتدفع للجهاز.' : ''));
       load();
     });
   }
@@ -393,7 +395,7 @@
         var acts2 = (d.status === 'تم'
           ? '<button onclick="reqAct(\'' + d.requestNumber + '\',\'new\',this)">رجّعها جديدة</button>'
           : '<button class="ok" onclick="reqAct(\'' + d.requestNumber + '\',\'done\',this)">تم</button>')
-          + '<button class="no" onclick="reqAct(\'' + d.requestNumber + '\',\'del\',this)">حذف</button>';
+          + '<button class="no" onclick="reqDel(\'' + d.requestNumber + '\',this)">حذف</button>';
         return '<div class="card"><div class="chd"><div class="cnm">' + (d.name || '—') + '</div>'
           + '<span class="chip ' + cls2 + '">' + (d.status || 'جديد') + '</span></div>'
           + '<div class="cgrid">'
@@ -483,8 +485,13 @@
   function act(code, action, el) {
     var device = STATE.devices.filter(function (d) { return d.deviceCode === code && d.program === STATE.tab; })[0];
     if (!device) return;
+    if (action === 'delete') {
+      var nm = device.deviceName || device.company || code;
+      if (!confirm('حذف الجهاز نهائيًا من القايمة؟\n' + nm + '\nكود: ' + code + '\nمش هيقدر يشتغل بعدها.')) return;
+    }
     var before = device.status;
-    if (action === 'delete') STATE.devices = STATE.devices.filter(function (d) { return !(d.deviceCode === code && d.program === STATE.tab); });
+    var wasDelete = action === 'delete';
+    if (wasDelete) STATE.devices = STATE.devices.filter(function (d) { return !(d.deviceCode === code && d.program === STATE.tab); });
     else if (action === 'approve' || action === 'resume') device.status = 'active';
     else if (action === 'stop') device.status = 'stopped';
     if (el) el.disabled = true;
@@ -493,9 +500,9 @@
     var runner = api();
     if (!runner) return;
     runner.withSuccessHandler(function (res) {
-      if (!res || !res.ok) { device.status = before; render(); alert('مش قادر أنفذ: ' + (res && res.error)); }
+      if (!res || !res.ok) { if (!wasDelete) device.status = before; render(); alert('مش قادر أنفذ: ' + (res && (res.error || res.err))); load(); }
     }).withFailureHandler(function (err) {
-      device.status = before; render(); alert('مش قادر أنفذ: ' + err);
+      if (!wasDelete) device.status = before; render(); alert('مش قادر أنفذ: ' + err); load();
     }).adminAction(TOKEN, STATE.tab, code, action);
   }
 
@@ -510,11 +517,12 @@
   }
 
   function loadLicences() {
-    callApi('a=list&tok=' + encodeURIComponent(TOKEN), function (res) {
-      if (!res || !res.ok || !res.devices) return;
-      res.devices.forEach(function (x) { STATE.lic[String(x.d || '').toUpperCase()] = String(x.e || ''); });
-      render();
-    }, function () {});
+    callApi('action=adminDevices&token=' + encodeURIComponent(TOKEN), function (res) {
+      if (!res || !res.ok || !res.devices) { STATE.licErr = (res && (res.error || res.err)) || 'مش قادر أقرأ الانتهاء'; render(); return; }
+      var m = {};
+      res.devices.forEach(function (x) { m[String(x.d || '').toUpperCase()] = String(x.e || ''); });
+      STATE.lic = m; STATE.licErr = ''; render();
+    }, function (err) { STATE.licErr = String(err); render(); });
   }
 
   function loadRequests() {
@@ -562,6 +570,10 @@
     }).join('');
   }
 
+  function reqDel(num, el) {
+    if (!confirm('حذف طلب التجربة ' + num + ' نهائيًا؟')) return;
+    reqAct(num, 'delete', el);
+  }
   function reqAct(num, action, el) {
     if (el) el.disabled = true;
     var runner = api();
