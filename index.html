@@ -161,6 +161,33 @@
       .cacts{margin-top:5px}
       .gen{padding:10px;margin-top:10px;border-radius:12px}
     }
+    /* ===== بوليش بصري ===== */
+    :root{--ok:#3ecb80;--warn:#f0a53a;--bad:#ff7a66;--teal:#2ad8d8;--life:#37c2a8}
+    .nav a .ic{display:inline-flex;width:18px;height:18px;flex:0 0 18px;align-items:center;justify-content:center;opacity:.85}
+    .nav a.on .ic{opacity:1}
+    .nav a .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .nav a:hover{background:rgba(42,216,216,.07)}
+    .nav a.on:hover{background:rgba(42,216,216,.16)}
+    .tablewrap tbody tr{transition:background .12s ease}
+    .tablewrap tbody tr:hover{background:rgba(42,216,216,.055)}
+    th{letter-spacing:.2px}
+    td{line-height:1.55}
+    .code,.stat b,.muted,.cf span{font-variant-numeric:tabular-nums}
+    .chip.act{background:rgba(62,203,128,.10);border-color:rgba(62,203,128,.32);color:#7bf0b0}
+    .chip.pend{background:rgba(240,165,58,.10);border-color:rgba(240,165,58,.34);color:#f5bd6b}
+    .chip.stop,.chip.lock{background:rgba(255,122,102,.10);border-color:rgba(255,122,102,.32);color:#ff9d8f}
+    .chip.life{background:rgba(55,194,168,.10);border-color:rgba(55,194,168,.34);color:#5fdcc4}
+    button{transition:background .12s ease,border-color .12s ease,color .12s ease}
+    button:hover:not(:disabled){background:#17465a;border-color:#2a6b83;color:#eaf9ff}
+    button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+    button.no{background:rgba(255,122,102,.09);border-color:rgba(255,122,102,.3);color:#ff9d8f}
+    button.no:hover:not(:disabled){background:rgba(255,122,102,.18);border-color:rgba(255,122,102,.55);color:#ffc0b6}
+    button.ok{background:rgba(62,203,128,.12);border-color:rgba(62,203,128,.34);color:#7bf0b0}
+    button.ok:hover:not(:disabled){background:rgba(62,203,128,.2);border-color:rgba(62,203,128,.55)}
+    .btns button{font-weight:600}
+    .stat b{font-size:22px;letter-spacing:-.2px}
+    .stat span{margin-top:1px}
+    .stat{border-color:#15404f}
   </style>
 </head>
 <body>
@@ -554,11 +581,18 @@
     }).join('');
   }
 
+  var IC = {
+    dash: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
+    devices: '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="11.5" rx="2.2"/><path d="M8.5 20h7M12 16v4"/></svg>',
+    req: '<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3.6 7.2 12 13l8.4-5.8"/></svg>',
+    gen: '<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18.5 12v3M15.5 12v2"/></svg>',
+    trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l.9 13h9.2l.9-13"/></svg>'
+  };
   function renderNav() {
-    var items = [['dash', 'لوحة التحكم', '▦', ''], ['devices', 'أجهزتي', '▤', STATE.devices.length],
-                 ['trial-requests', 'طلبات التجربة', '✉', (STATE.requests || []).length],
-                 ['gen', 'مولد أكواد يدوي', '🔑', ''],
-                 ['trash', 'سلة المحذوفات', '🗑', (STATE.trash || []).length]];
+    var items = [['dash', 'لوحة التحكم', IC.dash, ''], ['devices', 'أجهزتي', IC.devices, STATE.devices.length],
+                 ['trial-requests', 'طلبات التجربة', IC.req, (STATE.requests || []).length],
+                 ['gen', 'مولد أكواد يدوي', IC.gen, ''],
+                 ['trash', 'سلة المحذوفات', IC.trash, (STATE.trash || []).length]];
     document.getElementById('nav').innerHTML = items.map(function (it) {
       return '<a class="' + (STATE.view === it[0] ? 'on' : '') + '" onclick="pick(\'' + it[0] + '\')">'
         + '<span class="ic">' + it[2] + '</span><span class="lbl">' + it[1] + '</span>'
@@ -572,6 +606,8 @@
     var actions = d.status === 'pending'
       ? btn(d, 'approve', 'موافقة', 'ok') + btn(d, 'delete', 'رفض', 'no')
       : (d.status === 'active' ? btn(d, 'stop', 'إيقاف', 'no') : btn(d, 'resume', 'إعادة تشغيل', '')) + btn(d, 'delete', 'حذف', 'no') + extra;
+    var exv = expText(d);
+    var exHtml = (exv === 'مدى الحياة') ? '<span class="chip life">مدى الحياة</span>' : exv;
     return '<tr id="row-' + d.deviceCode + '">'
       + '<td data-l="المنشأة" class="' + (d.company ? '' : 'dash') + '">' + esc(d.company || '—') + '</td>'
       + '<td data-l="صاحب المكان" class="' + (d.contact ? '' : 'dash') + '">' + esc(d.contact || '—') + '</td>'
@@ -579,7 +615,7 @@
       + '<td data-l="الجهاز">' + esc(d.deviceName || '—') + '<span class="csm">' + d.deviceCode + '</span></td>'
       + '<td data-l="كود الجهاز"><span class="code">' + d.deviceCode + '</span></td>'
       + '<td data-l="الحالة"><span class="chip ' + cls + '">' + label + '</span></td>'
-      + '<td data-l="الانتهاء" class="muted">' + expText(d) + '</td>'
+      + '<td data-l="الانتهاء" class="muted">' + exHtml + '</td>'
       + '<td data-l="آخر اتصال" class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
       + '<td class="acts"><div class="btns">' + actions + '</div></td></tr>';
   }
