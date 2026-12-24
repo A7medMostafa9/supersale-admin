@@ -393,8 +393,9 @@
       <div class="grow">
         <select id="gprog" class="gfield">
           <option value="super-sale-desktop">Super Sale — ديسكتوب</option>
+          <option value="mixora-clients">Mixora Clients — موبايل</option>
         </select>
-        <div class="mut" style="font-size:11px;line-height:1.7;margin:-4px 0 8px">الأكواد دي لبرامج الديسكتوب بس. أجهزة Mixora Clients (الموبايل) بتتفعّل من تاب «أجهزتي» — موافقة أو إزالة إيقاف، والترخيص بيوصلها لوحدها.</div>
+        <div class="mut" style="font-size:11px;line-height:1.7;margin:-4px 0 8px">الديسكتوب: كود 20 حرف. الموبايل: ترخيص طويل موقّع (بايلود.توقيع) — ده الوحيد اللي تطبيق Mixora Clients بيقبله، وبيتبعت للجهاز على السيرفر كمان.</div>
         <input id="gdev" class="gfield" placeholder="كود الجهاز (مثال: SS-XXXX-XXXX-XXXX)" style="text-transform:uppercase" oninput="genHint()">
         <select id="gdays" class="gfield" onchange="var c=document.getElementById('gcustom');c.style.display=(this.value==='-1')?'inline-block':'none';">
           <option value="30">30 يوم</option>
@@ -542,6 +543,24 @@
     var days = document.getElementById('gdays').value;
     if (days === '-1') days = (document.getElementById('gcustom').value || '0');
     if (!dev) { alert('اكتب كود الجهاز'); return; }
+    if (prog === 'mixora-clients') {
+      var out2 = document.getElementById('gout');
+      out2.style.display = 'block';
+      document.getElementById('gcode').textContent = '…';
+      document.getElementById('gmeta').textContent = '';
+      renewApi(dev, 'mixora-clients', '', Number(days) || 365, function (res) {
+        if (!res || !res.ok || !res.code) {
+          document.getElementById('gcode').textContent = 'مش قادر أولّد: ' + ((res && (res.error || res.pushErr)) || 'رد غير متوقع');
+          return;
+        }
+        document.getElementById('gcode').textContent = res.code;
+        document.getElementById('gmeta').textContent = 'ترخيص Mixora Clients — الصقه في التطبيق. '
+          + (res.expires ? ('ينتهي ' + fmtDay(res.expires)) : 'بدون انتهاء')
+          + (res.pushed === false ? ' (اتولّد بس مش وصل للسيرفر)' : '');
+        logCode(prog, dev, Number(days) || 365, res.code);
+      });
+      return;
+    }
     var url = API_URL + (API_URL.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now()
       + '&action=adminCode&token=' + encodeURIComponent(TOKEN)
       + '&program=' + encodeURIComponent(prog) + '&deviceCode=' + encodeURIComponent(dev) + '&days=' + encodeURIComponent(days);
@@ -691,7 +710,18 @@
     callApi('action=adminHide&token=' + encodeURIComponent(TOKEN) + '&deviceCode=' + encodeURIComponent(code) + '&show=1', function (res) {
       if (!res || !res.ok) { alert('مش قادر أرجّع: ' + (res && res.error)); if (el) el.disabled = false; return; }
       STATE.trash = (STATE.trash || []).filter(function (x) { return x.d !== code; }); loadTrash(); load();
+      setTimeout(function () { clearRevokeFor(code); }, 1600);
     }, function (err) { alert('مش قادر أرجّع: ' + err); if (el) el.disabled = false; });
+  }
+  /** بعد الرجوع من سلة المحذوفات: لو الجهاز موبايل ومسجل في قايمة الإيقاف، نشيله منها. */
+  function clearRevokeFor(code) {
+    var d = (STATE.devices || []).filter(function (x) { return String(x.deviceCode).toUpperCase() === String(code).toUpperCase(); })[0];
+    if (!d || d.program !== 'mixora-clients') return;
+    if (!isRevoked(d)) return;
+    callApi('action=adminAction&token=' + encodeURIComponent(TOKEN) + '&program=' + encodeURIComponent(d.program)
+      + '&deviceCode=' + encodeURIComponent(code) + '&do=resume', function (res) {
+        if (res && res.ok) load(); else if (res && res.revErr) alert('الجهاز رجع بس الإيقاف لسه: ' + res.revErr);
+      }, function () {});
   }
   function fmtDate(x) { return fmtDT(x); }
   function parseRevoke(p) {
