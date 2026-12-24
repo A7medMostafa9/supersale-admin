@@ -133,7 +133,8 @@
       .side{width:66px;flex:0 0 66px;padding:10px 5px;align-items:center;gap:4px}
       .side .brand div,.side .sfoot{display:none}
       .nav a{flex-direction:column;justify-content:center;padding:7px 0;gap:3px;border-radius:9px}
-      .nav a .lbl{display:block;font-size:8.5px;line-height:1}
+      .nav a .lbl{display:none}
+      .nav a{flex-direction:column;justify-content:center;padding:9px 0;gap:0}
       .nav a .cnt{display:none}
       .main{padding:10px 8px 16px}
       .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:8px}
@@ -162,7 +163,8 @@
       .side{width:66px;flex:0 0 66px;padding:10px 5px;align-items:center;gap:4px}
       .side .brand div,.side .sfoot{display:none}
       .nav a{flex-direction:column;justify-content:center;padding:7px 0;gap:3px;border-radius:9px}
-      .nav a .lbl{display:block;font-size:8.5px;line-height:1}
+      .nav a .lbl{display:none}
+      .nav a{flex-direction:column;justify-content:center;padding:9px 0;gap:0}
       .nav a .cnt{display:none}
       .main{padding:8px 7px 14px}
       .top{margin-bottom:6px!important;display:flex;align-items:baseline;gap:6px}
@@ -282,6 +284,7 @@
     /* === جوّه تطبيق Mixora Admin: القايمة شريط سفلي دايمًا === */
     html.inapp .shell{display:block;min-height:100vh;padding-bottom:58px}
     html.inapp .side{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:56px;flex:0 0 auto;flex-direction:row;align-items:stretch;gap:0;padding:0;border-left:0;border-top:1px solid #17465a;background:#08202b;z-index:60}
+    html.inapp .side .nav a .lbl{display:block;font-size:8.5px;line-height:1;margin-top:2px}
     html.inapp .side .brand,html.inapp .side .sfoot{display:none}
     html.inapp .nav{flex-direction:row;width:100%;gap:0;align-items:stretch}
     html.inapp .nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:6px 1px;border-radius:0;border:0;font-size:9px}
@@ -890,7 +893,7 @@
                  ['gen', 'مولّد أكواد يدوي', IC.gen, ''],
                  ['trash', 'سلة المحذوفات', IC.trash, (STATE.trash || []).length]];
     document.getElementById('nav').innerHTML = items.map(function (it) {
-      return '<a data-k="' + it[0] + '" class="' + (STATE.view === it[0] ? 'on' : '') + '" onclick="pick(\'' + it[0] + '\')">'
+      return '<a data-k="' + it[0] + '" class="' + (STATE.view === it[0] ? 'on' : '') + '" title="' + it[1] + '" aria-label="' + it[1] + '" onclick="pick(\'' + it[0] + '\')">'
         + '<span class="ic">' + it[2] + '</span><span class="lbl">' + it[1] + '</span>'
         + (it[3] === '' ? '' : '<span class="cnt">' + it[3] + '</span>') + '</a>';
     }).join('');
