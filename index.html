@@ -402,7 +402,7 @@
     runner.withSuccessHandler(function (res) {
       STATE.requests = (res && res.ok && res.requests) ? res.requests : [];
       STATE.requestsError = (res && !res.ok) ? (res.error || 'خطأ') : '';
-      if (STATE.tab === 'trial-requests') render();
+      render();
     }).withFailureHandler(function () { STATE.requestsError = 'مش قادر أقرأ الطلبات'; }).requests(TOKEN);
   }
 
