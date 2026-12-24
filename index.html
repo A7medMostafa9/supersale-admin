@@ -123,7 +123,7 @@
     <div class="stats" id="stats"></div>
     <div class="tablewrap">
     <table>
-      <thead><tr><th>المنشأة</th><th>صاحب المكان</th><th>التليفون</th><th>الجهاز</th><th>كود الجهاز</th><th>الحالة</th><th>آخر اتصال</th><th></th></tr></thead>
+      <thead><tr><th>المنشأة</th><th>صاحب المكان</th><th>التليفون</th><th>الجهاز</th><th>كود الجهاز</th><th>الحالة</th><th>الانتهاء</th><th>آخر اتصال</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
     </div>
@@ -353,8 +353,7 @@
     if (!confirm('تجديد سنة للجهاز ' + code + '؟\n' + (cur ? 'الانتهاء الحالي: ' + cur : 'لسه مفيش انتهاء') + '\nهيتحسب سنة من النهارده.')) return;
     renewApi(code, program, '', 365, function (res) {
       if (!res.ok) { alert('مش قادر أجدّد: ' + (res.error || '')); return; }
-      if (res.pushed === false) alert('اتجدد لحد ' + res.expires + '\nبس الكود ما وصلش للسيرفر تلقائيًا. ابعت الكود ده للجهاز يدوي:\n\n' + (res.code || '(الكود مش رجع من السيرفر)'));
-      else alert('اتجدد لحد ' + res.expires + (res.pushed === true ? ' واتدفع للجهاز.' : ''));
+      alert('اتجدد لحد ' + res.expires + (res.pushed === false ? ('\n\nالكود اتولد بس ما وصلش للسيرفر. ابعت الكود ده للعميل يدوي:\n' + (res.code || '(مفيش كود)')) : ''));
       load();
     });
   }
@@ -364,10 +363,12 @@
     var v = prompt('تاريخ الانتهاء الجديد (سنة-شهر-يوم)', cur || '');
     if (!v) return;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(v.trim())) { alert('التاريخ لازم يكون بالشكل 2027-01-31'); return; }
+    var yy = +v.trim().slice(0, 4), mm = +v.trim().slice(5, 7), dd = +v.trim().slice(8, 10);
+    var dt = new Date(yy, mm - 1, dd);
+    if (isNaN(dt.getTime()) || dt.getFullYear() !== yy || dt.getMonth() + 1 !== mm || dt.getDate() !== dd) { alert('التاريخ ده مش موجود في التقويم — اكتب تاريخ حقيقي'); return; }
     renewApi(code, program, v.trim(), 0, function (res) {
       if (!res.ok) { alert('مش قادر أعدّل: ' + (res.error || '')); return; }
-      if (res.pushed === false) alert('بقى بينتهي ' + res.expires + '\nبس الكود ما وصلش للسيرفر تلقائيًا. ابعت الكود ده للجهاز يدوي:\n\n' + (res.code || '(الكود مش رجع من السيرفر)'));
-      else alert('بقى بينتهي ' + res.expires + (res.pushed === true ? ' واتدفع للجهاز.' : ''));
+      alert('بقى بينتهي ' + res.expires + (res.pushed === false ? ('\n\nالكود اتولد بس ما وصلش للسيرفر. ابعت الكود ده للعميل يدوي:\n' + (res.code || '(مفيش كود)')) : ''));
       load();
     });
   }
@@ -384,18 +385,10 @@
   function setFilter(f) { STATE.filter = f; render(); }
   function fmtDate(x) { try { return x ? new Date(x).toLocaleString('ar-EG', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'; } catch (e) { return '—'; } }
   function expOf(d) { var e = STATE.lic[String(d.deviceCode || '').toUpperCase()]; if (!e || e === '-' || e === '0') return ''; return String(e); }
-  function expCell(d) { var ex = expOf(d); if (ex) return ex; return STATE.licErr ? 'مش متاح' : 'لسه'; }
-  function licBanner() {
-    if (!STATE.licErr) return '';
-    return '<div class="card" style="border-color:#fdba7455;margin:8px 0"><b>تواريخ الانتهاء مش متاحة دلوقتي</b>'
-      + '<div class="mut" style="margin:4px 0 8px;line-height:1.7;font-size:12px">' + String(STATE.licErr).slice(0, 140) + '</div>'
-      + '<button onclick="loadLicences()">حاول تاني</button></div>';
-  }
   function renderCards(list, kind) {
     var box = document.getElementById('cards');
-    var _b = (kind === 'req') ? '' : licBanner();
-    if (!list.length) { box.innerHTML = _b + '<div class="empty">مفيش حاجة في القسم ده</div>'; return; }
-    box.innerHTML = _b + list.map(function (d) {
+    if (!list.length) { box.innerHTML = '<div class="empty">مفيش حاجة في القسم ده</div>'; return; }
+    box.innerHTML = list.map(function (d) {
       if (kind === 'req') {
         var wa = String(d.whatsapp || '').replace(/[^0-9]/g, '');
         var waCell = wa ? '<a href="https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '" target="_blank" style="color:#8ff0ff;text-decoration:none" dir="ltr">' + d.whatsapp + '</a>' : '—';
@@ -403,8 +396,8 @@
         var acts2 = (d.status === 'تم'
           ? '<button onclick="reqAct(\'' + d.requestNumber + '\',\'new\',this)">رجّعها جديدة</button>'
           : '<button class="ok" onclick="reqAct(\'' + d.requestNumber + '\',\'done\',this)">تم</button>')
-          + '<button class="no" onclick="reqDel(\'' + d.requestNumber + '\',this)">حذف</button>';
-        return '<div class="card"><div class="chd"><div class="cnm">' + (d.name || '—') + '</div>'
+          + '<button class="no" onclick="reqAct(\'' + d.requestNumber + '\',\'delete\',this)">حذف</button>';
+        return '<div class="card"><div class="chd"><div class="cnm">' + esc(d.name || '—') + '</div>'
           + '<span class="chip ' + cls2 + '">' + (d.status || 'جديد') + '</span></div>'
           + '<div class="cgrid">'
           + '<div class="cf"><b>رقم الطلب</b><span class="codeln">' + (d.requestNumber || '—') + '</span></div>'
@@ -425,12 +418,12 @@
         : (d.status === 'active' ? btn(d, 'stop', 'إيقاف', 'no') : btn(d, 'resume', 'إعادة تشغيل', '')) + btn(d, 'delete', 'حذف', 'no') + extra2;
       var ex = expOf(d);
       var title = d.deviceName || d.company || d.deviceCode;
-      return '<div class="card"><div class="chd"><div class="cnm">' + title + '</div><span class="chip ' + cls + '">' + label + '</span></div>'
+      return '<div class="card"><div class="chd"><div class="cnm">' + esc(title) + '</div><span class="chip ' + cls + '">' + label + '</span></div>'
         + '<div class="cgrid">'
-        + '<div class="cf"><b>صاحب المكان</b><span>' + (d.contact || d.company || '—') + '</span></div>'
+        + '<div class="cf"><b>صاحب المكان</b><span>' + esc(d.contact || d.company || '—') + '</span></div>'
         + '<div class="cf"><b>التليفون</b><span dir="ltr" style="text-align:right">' + (d.phone || '—') + '</span></div>'
         + '<div class="cf"><b>آخر اتصال</b><span>' + fmtDate(d.lastSeen) + '</span></div>'
-        + '<div class="cf"><b>الانتهاء</b><span>' + expCell(d) + '</span></div>'
+        + '<div class="cf"><b>الانتهاء</b><span>' + (ex || (STATE.licFailed ? '— (مش قادر أقرأ)' : 'لسه')) + '</span></div>'
         + '<div class="cf wide"><b>كود الجهاز</b><span class="codeln">' + d.deviceCode + '</span></div>'
         + '</div><div class="cacts">' + acts + '</div></div>';
     }).join('');
@@ -453,16 +446,17 @@
       return [d.deviceName, d.deviceCode, d.company, d.contact, d.phone].join(' ').toLowerCase().indexOf(q) > -1;
     });
     renderFilters('dev');
+    var tabDevs = STATE.devices.filter(function (d) { return d.program === STATE.tab; });
     if (STATE.filter !== 'all') mine = mine.filter(function (d) { return fkeyDev(d) === STATE.filter; });
-    var pending = mine.filter(function (d) { return d.status === 'pending'; }).length;
-    var active = mine.filter(function (d) { return d.status === 'active'; }).length;
-    var stopped = mine.filter(function (d) { return d.status === 'stopped' || d.status === 'locked'; }).length;
+    var pending = tabDevs.filter(function (d) { return d.status === 'pending'; }).length;
+    var active = tabDevs.filter(function (d) { return d.status === 'active'; }).length;
+    var stopped = tabDevs.filter(function (d) { return d.status === 'stopped' || d.status === 'locked'; }).length;
     document.getElementById('stats').innerHTML =
-      stat(mine.length, 'أجهزة') + stat(pending, 'طلبات معلّقة') + stat(active, 'مفعّل') + stat(stopped, 'موقوف/مقفول');
+      stat(tabDevs.length, 'أجهزة') + stat(pending, 'طلبات معلّقة') + stat(active, 'مفعّل') + stat(stopped, 'موقوف/مقفول');
 
     renderCards(mine, 'dev');
     var rows = document.getElementById('rows');
-    if (!mine.length) { rows.innerHTML = '<tr><td colspan="8" class="empty">لا توجد أجهزة في القسم ده</td></tr>'; return; }
+    if (!mine.length) { rows.innerHTML = '<tr><td colspan="9" class="empty">لا توجد أجهزة في القسم ده</td></tr>'; return; }
     rows.innerHTML = mine.map(function (d) {
       var cls = d.status === 'active' ? 'act' : d.status === 'pending' ? 'pend' : d.status === 'locked' ? 'lock' : 'stop';
       var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : d.status === 'locked' ? 'مقفول (14 يوم)' : 'موقوف';
@@ -474,32 +468,40 @@
           ? btn(d, 'stop', 'إيقاف', 'no')
           : btn(d, 'resume', 'إعادة تشغيل', '') ) + btn(d, 'delete', 'حذف', 'no') + extra;
       return '<tr id="row-' + d.deviceCode + '">'
-        + '<td data-l="المنشأة" class="' + (d.company ? '' : 'dash') + '">' + (d.company || '—') + '</td>'
-        + '<td data-l="صاحب المكان" class="' + (d.contact ? '' : 'dash') + '">' + (d.contact || '—') + '</td>'
+        + '<td data-l="المنشأة" class="' + (d.company ? '' : 'dash') + '">' + esc(d.company || '—') + '</td>'
+        + '<td data-l="صاحب المكان" class="' + (d.contact ? '' : 'dash') + '">' + esc(d.contact || '—') + '</td>'
         + '<td data-l="التليفون" dir="ltr" class="' + (d.phone ? '' : 'dash') + '">' + (d.phone || '—') + '</td>'
         + '<td data-l="الجهاز">' + (d.deviceName || '—') + '</td><td data-l="كود الجهاز"><span class="code">' + d.deviceCode + '</span></td>'
-        + '<td data-l="الحالة"><span class="chip ' + cls + '">' + label + '</span></td><td data-l="آخر اتصال" class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
+        + '<td data-l="الحالة"><span class="chip ' + cls + '">' + label + '</span></td><td data-l="الانتهاء" class="muted">' + (expOf(d) || (STATE.licFailed ? '—' : 'لسه')) + '</td><td data-l="آخر اتصال" class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
         + '<td class="acts"><div class="btns">' + actions + '</div></td></tr>';
     }).join('');
   }
 
+  function esc(x) {
+    return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
   function stat(value, label) { return '<div class="stat"><b>' + value + '</b><span>' + label + '</span></div>'; }
   function btn(d, action, label, cls) {
     return '<button class="' + cls + '" onclick="act(\'' + d.deviceCode + '\',\'' + action + '\',this)">' + label + '</button>';
   }
-  function pick(key) { STATE.tab = key; STATE.filter = 'all'; render(); }
+  function pick(key) {
+    STATE.tab = key; STATE.filter = 'all';
+    var f = document.getElementById('flt'); if (f) f.value = '';
+    render();
+  }
 
   // التحديث فوري في الشاشة (optimistic) والنداء للسيرفر في نفس اللحظة، ولو فشل بيرجع الحالة.
   function act(code, action, el) {
     var device = STATE.devices.filter(function (d) { return d.deviceCode === code && d.program === STATE.tab; })[0];
     if (!device) return;
     if (action === 'delete') {
-      var nm = device.deviceName || device.company || code;
-      if (!confirm('حذف الجهاز نهائيًا من القايمة؟\n' + nm + '\nكود: ' + code + '\nمش هيقدر يشتغل بعدها.')) return;
+      var nm = device.deviceName || device.company || device.deviceCode;
+      if (!confirm('حذف الجهاز «' + nm + '» من القايمة؟\nكود: ' + code + '\n\nلو الجهاز لسه شغال هيرجع يظهر «معلّق» أول ما يتصل بالإنترنت.')) return;
     }
     var before = device.status;
-    var wasDelete = action === 'delete';
-    if (wasDelete) STATE.devices = STATE.devices.filter(function (d) { return !(d.deviceCode === code && d.program === STATE.tab); });
+    if (action === 'delete') STATE.devices = STATE.devices.filter(function (d) { return !(d.deviceCode === code && d.program === STATE.tab); });
     else if (action === 'approve' || action === 'resume') device.status = 'active';
     else if (action === 'stop') device.status = 'stopped';
     if (el) el.disabled = true;
@@ -507,15 +509,21 @@
 
     var runner = api();
     if (!runner) return;
+    function undo() {
+      if (action === 'delete') STATE.devices.push(device);
+      else device.status = before;
+      render();
+    }
     runner.withSuccessHandler(function (res) {
-      if (!res || !res.ok) { if (!wasDelete) device.status = before; render(); alert('مش قادر أنفذ: ' + (res && (res.error || res.err))); load(); }
+      if (!res || !res.ok) { undo(); alert('مش قادر أنفذ: ' + (res && res.error)); return; }
+      loadLicences();
     }).withFailureHandler(function (err) {
-      if (!wasDelete) device.status = before; render(); alert('مش قادر أنفذ: ' + err); load();
+      undo(); alert('مش قادر أنفذ: ' + err);
     }).adminAction(TOKEN, STATE.tab, code, action);
   }
 
   var REQ_HEAD = '<tr><th>رقم الطلب</th><th>الاسم</th><th>النشاط</th><th>الواتساب</th><th>المحافظة</th><th>الفروع</th><th>البرنامج</th><th>نوع الطلب</th><th>التاريخ</th><th>الحالة</th><th></th></tr>';
-  var DEV_HEAD = '<tr><th>المنشأة</th><th>صاحب المكان</th><th>التليفون</th><th>الجهاز</th><th>كود الجهاز</th><th>الحالة</th><th>آخر اتصال</th><th></th></tr>';
+  var DEV_HEAD = '<tr><th>المنشأة</th><th>صاحب المكان</th><th>التليفون</th><th>الجهاز</th><th>كود الجهاز</th><th>الحالة</th><th>الانتهاء</th><th>آخر اتصال</th><th></th></tr>';
 
   function setDeviceHead() {
     var th = document.querySelector('.tablewrap table thead');
@@ -525,15 +533,12 @@
   }
 
   function loadLicences() {
-    callApi('action=adminDevices&token=' + encodeURIComponent(TOKEN), function (res) {
-      if (!res || !res.ok || !res.devices) { STATE.licErr = (res && (res.error || res.err)) || 'مش قادر أقرأ الانتهاء'; render(); return; }
-      var m = {};
-      res.devices.forEach(function (x) { m[String(x.d || '').toUpperCase()] = String(x.e || ''); });
-      STATE.lic = m; STATE.licErr = ''; render();
-    }, function (err) {
-      STATE.licErr = String(err); render();
-      if (!STATE.licRetry) { STATE.licRetry = setTimeout(function () { STATE.licRetry = null; loadLicences(); }, 5000); }
-    });
+    callApi('a=list&tok=' + encodeURIComponent(TOKEN), function (res) {
+      if (!res || !res.ok || !res.devices) { STATE.licFailed = true; render(); return; }
+      STATE.licFailed = false;
+      res.devices.forEach(function (x) { STATE.lic[String(x.d || '').toUpperCase()] = String(x.e || ''); });
+      render();
+    }, function () { STATE.licFailed = true; render(); });
   }
 
   function loadRequests() {
@@ -581,10 +586,6 @@
     }).join('');
   }
 
-  function reqDel(num, el) {
-    if (!confirm('حذف طلب التجربة ' + num + ' نهائيًا؟')) return;
-    reqAct(num, 'delete', el);
-  }
   function reqAct(num, action, el) {
     if (el) el.disabled = true;
     var runner = api();
@@ -594,6 +595,15 @@
       loadRequests();
     }).withFailureHandler(function (err) { if (el) el.disabled = false; alert('مش قادر أنفذ: ' + err); }).requestAction(TOKEN, num, action);
   }
+
+  function softRefresh() {
+    var a = document.activeElement;
+    if (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return;
+    if (document.getElementById('app').style.display === 'none') return;
+    load();
+  }
+  setInterval(softRefresh, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) softRefresh(); });
 
   if (TOKEN) {
     load();
