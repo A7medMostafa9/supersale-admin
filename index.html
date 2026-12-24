@@ -279,16 +279,18 @@
     load();
   }
 
-  var API_URL = 'https://script.google.com/macros/s/AKfycbyMeX5H5hEnF3HCdENUMS_Ev97kNckTD9WDda_Au6vv7FpkjybCLe6ESQlwpG6IlZbnKw/exec';
+  var API_URL = 'https://mixora-licensing.backup1372024.workers.dev';
+  var API_URL_OLD = 'https://script.google.com/macros/s/AKfycbyMeX5H5hEnF3HCdENUMS_Ev97kNckTD9WDda_Au6vv7FpkjybCLe6ESQlwpG6IlZbnKw/exec';
   var LAST_ERR = '';
   function qs(params) { return params; }
-  function buildUrl(params) { return API_URL + (API_URL.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now() + '&' + params; }
+  function buildUrlFor(base, params) { return base + (base.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now() + '&' + params; }
+  function buildUrl(params) { return buildUrlFor(API_URL, params); }
 
   // الطريقة الأساسية: fetch عادي وقراءة النص. لو اترفض (CORS/شبكة) بنرجع لـ JSONP.
-  function callOnce(params, ok, fail) {
-    var url = buildUrl(params);
+  function callOnce(params, ok, fail, base, tmo) {
+    var url = buildUrlFor(base || API_URL, params);
     var done = false;
-    var timer = setTimeout(function () { if (!done) { done = true; fail('timeout|' + url); } }, 90000);
+    var timer = setTimeout(function () { if (!done) { done = true; fail('timeout|' + url); } }, tmo || 90000);
     fetch(url, { cache: 'no-store', redirect: 'follow', credentials: 'omit' })
       .then(function (r) {
         if (!r.ok) throw new Error('http ' + r.status);
@@ -311,21 +313,28 @@
       });
   }
 
-  function jsonpOnce(params, ok, fail) {
+  function jsonpOnce(params, ok, fail, base, tmo) {
     var cb = 'ssCb' + Math.floor(Math.random() * 1e9);
     var s = document.createElement('script');
     var done = false;
-    var t = setTimeout(function () { finish(); fail('jsonp-timeout|' + buildUrl(params)); }, 90000);
+    var t = setTimeout(function () { finish(); fail('jsonp-timeout|' + buildUrlFor(base || API_URL, params)); }, tmo || 90000);
     function finish() { if (done) return; done = true; clearTimeout(t); try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
     window[cb] = function (data) { finish(); ok(data); };
     s.onerror = function () { finish(); fail('jsonp-network|' + buildUrl(params)); };
-    s.src = buildUrl(params) + '&callback=' + cb;
+    s.src = buildUrlFor(base || API_URL, params) + '&callback=' + cb;
     document.body.appendChild(s);
   }
 
   // 3 محاولات: fetch ثم JSONP ثم fetch تاني — وبيتسجل سبب آخر فشل عشان يظهر للمستخدم.
+  // الترتيب: Worker (fetch ثم JSONP) ثم جوجل (fetch ثم JSONP) ثم Worker fetch
   function callApi(params, ok, fail) {
-    var plan = [callOnce, jsonpOnce, callOnce];
+    var plan = [
+      function (p, s, f) { callOnce(p, s, f, API_URL, 20000); },
+      function (p, s, f) { jsonpOnce(p, s, f, API_URL, 20000); },
+      function (p, s, f) { callOnce(p, s, f, API_URL_OLD, 90000); },
+      function (p, s, f) { jsonpOnce(p, s, f, API_URL_OLD, 90000); },
+      function (p, s, f) { callOnce(p, s, f, API_URL, 20000); }
+    ];
     var i = 0;
     function next() {
       if (i >= plan.length) { fail(LAST_ERR || 'unknown'); return; }
