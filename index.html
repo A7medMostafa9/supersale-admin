@@ -449,7 +449,6 @@
   }
 
   var API_URL = 'https://mixora-licensing.backup1372024.workers.dev';
-  var API_URL_OLD = 'https://script.google.com/macros/s/AKfycbyMeX5H5hEnF3HCdENUMS_Ev97kNckTD9WDda_Au6vv7FpkjybCLe6ESQlwpG6IlZbnKw/exec';
   var LAST_ERR = '';
   function qs(params) { return params; }
   function buildUrlFor(base, params) { return base + (base.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now() + '&' + params; }
@@ -494,14 +493,12 @@
     document.body.appendChild(s);
   }
 
-  // 3 محاولات: fetch ثم JSONP ثم fetch تاني — وبيتسجل سبب آخر فشل عشان يظهر للمستخدم.
-  // الترتيب: Worker (fetch ثم JSONP) ثم جوجل (fetch ثم JSONP) ثم Worker fetch
+  // مصدر واحد بس: الـWorker. لو وقع بنقول «السيرفر مش متاح» — مفيش تحويل صامت لنسخة تانية من البيانات.
+  // المحاولات: fetch ثم JSONP ثم fetch تاني، وسبب آخر فشل بيتسجل عشان يظهر للمستخدم.
   function callApi(params, ok, fail) {
     var plan = [
       function (p, s, f) { callOnce(p, s, f, API_URL, 20000); },
       function (p, s, f) { jsonpOnce(p, s, f, API_URL, 20000); },
-      function (p, s, f) { callOnce(p, s, f, API_URL_OLD, 90000); },
-      function (p, s, f) { jsonpOnce(p, s, f, API_URL_OLD, 90000); },
       function (p, s, f) { callOnce(p, s, f, API_URL, 20000); }
     ];
     var i = 0;
@@ -568,7 +565,7 @@
         document.getElementById('gcode').textContent = res.code;
         document.getElementById('gmeta').textContent = 'ترخيص Mixora Clients — الصقه في التطبيق. '
           + ((dnum > 0 && res.expires) ? ('ينتهي ' + fmtDay(res.expires)) : 'بدون انتهاء (مدى الحياة)')
-          + (res.pushed === false ? ' (اتولّد بس مش وصل للسيرفر)' : '');
+          + (res.pushed === false ? (' — الترخيص اتولّد بس السيرفر رفضه: ' + (res.pushErr || 'سبب غير معروف')) : '');
         logCode(prog, dev, dnum, res.code);
       };
       if (dnum === 0) {
@@ -739,27 +736,40 @@
     }, function (err) { alert('مش قادر أرجّع: ' + err); if (el) el.disabled = false; });
   }
   /** بعد الرجوع من سلة المحذوفات: لو الجهاز موبايل ومسجل في قايمة الإيقاف، نشيله منها. */
-  function clearRevokeFor(code) {
-    var d = (STATE.devices || []).filter(function (x) { return String(x.deviceCode).toUpperCase() === String(code).toUpperCase(); })[0];
-    if (!d || d.program !== 'mixora-clients') return;
-    if (!isRevoked(d)) return;
-    callApi('action=adminAction&token=' + encodeURIComponent(TOKEN) + '&program=' + encodeURIComponent(d.program)
-      + '&deviceCode=' + encodeURIComponent(code) + '&do=resume', function (res) {
+  function clearRevokeFor(code, program) {
+    var up = String(code || '').toUpperCase();
+    var d = (STATE.devices || []).filter(function (x) { return String(x.deviceCode).toUpperCase() === up; })[0];
+    var prog = (d && d.program) || program || 'mixora-clients';
+    if (prog !== 'mixora-clients') return;
+    if (!/^[0-9A-F]{4}(-[0-9A-F]{4}){3}$/.test(up)) return;   // كود موبايل 4-4-4-4 — الديسكتوب مالوش قايمة إيقاف
+    // بنجرب resume مهما كانت الحالة: السيرفر بيرجّع ok لو الكود مش موجود أصلاً، ومش بنعتمد على القايمة بعد الحذف
+
+    callApi('action=adminAction&token=' + encodeURIComponent(TOKEN) + '&program=' + encodeURIComponent(prog)
+      + '&deviceCode=' + encodeURIComponent(up) + '&do=resume', function (res) {
         if (res && res.ok) load(); else if (res && res.revErr) alert('الجهاز رجع بس الإيقاف لسه: ' + res.revErr);
       }, function () {});
   }
   function fmtDate(x) { return fmtDT(x); }
   function parseRevoke(p) {
     var out = {};
-    try {
-      var b = String(p || '').split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
-      while (b.length % 4) b += '=';
-      var txt = atob(b);
-      var f = txt.split('|');
-      if (f.length >= 4 && f[0] === 'r1') {
-        for (var i = 3; i < f.length; i++) { var c = String(f[i] || '').trim().toUpperCase(); if (c) out[c] = 1; }
+    var raw = String(p || '').trim();
+    if (!raw) return out;
+    var txt = raw;
+    if (raw.indexOf('|') < 0) {            // نسخ قديمة كانت base64 — بنفكها، وإلا بنقراها زي ما هي
+      try {
+        var b = raw.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+        while (b.length % 4) b += '=';
+        txt = atob(b);
+      } catch (e) { return out; }
+    }
+    var f = String(txt).split('|');
+    if (f.length >= 4 && f[0] === 'r1') {
+      var list = f.slice(3).join('|').split(',');
+      for (var i = 0; i < list.length; i++) {
+        var c = String(list[i] || '').trim().toUpperCase();
+        if (c) out[c] = 1;
       }
-    } catch (e) {}
+    }
     return out;
   }
   function isRevoked(d) { return !!(STATE.rev || {})[String(d.deviceCode || '').toUpperCase()]; }
