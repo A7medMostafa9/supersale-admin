@@ -188,6 +188,36 @@
     .stat b{font-size:22px;letter-spacing:-.2px}
     .stat span{margin-top:1px}
     .stat{border-color:#15404f}
+    .ibtn{width:30px;height:30px;min-width:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:9px}
+    .ibtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .ibtn.ok{color:#7bf0b0;background:rgba(62,203,128,.10);border-color:rgba(62,203,128,.32)}
+    .ibtn.ok:hover:not(:disabled){background:rgba(62,203,128,.2);border-color:rgba(62,203,128,.55)}
+    .ibtn.no{color:#ff9d8f;background:rgba(255,122,102,.10);border-color:rgba(255,122,102,.3)}
+    .ibtn.no:hover:not(:disabled){background:rgba(255,122,102,.2);border-color:rgba(255,122,102,.55)}
+    .ibtn.teal{color:#5fdcc4;background:rgba(55,194,168,.10);border-color:rgba(55,194,168,.32)}
+    .ibtn.teal:hover:not(:disabled){background:rgba(55,194,168,.2);border-color:rgba(55,194,168,.55)}
+    .btns{gap:6px}
+    .tablewrap th:last-child,.tablewrap td.acts{width:118px}
+    .tablewrap th:nth-child(4){width:190px}
+    td.devname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+    .nav a[data-k="dash"] .ic{color:#2ad8d8}
+    .nav a[data-k="devices"] .ic{color:#6fa8ff}
+    .nav a[data-k="trial-requests"] .ic{color:#f5bd6b}
+    .nav a[data-k="gen"] .ic{color:#b28dff}
+    .nav a[data-k="trash"] .ic{color:#ff9d8f}
+    @media (max-width:640px){ .ibtn{width:28px;height:28px;min-width:28px} .ibtn svg{width:14px;height:14px} .btns{gap:4px} .tablewrap td.acts{width:100px} td.devname{max-width:none} }
+    .tablewrap td,.stat b,.cnm,.cf span,.gitem,.gfield,select,input{color:#ffffff}
+    .tablewrap th{color:#b9d8e4}
+    .tablewrap td.muted{color:#e2f2f8}
+    .muted{color:#9fc0cf}
+    .stat span{color:#a9c9d7}
+    .chip.act{color:#8ff5bd}
+    .chip.pend{color:#ffcb7d}
+    .chip.stop,.chip.lock{color:#ffb3a6}
+    .chip.life{color:#6fe8cf}
+    @media (max-width:640px){ .tablewrap td.acts{width:106px} .ibtn{width:26px;height:26px;min-width:26px;border-radius:8px} .ibtn svg{width:13px;height:13px} }
+    .btns{flex-wrap:nowrap!important;gap:6px}
+    @media (max-width:640px){ .btns{flex-wrap:nowrap!important;gap:4px;justify-content:flex-start} }
   </style>
 </head>
 <body>
@@ -603,7 +633,7 @@
                  ['gen', 'مولد أكواد يدوي', IC.gen, ''],
                  ['trash', 'سلة المحذوفات', IC.trash, (STATE.trash || []).length]];
     document.getElementById('nav').innerHTML = items.map(function (it) {
-      return '<a class="' + (STATE.view === it[0] ? 'on' : '') + '" onclick="pick(\'' + it[0] + '\')">'
+      return '<a data-k="' + it[0] + '" class="' + (STATE.view === it[0] ? 'on' : '') + '" onclick="pick(\'' + it[0] + '\')">'
         + '<span class="ic">' + it[2] + '</span><span class="lbl">' + it[1] + '</span>'
         + (it[3] === '' ? '' : '<span class="cnt">' + it[3] + '</span>') + '</a>';
     }).join('');
@@ -611,17 +641,17 @@
   function devRow(d) {
     var cls = d.status === 'active' ? 'act' : d.status === 'pending' ? 'pend' : d.status === 'locked' ? 'lock' : 'stop';
     var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : 'موقوف';
-    var extra = '<button onclick="setExpDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تعديل التاريخ</button>';
+    var extra = idate(d, 'تعديل تاريخ الانتهاء');
     var actions = d.status === 'pending'
-      ? btn(d, 'approve', 'موافقة', 'ok') + btn(d, 'delete', 'رفض', 'no')
-      : (d.status === 'active' ? btn(d, 'stop', 'إيقاف', 'no') : btn(d, 'resume', 'إعادة تشغيل', '')) + btn(d, 'delete', 'حذف', 'no') + extra;
+      ? ibtn(d, 'approve', 'موافقة', 'ok', BI.check) + ibtn(d, 'delete', 'رفض', 'no', BI.x)
+      : (d.status === 'active' ? ibtn(d, 'stop', 'إيقاف', 'no', BI.pause) : ibtn(d, 'resume', 'إعادة تشغيل', 'ok', BI.play)) + ibtn(d, 'delete', 'حذف', 'no', BI.trash) + extra;
     var exv = expText(d);
     var exHtml = (exv === 'مدى الحياة') ? '<span class="chip life">مدى الحياة</span>' : exv;
     return '<tr id="row-' + d.deviceCode + '">'
       + '<td data-l="المنشأة" class="' + (d.company ? '' : 'dash') + '">' + esc(d.company || '—') + '</td>'
       + '<td data-l="صاحب المكان" class="' + (d.contact ? '' : 'dash') + '">' + esc(d.contact || '—') + '</td>'
       + '<td data-l="التليفون" dir="ltr" class="' + (d.phone ? '' : 'dash') + '">' + (d.phone || '—') + '</td>'
-      + '<td data-l="الجهاز">' + esc(d.deviceName || '—') + '<span class="csm">' + d.deviceCode + '</span></td>'
+      + '<td data-l="الجهاز" class="devname">' + esc(d.deviceName || '—') + '<span class="csm">' + d.deviceCode + '</span></td>'
       + '<td data-l="كود الجهاز"><span class="code">' + d.deviceCode + '</span></td>'
       + '<td data-l="الحالة"><span class="chip ' + cls + '">' + label + '</span></td>'
       + '<td data-l="الانتهاء" class="muted">' + exHtml + '</td>'
@@ -726,8 +756,19 @@
       .adminAction(TOKEN, v.program, v.code, v.action);
   }
   function stat(value, label) { return '<div class="stat"><b>' + value + '</b><span>' + label + '</span></div>'; }
-  function btn(d, action, label, cls) {
-    return '<button class="' + cls + '" onclick="act(\'' + d.deviceCode + '\',\'' + action + '\',this)">' + label + '</button>';
+  var BI = {
+    pause: '<svg viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="none"/></svg>',
+    trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l.9 13h9.2l.9-13"/></svg>',
+    cal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.2" width="17" height="15" rx="2.6"/><path d="M8 3.2v4M16 3.2v4M3.5 10.2h17"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M5 12.4l4.6 4.6L19 7.4"/></svg>',
+    x: '<svg viewBox="0 0 24 24"><path d="M6.2 6.2l11.6 11.6M17.8 6.2L6.2 17.8"/></svg>'
+  };
+  function ibtn(d, action, title, cls, icon) {
+    return '<button class="ibtn ' + cls + '" title="' + title + '" aria-label="' + title + '" onclick="act(\'' + d.deviceCode + '\',\'' + action + '\',this)">' + icon + '</button>';
+  }
+  function idate(d, title) {
+    return '<button class="ibtn teal" title="' + title + '" aria-label="' + title + '" onclick="setExpDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">' + BI.cal + '</button>';
   }
   function pick(key) {
     STATE.view = key; STATE.filter = 'all';
