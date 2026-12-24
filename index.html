@@ -895,15 +895,17 @@
     devices: '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="11.5" rx="2.2"/><path d="M8.5 20h7M12 16v4"/></svg>',
     req: '<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3.6 7.2 12 13l8.4-5.8"/></svg>',
     gen: '<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18.5 12v3M15.5 12v2"/></svg>',
-    trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l.9 13h9.2l.9-13"/></svg>'
+    trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l.9 13h9.2l.9-13"/></svg>',
+    ver: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6M12 7.6v.1"/></svg>'
   };
   function renderNav() {
     var items = [['dash', 'لوحة التحكم', IC.dash, ''], ['devices', 'أجهزتي', IC.devices, STATE.devices.length],
                  ['trial-requests', 'طلبات التجربة', IC.req, (STATE.requests || []).filter(function (r) { return r.status !== 'تم'; }).length],
                  ['gen', 'مولّد أكواد يدوي', IC.gen, ''],
                  ['trash', 'سلة المحذوفات', IC.trash, (STATE.trash || []).length]];
+    if (document.documentElement.className.indexOf('inapp') > -1) items.push(['version', 'الإصدار', IC.ver, '']);
     document.getElementById('nav').innerHTML = items.map(function (it) {
-      return '<a data-k="' + it[0] + '" class="' + (STATE.view === it[0] ? 'on' : '') + '" title="' + it[1] + '" aria-label="' + it[1] + '" onclick="pick(\'' + it[0] + '\')">'
+      return '<a data-k="' + it[0] + '" class="' + (STATE.view === it[0] ? 'on' : '') + '" title="' + it[1] + '" aria-label="' + it[1] + '" onclick="' + (it[0] === 'version' ? 'openVersion()' : ('pick(\'' + it[0] + '\')')) + '">'
         + '<span class="ic">' + it[2] + '</span><span class="lbl">' + it[1] + '</span>'
         + (it[3] === '' ? '' : '<span class="cnt">' + it[3] + '</span>') + '</a>';
     }).join('');
@@ -1074,6 +1076,7 @@
     pause: '<svg viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/></svg>',
     play: '<svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="none"/></svg>',
     trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l.9 13h9.2l.9-13"/></svg>',
+    ver: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6M12 7.6v.1"/></svg>',
     cal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.2" width="17" height="15" rx="2.6"/><path d="M8 3.2v4M16 3.2v4M3.5 10.2h17"/></svg>',
     check: '<svg viewBox="0 0 24 24"><path d="M5 12.4l4.6 4.6L19 7.4"/></svg>',
     x: '<svg viewBox="0 0 24 24"><path d="M6.2 6.2l11.6 11.6M17.8 6.2L6.2 17.8"/></svg>'
@@ -1083,6 +1086,10 @@
   }
   function idate(d, title) {
     return '<button class="ibtn teal" title="' + title + '" aria-label="' + title + '" onclick="setExpDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">' + BI.cal + '</button>';
+  }
+  function openVersion() {
+    if (window.MixoraNative && window.MixoraNative.version) { window.MixoraNative.version(); return; }
+    alert('شاشة الإصدار بتفتح من جوه تطبيق Mixora Admin.');
   }
   function pick(key) {
     STATE.view = key; STATE.filter = 'all';
