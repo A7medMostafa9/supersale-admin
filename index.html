@@ -158,7 +158,7 @@
       <div id="glog" style="margin-top:14px"></div>
     </div>
 
-    <p class="muted" style="margin-top:12px">القفل التلقائي بعد 14 يوم من غير اتصال · الصفحة بتفتح من الموبايل والكمبيوتر على نفس البيانات.</p>
+    <p class="muted" style="margin-top:12px">الصفحة بتفتح من الموبايل والكمبيوتر على نفس البيانات.</p>
   </div>
 
 <script>
@@ -384,8 +384,34 @@
     box.innerHTML = defs.map(function (f) {
       return '<div class="fch' + (STATE.filter === f[0] ? ' on' : '') + '" onclick="setFilter(\'' + f[0] + '\')">' + f[1] + '</div>';
     }).join('');
+    if (kind !== 'req') box.innerHTML += '<div class="fch" onclick="showHidden()">المحذوفة</div>';
   }
   function setFilter(f) { STATE.filter = f; render(); }
+  function showHidden() {
+    callApi('action=adminHidden&token=' + encodeURIComponent(TOKEN), function (res) {
+      var list = (res && res.ok && res.hidden) ? res.hidden : [];
+      var box = document.getElementById('hiddenPanel');
+      if (!box) {
+        box = document.createElement('div'); box.id = 'hiddenPanel'; box.className = 'card';
+        var cards = document.getElementById('cards');
+        cards.parentNode.insertBefore(box, cards);
+      }
+      box.innerHTML = '<div class="row" style="justify-content:space-between;align-items:center"><b>الأجهزة المحذوفة (' + list.length + ')</b>'
+        + '<button class="s o" onclick="document.getElementById(\'hiddenPanel\').remove()">إغلاق</button></div>'
+        + (list.length ? list.map(function (x) {
+            return '<div class="row" style="justify-content:space-between;align-items:center;border-top:1px solid #123243;padding:8px 0">'
+              + '<span class="codeln" dir="ltr">' + x.d + (x.n ? ' · ' + x.n : '') + '</span>'
+              + '<button onclick="restoreDev(\'' + x.d + '\',this)">رجّع</button></div>';
+          }).join('') : '<div class="mut">مفيش أجهزة محذوفة.</div>');
+    }, function (err) { alert('مش قادر أقرأ المحذوفة: ' + err); });
+  }
+  function restoreDev(code, el) {
+    if (el) el.disabled = true;
+    callApi('action=adminHide&token=' + encodeURIComponent(TOKEN) + '&deviceCode=' + encodeURIComponent(code) + '&show=1', function (res) {
+      if (!res || !res.ok) { alert('مش قادر أرجّع: ' + (res && res.error)); if (el) el.disabled = false; return; }
+      showHidden(); load();
+    }, function (err) { alert('مش قادر أرجّع: ' + err); if (el) el.disabled = false; });
+  }
   function fmtDate(x) { try { return x ? new Date(x).toLocaleString('ar-EG', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'; } catch (e) { return '—'; } }
   function licExp(d) {
     var raw = (STATE.licPayload || {})[String(d.deviceCode || '').toUpperCase()];
@@ -433,7 +459,7 @@
           + '</div><div class="cacts">' + acts2 + '</div></div>';
       }
       var cls = d.status === 'active' ? 'act' : d.status === 'pending' ? 'pend' : d.status === 'locked' ? 'lock' : 'stop';
-      var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : d.status === 'locked' ? 'مقفول (14 يوم)' : 'موقوف';
+      var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : d.status === 'locked' ? 'موقوف' : 'موقوف';
       var extra2 = '<button onclick="setExpDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تعديل التاريخ</button>';
       var acts = d.status === 'pending'
         ? btn(d, 'approve', 'موافقة', 'ok') + btn(d, 'delete', 'رفض', 'no')
@@ -482,7 +508,7 @@
     if (!mine.length) { rows.innerHTML = '<tr><td colspan="9" class="empty">لا توجد أجهزة في القسم ده</td></tr>'; return; }
     rows.innerHTML = mine.map(function (d) {
       var cls = d.status === 'active' ? 'act' : d.status === 'pending' ? 'pend' : d.status === 'locked' ? 'lock' : 'stop';
-      var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : d.status === 'locked' ? 'مقفول (14 يوم)' : 'موقوف';
+      var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : d.status === 'locked' ? 'موقوف' : 'موقوف';
       var extra = '<button onclick="setExpDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تعديل التاريخ</button>';
       var actions = d.status === 'pending'
         ? btn(d, 'approve', 'موافقة', 'ok') + btn(d, 'delete', 'رفض', 'no')
