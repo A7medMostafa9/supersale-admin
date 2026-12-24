@@ -31,9 +31,6 @@
     .stop{background:rgba(255,122,102,.14);color:#ff7a66;border:1px solid rgba(255,122,102,.4)}
     .lock{background:rgba(160,160,200,.14);color:#b9c6ff;border:1px solid rgba(160,160,200,.4)}
     .btns{display:flex;gap:6px;justify-content:flex-end;flex-wrap:nowrap;white-space:nowrap}
-    td.acts{white-space:nowrap;width:236px}
-    .tablewrap th:last-child{width:236px}
-    .btns button{white-space:nowrap}
     button{font-family:Cairo;font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid #1d4b5e;background:#123846;color:#cfeaf3;cursor:pointer}
     button.ok{background:rgba(62,203,128,.16);border-color:rgba(62,203,128,.45);color:#7bf0b0}
     button.no{background:rgba(255,122,102,.13);border-color:rgba(255,122,102,.4);color:#ff9d8f}
@@ -42,6 +39,8 @@
     @media (max-width:640px){ .tablewrap td.dash{display:none} .tablewrap th:nth-child(1),.tablewrap th:nth-child(2),.tablewrap th:nth-child(3){display:none} }
     .tablewrap{overflow-x:auto;border-radius:12px}
     .tablewrap table{min-width:1080px}
+    .tablewrap th:last-child,.tablewrap td.acts{width:236px;white-space:nowrap}
+    .btns button{white-space:nowrap}
     .tablewrap th,.tablewrap td{padding:8px 6px;font-size:12px}
     .gen{background:#0b2431;border:1px solid #17465a;border-radius:16px;padding:16px;margin-top:16px}
     .grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -388,6 +387,26 @@
   }
   function setFilter(f) { STATE.filter = f; render(); }
   function fmtDate(x) { try { return x ? new Date(x).toLocaleString('ar-EG', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'; } catch (e) { return '—'; } }
+  function licExp(d) {
+    var raw = (STATE.licPayload || {})[String(d.deviceCode || '').toUpperCase()];
+    if (!raw) return '';
+    try {
+      var b = String(raw).split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var t = atob(b), f = t.split('|');
+      if (f.length >= 3 && f[0] === 'v1') { var x = String(f[2] || ''); return (x === '0' || x === '-') ? '' : x; }
+    } catch (e) {}
+    return '';
+  }
+  function expText(d) {
+    var fromLic = licExp(d);
+    if (fromLic && fromLic !== '0') return fromLic;
+    var ex = expOf(d);
+    if (ex && ex !== '0') return ex;
+    if (STATE.licFailed) return '— (مش قادر أقرأ)';
+    if (!STATE.licLoaded) return '…';
+    return 'مدى الحياة';
+  }
   function expOf(d) { var e = STATE.lic[String(d.deviceCode || '').toUpperCase()]; if (!e || e === '-' || e === '0') return ''; return String(e); }
   function renderCards(list, kind) {
     var box = document.getElementById('cards');
@@ -426,7 +445,7 @@
         + '<div class="cf"><b>صاحب المكان</b><span>' + esc(d.contact || d.company || '—') + '</span></div>'
         + '<div class="cf"><b>التليفون</b><span dir="ltr" style="text-align:right">' + (d.phone || '—') + '</span></div>'
         + '<div class="cf"><b>آخر اتصال</b><span>' + fmtDate(d.lastSeen) + '</span></div>'
-        + '<div class="cf"><b>الانتهاء</b><span>' + (ex || (STATE.licFailed ? '— (مش قادر أقرأ)' : 'مدى الحياة')) + '</span></div>'
+        + '<div class="cf"><b>الانتهاء</b><span>' + expText(d) + '</span></div>'
         + '<div class="cf wide"><b>كود الجهاز</b><span class="codeln">' + d.deviceCode + '</span></div>'
         + '</div><div class="cacts">' + acts + '</div></div>';
     }).join('');
@@ -475,7 +494,7 @@
         + '<td data-l="صاحب المكان" class="' + (d.contact ? '' : 'dash') + '">' + esc(d.contact || '—') + '</td>'
         + '<td data-l="التليفون" dir="ltr" class="' + (d.phone ? '' : 'dash') + '">' + (d.phone || '—') + '</td>'
         + '<td data-l="الجهاز">' + (d.deviceName || '—') + '</td><td data-l="كود الجهاز"><span class="code">' + d.deviceCode + '</span></td>'
-        + '<td data-l="الحالة"><span class="chip ' + cls + '">' + label + '</span></td><td data-l="الانتهاء" class="muted">' + (expOf(d) || (STATE.licFailed ? '—' : 'مدى الحياة')) + '</td><td data-l="آخر اتصال" class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
+        + '<td data-l="الحالة"><span class="chip ' + cls + '">' + label + '</span></td><td data-l="الانتهاء" class="muted">' + expText(d) + '</td><td data-l="آخر اتصال" class="muted">' + (d.lastSeen ? new Date(d.lastSeen).toLocaleString('ar-EG') : '—') + '</td>'
         + '<td class="acts"><div class="btns">' + actions + '</div></td></tr>';
     }).join('');
   }
@@ -576,7 +595,13 @@
     callApi('a=list&tok=' + encodeURIComponent(TOKEN), function (res) {
       if (!res || !res.ok || !res.devices) { STATE.licFailed = true; render(); return; }
       STATE.licFailed = false;
-      res.devices.forEach(function (x) { STATE.lic[String(x.d || '').toUpperCase()] = String(x.e || ''); });
+      STATE.licLoaded = true;
+      STATE.licPayload = {};
+      res.devices.forEach(function (x) {
+        var k = String(x.d || '').toUpperCase();
+        STATE.lic[k] = String(x.e || '');
+        if (x.lic) STATE.licPayload[k] = String(x.lic);
+      });
       render();
     }, function () { STATE.licFailed = true; render(); });
   }
