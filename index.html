@@ -816,7 +816,7 @@
     renderNav();
     showGen(STATE.view === 'gen');
     var _fl=document.getElementById("flt"), _sw=_fl?_fl.parentNode:null;
-    if(_sw) _sw.style.display = (STATE.view==="dash") ? "none" : "";
+    if(_sw) _sw.style.display = (STATE.view==="dash" || STATE.view==="gen") ? "none" : "";
     var title = document.getElementById('ptitle'), sub = document.getElementById('psub');
     var progsw = document.getElementById('progsw');
     progsw.innerHTML = '';
