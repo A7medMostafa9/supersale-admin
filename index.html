@@ -502,6 +502,7 @@
           <option value="-1">مدة مخصصة…</option>
         </select>
         <input id="gcustom" class="gfield" type="number" min="1" max="3650" placeholder="أيام" style="display:none">
+        <label id="gunbrow" style="display:flex;gap:8px;align-items:center;font-size:13px;margin:2px 0 8px"><input type="checkbox" id="gunb" style="width:auto" onchange="genHint()">كود فك إيقاف (24 ساعة — يستخدم مرة واحدة)</label>
         <button class="btn-primary" onclick="genCode()" style="height:42px">توليد الكود</button>
       </div>
       <p class="muted" id="ghint" style="font-size:12px;margin:6px 0 0"></p>
@@ -662,6 +663,14 @@
     var known = STATE.devices.filter(function (d) { return (d.deviceCode || '').toUpperCase() === v; })[0];
     hint.textContent = known ? ('الجهاز موجود: ' + (known.deviceName || 'بدون اسم') + ' — ' + known.status) : 'الجهاز مش مسجل في القايمة (هيشتغل برضه لو الكود صح).';
   }
+  /** زرار «كود فك إيقاف» جنب جهاز موقوف: بيفتح المولّد على وضع فك الإيقاف بالكود ده. */
+  function genUnblock(code) {
+    STATE.view = 'gen'; render();
+    var gd = document.getElementById('gdev'); if (gd) gd.value = code;
+    var cbx = document.getElementById('gunb'); if (cbx) cbx.checked = true;
+    var gp = document.getElementById('gprog'); if (gp) gp.value = 'mixora-clients';
+    genCode();
+  }
   function genCode() {
     var prog = document.getElementById('gprog').value;
     var dev = cleanDev(document.getElementById('gdev').value);
@@ -670,6 +679,28 @@
     if (days === '-1') days = (document.getElementById('gcustom').value || '0');
     var dnum = Number(days); if (isNaN(dnum) || dnum < 0) dnum = 0;
     if (!dev) { alert('اكتب كود الجهاز'); return; }
+    var unb = document.getElementById('gunb') && document.getElementById('gunb').checked;
+    if (unb) {
+      var outU = document.getElementById('gout'); outU.style.display = 'block';
+      document.getElementById('gcode').textContent = '…';
+      document.getElementById('gmeta').textContent = '';
+      var t2 = new Date(Date.now() + 86400000);
+      var expU = t2.getFullYear() + '-' + String(t2.getMonth() + 1).padStart(2, '0') + '-' + String(t2.getDate()).padStart(2, '0');
+      var kd = STATE.devices.filter(function (d) { return String(d.deviceCode).toUpperCase() === dev; })[0] || {};
+      var payloadU = 'u1|' + dev + '|' + expU + '|' + (kd.deviceName || '');
+      callApi('a=sign&tok=' + encodeURIComponent(TOKEN) + '&p=' + encodeURIComponent(payloadU), function (r1) {
+        if (!r1 || !r1.ok || !r1.s) { document.getElementById('gcode').textContent = 'مش قادر أولّد: ' + ((r1 && (r1.err || r1.error)) || 'رد غير متوقع'); return; }
+        document.getElementById('gcode').textContent = r1.s;
+        document.getElementById('gmeta').textContent = 'كود فك إيقاف — صالح 24 ساعة (لحد ' + fmtDay(expU) + ') — يستخدم مرة واحدة. الصقه في شاشة التفعيل في التطبيق.';
+        logCode('unblock', dev, 1, r1.s);
+        callApi('action=adminAction&token=' + encodeURIComponent(TOKEN) + '&program=mixora-clients&deviceCode=' + encodeURIComponent(dev) + '&do=resume', function (res2) {
+          var el = document.getElementById('gmeta');
+          if (res2 && res2.ok) { el.textContent += ' — واتشال من قايمة الإيقاف على السيرفر.'; load(); }
+          else el.textContent += ' — الكود مش مسجّل على السيرفر فمفيش إيقاف يتشال منه.';
+        }, function () {});
+      }, function (e1) { document.getElementById('gcode').textContent = 'مش قادر أولّد: ' + String(e1); });
+      return;
+    }
     if (prog === 'mixora-clients') {
       var out2 = document.getElementById('gout');
       out2.style.display = 'block';
@@ -922,7 +953,7 @@
     var acts = d.status === 'pending'
       ? ibtn(d, 'approve', 'موافقة', 'ok', BI.check) + ibtn(d, 'delete', 'رفض', 'no', BI.x)
       : (d.status === 'active'
-          ? (isRevoked(d) ? ibtn(d, 'resume', 'إزالة الإيقاف', 'ok', BI.play) : ibtn(d, 'stop', 'إيقاف', 'no', BI.pause))
+          ? (isRevoked(d) ? ibtn(d, 'resume', 'إزالة الإيقاف', 'ok', BI.play) + ibtn(d, 'unblock', 'كود فك إيقاف', 'teal', (BI.key || BI.play)) : ibtn(d, 'stop', 'إيقاف', 'no', BI.pause))
           : ibtn(d, 'resume', 'إعادة تشغيل', 'ok', BI.play))
         + ibtn(d, 'delete', 'حذف', 'no', BI.trash) + idate(d, 'تعديل تاريخ الانتهاء');
     var inapp = document.documentElement.className.indexOf('inapp') > -1;
@@ -1062,7 +1093,7 @@
     var actions = d.status === 'pending'
       ? ibtn(d, 'approve', 'موافقة', 'ok', BI.check) + ibtn(d, 'delete', 'رفض', 'no', BI.x)
       : (d.status === 'active'
-          ? (isRevoked(d) ? ibtn(d, 'resume', 'إزالة الإيقاف', 'ok', BI.play) : ibtn(d, 'stop', 'إيقاف', 'no', BI.pause))
+          ? (isRevoked(d) ? ibtn(d, 'resume', 'إزالة الإيقاف', 'ok', BI.play) + ibtn(d, 'unblock', 'كود فك إيقاف', 'teal', (BI.key || BI.play)) : ibtn(d, 'stop', 'إيقاف', 'no', BI.pause))
           : ibtn(d, 'resume', 'إعادة تشغيل', 'ok', BI.play)) + ibtn(d, 'delete', 'حذف', 'no', BI.trash) + extra;
     var exv = expText(d);
     var exHtml = (exv === 'مدى الحياة') ? '<span class="chip life">مدى الحياة</span>' : exv;
@@ -1299,6 +1330,7 @@
   function act(code, action, el) {
     var device = STATE.devices.filter(function (d) { return d.deviceCode === code && d.program === STATE.tab; })[0];
     if (!device) return;
+    if (action === 'unblock') { genUnblock(code); return; }
     if (action === 'delete') {
       var nm = device.deviceName || device.company || device.deviceCode;
       if (!confirm('حذف الجهاز «' + nm + '» من القايمة؟\nكود: ' + code + '\n\nلو الجهاز لسه شغال هيرجع يظهر «معلّق» أول ما يتصل بالإنترنت.')) return;
