@@ -70,6 +70,12 @@
     input{width:100%;height:46px;border-radius:10px;border:1px solid #1d4b5e;background:#08202b;color:#eaf7fb;font-family:Cairo;padding:0 12px;margin:10px 0}
     .err{color:#ff9d8f;font-size:12px}
     .empty{padding:26px;text-align:center;color:#8fc3d4}
+    #dashsum{padding:0 4px}
+    .sumcard{background:#0a2029;border:1px solid #17465a;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+    .sumhd{font-size:12px;font-weight:700;color:#8fc3d4;margin-bottom:6px}
+    .drowsum{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;padding:5px 0;border-top:1px solid #12333f}
+    .drowsum:first-of-type{border-top:none}
+    .drowsum b{color:#8ff0ff;font-size:13.5px}
     .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
     .fch{padding:8px 14px;border-radius:99px;border:1px solid #17465a;background:#0a2029;color:#9fc9d8;font-size:12px;font-weight:600}
     .fch.on{background:#1f9d8b;border-color:#1f9d8b;color:#04191d}
@@ -336,6 +342,7 @@
       <tbody id="rows"></tbody>
     </table>
     </div>
+    <div id="dashsum" style="display:none"></div>
     <div class="empty" id="tempty" style="display:none">سلة المحذوفات فاضية</div>
     <div class="cards" id="cards"></div>
     <div class="gen" id="gen">
@@ -606,6 +613,8 @@
   }
   function fkeyDev(d) { return d.status === 'active' ? 'ok' : d.status === 'pending' ? 'pend' : 'stop'; }
   function renderFilters(kind) {
+    var okv = kind === 'req' ? ['all', 'new', 'done'] : ['all', 'ok', 'pend', 'stop'];
+    if (okv.indexOf(STATE.filter) < 0) STATE.filter = 'all';
     var box = document.getElementById('filters');
     var defs = kind === 'req'
       ? [['all', 'الكل'], ['new', 'جديد'], ['done', 'تم']]
@@ -692,8 +701,8 @@
       var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : d.status === 'locked' ? 'موقوف' : 'موقوف';
       var extra2 = '<button onclick="setExpDev(\'' + d.deviceCode + '\',\'' + d.program + '\')">تعديل التاريخ</button>';
       var acts = d.status === 'pending'
-        ? btn(d, 'approve', 'موافقة', 'ok') + btn(d, 'delete', 'رفض', 'no')
-        : (d.status === 'active' ? btn(d, 'stop', 'إيقاف', 'no') : btn(d, 'resume', 'إعادة تشغيل', '')) + btn(d, 'delete', 'حذف', 'no') + extra2;
+        ? ibtn(d, 'approve', 'موافقة', 'ok', BI.check) + ibtn(d, 'delete', 'رفض', 'no', BI.x)
+        : (d.status === 'active' ? ibtn(d, 'stop', 'إيقاف', 'no', BI.pause) : ibtn(d, 'resume', 'إعادة تشغيل', 'ok', BI.play)) + ibtn(d, 'delete', 'حذف', 'no', BI.trash) + extra2;
       var ex = expOf(d);
       var title = d.deviceName || d.company || d.deviceCode;
       return '<div class="card"><div class="chd"><div class="cnm">' + esc(title) + '</div><span class="chip ' + cls + '">' + label + '</span></div>'
@@ -773,11 +782,23 @@
     var stop = devs.filter(function (d) { return d.status === 'stopped' || d.status === 'locked'; }).length;
     document.getElementById('stats').innerHTML = stat(devs.length, 'أجهزة') + stat(active, 'مفعّل') + stat(pend, 'مستني موافقة') + stat(stop, 'موقوف/مقفول');
     document.getElementById('filters').innerHTML = '';
-    document.querySelector('.tablewrap').style.display = '';
-    setDeviceHead();
-    var rows = document.getElementById('rows');
-    if (!devs.length) { rows.innerHTML = '<tr><td colspan="9" class="empty">مفيش أجهزة لسه</td></tr>'; return; }
-    rows.innerHTML = devs.map(devRow).join('');
+    document.querySelector('.tablewrap').style.display = 'none';
+    document.getElementById('rows').innerHTML = '';
+    var cb = document.getElementById('cards'); if (cb) { cb.className = 'cards'; cb.innerHTML = ''; }
+    var per = (STATE.programs || []).map(function (p) {
+      var n = devs.filter(function (d) { return d.program === p.key; }).length;
+      return '<div class="drowsum"><span>' + esc(p.name) + '</span><b>' + n + '</b></div>';
+    }).join('');
+    var reqs = STATE.requests || [];
+    var fresh = reqs.filter(function (r) { return r.status !== 'تم'; }).length;
+    var ds = document.getElementById('dashsum');
+    if (ds) {
+      ds.innerHTML = '<div class="sumcard"><div class="sumhd">الأجهزة حسب البرنامج</div>' + (per || '<div class="drowsum"><span>مفيش برامج</span><b>0</b></div>') + '</div>'
+        + '<div class="sumcard"><div class="sumhd">طلبات التجربة</div>'
+        + '<div class="drowsum"><span>لسه جديدة</span><b>' + fresh + '</b></div>'
+        + '<div class="drowsum"><span>تم التواصل</span><b>' + (reqs.length - fresh) + '</b></div></div>';
+      ds.style.display = 'block';
+    }
   }
   function showGen(on) {
     var g = document.getElementById('gen'); if (g) g.style.display = on ? '' : 'none';
@@ -788,6 +809,8 @@
   }
   function render() {
     var _te=document.getElementById("tempty"); if(_te) _te.style.display="none";
+    var _ds=document.getElementById("dashsum"); if(_ds) _ds.style.display="none";
+    var _cb=document.getElementById("cards"); if(_cb && STATE.view!=="trial-requests"){ _cb.className="cards"; _cb.innerHTML=""; }
     document.body.setAttribute('data-view', STATE.view || 'dash');
     renderWarn();
     renderNav();
@@ -820,11 +843,11 @@
     var active = tabDevs.filter(function (d) { return d.status === 'active'; }).length;
     var stopped = tabDevs.filter(function (d) { return d.status === 'stopped' || d.status === 'locked'; }).length;
     document.getElementById('stats').innerHTML =
-      stat(tabDevs.length, 'أجهزة') + stat(pending, 'طلبات معلّقة') + stat(active, 'مفعّل') + stat(stopped, 'موقوف/مقفول');
+      stat(tabDevs.length, 'أجهزة') + stat(pending, 'مستني موافقة') + stat(active, 'مفعّل') + stat(stopped, 'موقوف/مقفول');
 
     renderCards(mine, 'dev');
     var rows = document.getElementById('rows');
-    if (!mine.length) { rows.innerHTML = '<tr><td colspan="9" class="empty">لا توجد أجهزة في القسم ده</td></tr>'; return; }
+    if (!mine.length) { rows.innerHTML = ''; var _e3 = document.getElementById('tempty'); if (_e3) { _e3.textContent = 'لا توجد أجهزة في القسم ده'; _e3.style.display = 'block'; } return; }
     rows.innerHTML = mine.map(devRow).join('');
     var tw = document.querySelector('.tablewrap table');
     if (tw) tw.classList.toggle('no-org', mine.every(function (d) { return !d.company && !d.contact && !d.phone; }));
@@ -906,7 +929,7 @@
     if (!list.length) {
       cards.innerHTML = '';
       rows.innerHTML = '';
-      if (te) te.style.display = 'block';
+      if (te) { te.textContent = 'سلة المحذوفات فاضية'; te.style.display = 'block'; }
       return;
     }
     if (te) te.style.display = 'none';
