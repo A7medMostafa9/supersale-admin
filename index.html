@@ -249,6 +249,40 @@
       .tablewrap td .code,.tablewrap .code{font-size:9px;letter-spacing:0}
       .csm{font-size:8px;letter-spacing:.2px}
     }
+
+    /* === قايمة الموبايل (≤640): كارت لكل صف بدل الجدول المضغوط === */
+    .mlist{display:none}
+    @media (max-width:640px){
+      .mlist{display:block;padding:0 4px}
+      .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      .stat{min-width:0}
+      .tablewrap.m-hide{display:none!important}
+      .mlist .mrow{background:#0a2029;border:1px solid #17465a;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+      .mlist .l1{display:flex;align-items:center;gap:7px;min-width:0}
+      .mlist .nm{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+      .mlist .chip{font-size:10px;padding:2px 9px;flex:none}
+      .mlist .ics{display:flex;gap:5px;flex:none}
+      .mlist .ibtn{width:26px;height:26px;min-width:26px;border-radius:8px;padding:0}
+      .mlist .ibtn svg{width:13px;height:13px}
+      .mlist .idl{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:baseline;margin-top:6px}
+      .mlist .idl .pair{font-size:11px;display:inline-flex;gap:3px;align-items:baseline;white-space:nowrap}
+      .mlist .idl .k{font-size:9.5px;color:#5d8ea1}
+      .mlist .idl .v{color:#cfeaf3}
+      .mlist .idl .dot{color:#2c5f73;font-size:9px}
+      .mlist .l3{font-size:10.5px;color:#7fa9b9;margin-top:5px;display:flex;flex-wrap:wrap;gap:3px 7px;align-items:baseline}
+      .mlist .l3 .k{font-size:9.5px;color:#5d8ea1}
+      .mlist .g2{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:5px}
+      .mlist .g2 .cell{font-size:10.5px;color:#cfeaf3;display:flex;flex-direction:column;gap:1px;min-width:0}
+      .mlist .g2 .cell b{font-size:9.5px;font-weight:400;color:#5d8ea1}
+      .mlist .g2 .cell span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .mlist .g2 .cell span.num{direction:ltr;text-align:right}
+      .mlist .rid{font-size:10.5px;font-weight:700;color:#8ff0ff;direction:ltr;flex:none;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);border-radius:6px;padding:1px 6px}
+      .mlist .brow{display:flex;gap:6px;margin-top:9px}
+      .mlist .brow .b{flex:1;text-align:center;font-size:11px;font-weight:700;padding:7px 4px;border-radius:9px;border:1px solid #1d4b5e;background:#123846;color:#cfeaf3;text-decoration:none}
+      .mlist .brow .b.ok{background:rgba(62,203,128,.16);border-color:rgba(62,203,128,.45);color:#7bf0b0}
+      .mlist .brow .b.no{background:rgba(255,122,102,.13);border-color:rgba(255,122,102,.4);color:#ff9d8f}
+    }
+
     /* === جوّه تطبيق Mixora Admin: القايمة شريط سفلي دايمًا === */
     html.inapp .shell{display:block;min-height:100vh;padding-bottom:58px}
     html.inapp .side{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:56px;flex:0 0 auto;flex-direction:row;align-items:stretch;gap:0;padding:0;border-left:0;border-top:1px solid #17465a;background:#08202b;z-index:60}
@@ -272,7 +306,6 @@
     }
     @media (max-width:640px){
       .tablewrap table.req{display:none}
-      #cards.req{display:block!important}
       .tablewrap th:last-child,.tablewrap td.acts{width:auto;min-width:60px;padding:5px 2px}
       .tablewrap table.dev th:last-child,.tablewrap table.dev td.acts{width:90px;min-width:90px;max-width:90px;padding:5px 2px}
       .tablewrap table.dev td.acts .btns{flex-wrap:nowrap;gap:4px;justify-content:center}
@@ -342,6 +375,7 @@
       <tbody id="rows"></tbody>
     </table>
     </div>
+    <div id="mlist" class="mlist"></div>
     <div id="dashsum" style="display:none"></div>
     <div class="empty" id="tempty" style="display:none">سلة المحذوفات فاضية</div>
     <div class="cards" id="cards"></div>
@@ -672,6 +706,56 @@
     return 'مدى الحياة';
   }
   function expOf(d) { var e = STATE.lic[String(d.deviceCode || '').toUpperCase()]; if (!e || e === '-' || e === '0') return ''; return String(e); }
+
+  function isM() { return window.matchMedia('(max-width:640px)').matches; }
+  function mlist() { return document.getElementById('mlist'); }
+  function pairM(k, v, ltr) { return '<span class="pair"><span class="k">' + k + '</span><span class="v"' + (ltr ? ' dir="ltr"' : '') + '>' + v + '</span></span>'; }
+  function devCardM(d) {
+    var cls = d.status === 'active' ? 'act' : d.status === 'pending' ? 'pend' : (d.status === 'locked' ? 'lock' : 'stop');
+    var label = d.status === 'active' ? 'مفعّل' : d.status === 'pending' ? 'معلّق' : 'موقوف';
+    var acts = d.status === 'pending'
+      ? ibtn(d, 'approve', 'موافقة', 'ok', BI.check) + ibtn(d, 'delete', 'رفض', 'no', BI.x)
+      : (d.status === 'active' ? ibtn(d, 'stop', 'إيقاف', 'no', BI.pause) : ibtn(d, 'resume', 'إعادة تشغيل', 'ok', BI.play))
+        + ibtn(d, 'delete', 'حذف', 'no', BI.trash) + idate(d, 'تعديل تاريخ الانتهاء');
+    var pr = [];
+    if (d.company) pr.push(pairM('المنشأة', esc(d.company)));
+    if (d.contact) pr.push(pairM('صاحب المكان', esc(d.contact)));
+    if (d.phone) pr.push(pairM('تليفون', d.phone, 1));
+    var ident = pr.length ? pr.join('<span class="dot">•</span>') : '<span class="pair"><span class="k">منشأة / صاحب المكان / تليفون</span><span class="v">—</span></span>';
+    return '<div class="mrow">'
+      + '<div class="l1"><div class="nm">' + esc(d.deviceName || d.company || d.deviceCode) + '</div><span class="chip ' + cls + '">' + label + '</span>'
+      + '<div class="ics">' + acts + '</div></div>'
+      + '<div class="idl">' + ident + '</div>'
+      + '<div class="l3"><span class="k">كود الجهاز</span><span class="code">' + d.deviceCode + '</span></div>'
+      + '<div class="g2"><div class="cell"><b>آخر اتصال</b><span class="num">' + fmtDT2(d.lastSeen) + '</span></div>'
+      + '<div class="cell"><b>الانتهاء</b><span class="num">' + expText(d) + '</span></div></div>'
+      + '</div>';
+  }
+  function reqCardM(r) {
+    var cls = r.status === 'تم' ? 'act' : 'pend';
+    var wa = String(r.whatsapp || '').replace(/[^0-9]/g, '');
+    var waLink = wa ? ('https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa)) : '';
+    var acts = '<a class="b" href="' + (waLink || '#') + '" target="_blank">واتساب</a>'
+      + (r.status === 'تم'
+        ? '<button class="b" onclick="reqAct(\'' + r.requestNumber + '\',\'new\',this)">رجّعها جديدة</button>'
+        : '<button class="b ok" onclick="reqAct(\'' + r.requestNumber + '\',\'done\',this)">تم</button>')
+      + '<button class="b no" onclick="reqAct(\'' + r.requestNumber + '\',\'delete\',this)">حذف</button>';
+    return '<div class="mrow">'
+      + '<div class="l1"><span class="rid">' + (r.requestNumber || '—') + '</span><div class="nm">' + esc(r.name || '—') + '</div><span class="chip ' + cls + '">' + (r.status || 'جديد') + '</span></div>'
+      + '<div class="idl">' + pairM('النشاط', esc(r.business || '—')) + '<span class="dot">•</span>' + pairM('المحافظة', esc(r.governorate || '—')) + '<span class="dot">•</span>' + pairM('الفروع', esc(r.branches || '—')) + '</div>'
+      + '<div class="g2"><div class="cell"><b>البرنامج</b><span>' + esc(r.program || '—') + '</span></div><div class="cell"><b>نوع الطلب</b><span>' + esc(r.type || '—') + '</span></div>'
+      + '<div class="cell"><b>واتساب</b><span class="num">' + (r.whatsapp || '—') + '</span></div><div class="cell"><b>التاريخ</b><span class="num">' + fmtDT(r.createdAt) + '</span></div></div>'
+      + '<div class="brow">' + acts + '</div></div>';
+  }
+  function paintMobile(list, kind) {
+    var box = mlist(); if (!box) return;
+    var tw = document.querySelector('.tablewrap');
+    if (tw) tw.classList.toggle('m-hide', isM());
+    if (!isM()) { box.innerHTML = ''; return; }
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = list.map(kind === 'req' ? reqCardM : devCardM).join('');
+  }
+
   function renderCards(list, kind) {
     var box = document.getElementById('cards');
     if (box) box.className = 'cards ' + kind;
@@ -811,6 +895,7 @@
     var _te=document.getElementById("tempty"); if(_te) _te.style.display="none";
     var _ds=document.getElementById("dashsum"); if(_ds) _ds.style.display="none";
     var _cb=document.getElementById("cards"); if(_cb && STATE.view!=="trial-requests"){ _cb.className="cards"; _cb.innerHTML=""; }
+    if(STATE.view!=="devices" && STATE.view!=="trial-requests"){ var _ml=document.getElementById("mlist"); if(_ml) _ml.innerHTML=""; var _tw=document.querySelector('.tablewrap'); if(_tw) _tw.classList.remove('m-hide'); }
     document.body.setAttribute('data-view', STATE.view || 'dash');
     renderWarn();
     renderNav();
@@ -848,6 +933,7 @@
       stat(tabDevs.length, 'أجهزة') + stat(pending, 'مستني موافقة') + stat(active, 'مفعّل') + stat(stopped, 'موقوف/مقفول');
 
     renderCards(mine, 'dev');
+    paintMobile(mine, 'dev');
     var rows = document.getElementById('rows');
     if (!mine.length) { rows.innerHTML = ''; var _e3 = document.getElementById('tempty'); if (_e3) { _e3.textContent = 'لا توجد أجهزة في القسم ده'; _e3.style.display = 'block'; } return; }
     rows.innerHTML = mine.map(devRow).join('');
@@ -1040,11 +1126,12 @@
     if (STATE.filter !== 'all') list = list.filter(function (r) { return (r.status === 'تم' ? 'done' : 'new') === STATE.filter; });
     renderFilters('req');
     renderCards(list, 'req');
+    paintMobile(list, 'req');
     var fresh = all.filter(function (r) { return r.status !== 'تم'; }).length;
     document.getElementById('stats').innerHTML = stat(all.length, 'طلبات') + stat(fresh, 'لسه جديدة') + stat(all.length - fresh, 'تم التواصل');
     var rows = document.getElementById('rows');
     if (STATE.requestsError) { rows.innerHTML = '<tr><td colspan="11" class="empty">قسم الطلبات لسه مش متفعّل على السيرفر — ' + STATE.requestsError + '</td></tr>'; return; }
-    if (!list.length) { rows.innerHTML = '<tr><td colspan="11" class="empty">لا توجد طلبات تجربة لسه</td></tr>'; return; }
+    if (!list.length) { rows.innerHTML = ''; var _e4 = document.getElementById('tempty'); if (_e4) { _e4.textContent = 'لا توجد طلبات تجربة لسه'; _e4.style.display = 'block'; } return; }
     rows.innerHTML = list.map(function (r) {
       var when = fmtDT(r.createdAt);
       var cls = r.status === 'تم' ? 'act' : 'pend';
@@ -1077,6 +1164,11 @@
     if (document.getElementById('app').style.display === 'none') return;
     load();
   }
+  var _lastM = null;
+  window.addEventListener('resize', function () {
+    var m = window.matchMedia('(max-width:640px)').matches;
+    if (m !== _lastM) { _lastM = m; if (STATE.view === 'devices' || STATE.view === 'trial-requests') render(); }
+  });
   setInterval(softRefresh, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) softRefresh(); });
 
