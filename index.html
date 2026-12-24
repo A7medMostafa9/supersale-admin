@@ -158,18 +158,12 @@
       .fch{font-size:10.5px;padding:5px 9px}
     }
     @media (max-width:999px){
-      /* أقل من 1000: القايمة شريط سفلي بعرض الشاشة — كل البنود في سطر واحد */
-      .shell{display:block;min-height:100vh;padding-bottom:58px}
-      .side{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:56px;flex:0 0 auto;flex-direction:row;align-items:stretch;gap:0;padding:0;border-left:0;border-top:1px solid #17465a;background:#08202b;z-index:60}
-      .side .brand,.side .sfoot{display:none}
-      .nav{flex-direction:row;width:100%;gap:0;align-items:stretch}
-      .nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:4px 1px;border-radius:0;border:0;font-size:9px}
-      .nav a.on{background:rgba(42,216,216,.14);border:0}
-      .nav a .ic{font-size:15px;line-height:1}
-      .nav a .lbl{font-size:8px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+      /* أقل من 1000: القايمة تفضل في الجنب — بس أصغر وبدون كلام */
+      .side{width:66px;flex:0 0 66px;padding:10px 5px;align-items:center;gap:4px}
+      .side .brand div,.side .sfoot{display:none}
+      .nav a{flex-direction:column;justify-content:center;padding:7px 0;gap:3px;border-radius:9px}
+      .nav a .lbl{display:block;font-size:8.5px;line-height:1}
       .nav a .cnt{display:none}
-      .nav a{padding:6px 0;gap:2px}
-      .nav a .lbl{font-size:8px}
       .main{padding:8px 7px 14px}
       .top{margin-bottom:6px!important;display:flex;align-items:baseline;gap:6px}
       .ptitle{font-size:13px}
@@ -252,36 +246,37 @@
 
     /* === قايمة الموبايل (≤640): كارت لكل صف بدل الجدول المضغوط === */
     .mlist{display:none}
+    html.inapp .mlist{display:block;padding:0 4px}
+    html.inapp .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    html.inapp .stat{min-width:0}
+    html.inapp .stats .stat:nth-child(3):last-child{grid-column:1 / -1}
+    html.inapp .tablewrap.m-hide{display:none!important}
+    html.inapp #cards{display:none!important}
     @media (max-width:640px){
-      .mlist{display:block;padding:0 4px}
-      .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-      .stat{min-width:0}
-      .stats .stat:nth-child(3):last-child{grid-column:1 / -1}
-      .tablewrap.m-hide{display:none!important}
-      .mlist .mrow{background:#0a2029;border:1px solid #17465a;border-radius:14px;padding:10px 12px;margin:0 0 8px}
-      .mlist .l1{display:flex;align-items:center;gap:7px;min-width:0}
-      .mlist .nm{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
-      .mlist .chip{font-size:10px;padding:2px 9px;flex:none}
-      .mlist .ics{display:flex;gap:5px;flex:none}
-      .mlist .ibtn{width:26px;height:26px;min-width:26px;border-radius:8px;padding:0}
-      .mlist .ibtn svg{width:13px;height:13px}
-      .mlist .idl{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:baseline;margin-top:6px}
-      .mlist .idl .pair{font-size:11px;display:inline-flex;gap:3px;align-items:baseline;white-space:nowrap}
-      .mlist .idl .k{font-size:9.5px;color:#5d8ea1}
-      .mlist .idl .v{color:#cfeaf3}
-      .mlist .idl .dot{color:#2c5f73;font-size:9px}
-      .mlist .l3{font-size:10.5px;color:#7fa9b9;margin-top:5px;display:flex;flex-wrap:wrap;gap:3px 7px;align-items:baseline}
-      .mlist .l3 .k{font-size:9.5px;color:#5d8ea1}
-      .mlist .g2{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:5px}
-      .mlist .g2 .cell{font-size:10.5px;color:#cfeaf3;display:flex;flex-direction:column;gap:1px;min-width:0}
-      .mlist .g2 .cell b{font-size:9.5px;font-weight:400;color:#5d8ea1}
-      .mlist .g2 .cell span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .mlist .g2 .cell span.num{direction:ltr;text-align:right}
-      .mlist .rid{font-size:10.5px;font-weight:700;color:#8ff0ff;direction:ltr;flex:none;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);border-radius:6px;padding:1px 6px}
-      .mlist .brow{display:flex;gap:6px;margin-top:9px}
-      .mlist .brow .b{flex:1;text-align:center;font-size:11px;font-weight:700;padding:7px 4px;border-radius:9px;border:1px solid #1d4b5e;background:#123846;color:#cfeaf3;text-decoration:none}
-      .mlist .brow .b.ok{background:rgba(62,203,128,.16);border-color:rgba(62,203,128,.45);color:#7bf0b0}
-      .mlist .brow .b.no{background:rgba(255,122,102,.13);border-color:rgba(255,122,102,.4);color:#ff9d8f}
+      html.inapp .mlist .mrow{background:#0a2029;border:1px solid #17465a;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+      html.inapp .mlist .l1{display:flex;align-items:center;gap:7px;min-width:0}
+      html.inapp .mlist .nm{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+      html.inapp .mlist .chip{font-size:10px;padding:2px 9px;flex:none}
+      html.inapp .mlist .ics{display:flex;gap:5px;flex:none}
+      html.inapp .mlist .ibtn{width:26px;height:26px;min-width:26px;border-radius:8px;padding:0}
+      html.inapp .mlist .ibtn svg{width:13px;height:13px}
+      html.inapp .mlist .idl{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:baseline;margin-top:6px}
+      html.inapp .mlist .idl .pair{font-size:11px;display:inline-flex;gap:3px;align-items:baseline;white-space:nowrap}
+      html.inapp .mlist .idl .k{font-size:9.5px;color:#5d8ea1}
+      html.inapp .mlist .idl .v{color:#cfeaf3}
+      html.inapp .mlist .idl .dot{color:#2c5f73;font-size:9px}
+      html.inapp .mlist .l3{font-size:10.5px;color:#7fa9b9;margin-top:5px;display:flex;flex-wrap:wrap;gap:3px 7px;align-items:baseline}
+      html.inapp .mlist .l3 .k{font-size:9.5px;color:#5d8ea1}
+      html.inapp .mlist .g2{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:5px}
+      html.inapp .mlist .g2 .cell{font-size:10.5px;color:#cfeaf3;display:flex;flex-direction:column;gap:1px;min-width:0}
+      html.inapp .mlist .g2 .cell b{font-size:9.5px;font-weight:400;color:#5d8ea1}
+      html.inapp .mlist .g2 .cell span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      html.inapp .mlist .g2 .cell span.num{direction:ltr;text-align:right}
+      html.inapp .mlist .rid{font-size:10.5px;font-weight:700;color:#8ff0ff;direction:ltr;flex:none;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);border-radius:6px;padding:1px 6px}
+      html.inapp .mlist .brow{display:flex;gap:6px;margin-top:9px}
+      html.inapp .mlist .brow .b{flex:1;text-align:center;font-size:11px;font-weight:700;padding:7px 4px;border-radius:9px;border:1px solid #1d4b5e;background:#123846;color:#cfeaf3;text-decoration:none}
+      html.inapp .mlist .brow .b.ok{background:rgba(62,203,128,.16);border-color:rgba(62,203,128,.45);color:#7bf0b0}
+      html.inapp .mlist .brow .b.no{background:rgba(255,122,102,.13);border-color:rgba(255,122,102,.4);color:#ff9d8f}
     }
 
     /* === جوّه تطبيق Mixora Admin: القايمة شريط سفلي دايمًا === */
@@ -307,11 +302,24 @@
     }
     @media (max-width:640px){
       .tablewrap table.req{display:none}
+      #cards.req{display:block!important}
       .tablewrap th:last-child,.tablewrap td.acts{width:auto;min-width:60px;padding:5px 2px}
       .tablewrap table.dev th:last-child,.tablewrap table.dev td.acts{width:90px;min-width:90px;max-width:90px;padding:5px 2px}
       .tablewrap table.dev td.acts .btns{flex-wrap:nowrap;gap:4px;justify-content:center}
       .tablewrap .ibtn{width:26px;height:26px;min-width:26px;border-radius:8px;padding:0}
       .tablewrap .ibtn svg{width:13px;height:13px}
+    }
+    /* ≤640 في المتصفح: القايمة في الجنب + الجدول كامل العرض بدون سكرول أفقي */
+    @media (max-width:640px){
+      html:not(.inapp) .tablewrap th,html:not(.inapp) .tablewrap td{padding:4px 3px;font-size:9.5px}
+      html:not(.inapp) .tablewrap td .code,html:not(.inapp) .tablewrap .code{font-size:8.5px}
+      html:not(.inapp) .tablewrap .csm{font-size:7.5px}
+      html:not(.inapp) .tablewrap .chip{font-size:8px;padding:1px 5px}
+      html:not(.inapp) .tablewrap table.dev th:last-child,html:not(.inapp) .tablewrap table.dev td.acts{width:66px;min-width:66px;max-width:66px;padding:3px 1px}
+      html:not(.inapp) .tablewrap table.dev td.acts .btns{flex-wrap:nowrap;gap:2px;justify-content:center}
+      html:not(.inapp) .tablewrap .ibtn{width:20px;height:20px;min-width:20px;border-radius:6px}
+      html:not(.inapp) .tablewrap .ibtn svg{width:11px;height:11px}
+      html:not(.inapp) .tablewrap td.devname{max-width:104px;overflow:hidden;text-overflow:ellipsis}
     }
     /* === responsive: table fits without horizontal scroll (target 1093) === */
     @media (max-width:1199px){
@@ -412,7 +420,7 @@
   </div>
 
 <script>
-  if (/MixoraAdmin/i.test(navigator.userAgent)) { try { document.documentElement.classList.add('inapp'); } catch (e) {} }
+  if (/MixoraAdmin/i.test(navigator.userAgent) || /[?&]app=admin(&|$)/.test(location.search)) { try { document.documentElement.classList.add('inapp'); } catch (e) {} }
   var TOKEN = localStorage.getItem('mixora.adminToken') || '';
   var STATE = { programs: [], devices: [], requests: [], tab: '', filter: 'all', lic: {}, view: 'dash', trash: [] };
 
@@ -708,7 +716,7 @@
   }
   function expOf(d) { var e = STATE.lic[String(d.deviceCode || '').toUpperCase()]; if (!e || e === '-' || e === '0') return ''; return String(e); }
 
-  function isM() { return window.matchMedia('(max-width:640px)').matches; }
+  function isM() { return document.documentElement.classList.contains('inapp'); }
   function mlist() { return document.getElementById('mlist'); }
   function pairM(k, v, ltr) { return '<span class="pair"><span class="k">' + k + '</span><span class="v"' + (ltr ? ' dir="ltr"' : '') + '>' + v + '</span></span>'; }
   function devCardM(d) {
@@ -1167,8 +1175,7 @@
   }
   var _lastM = null;
   window.addEventListener('resize', function () {
-    var m = window.matchMedia('(max-width:640px)').matches;
-    if (m !== _lastM) { _lastM = m; if (STATE.view === 'devices' || STATE.view === 'trial-requests') render(); }
+    if (STATE.view === 'devices' || STATE.view === 'trial-requests') render();
   });
   setInterval(softRefresh, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) softRefresh(); });
