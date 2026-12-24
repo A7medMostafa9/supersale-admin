@@ -405,6 +405,10 @@
     html.inapp .drowsum{font-size:14.5px;padding:9px 0}
     html.inapp .drowsum b{font-size:16px}
     html.inapp #gen{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+    html.inapp .grow{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0}
+    html.inapp .grow > *{width:100%;min-width:0;flex:0 0 auto}
+    html.inapp .grow .btn-primary{width:100%}
+    html.inapp #gen .mut{white-space:normal;overflow-wrap:anywhere;margin:0!important}
     html.inapp .hintfoot{display:none!important}
     html.inapp #gen h3{font-size:18px}
     html.inapp #gen .gfield{height:56px;border-radius:14px;font-size:16px}
@@ -413,10 +417,11 @@
     html.inapp #gcode{flex:1;min-height:130px;display:flex;align-items:center;justify-content:center;font-size:13.5px;line-height:1.85;border-radius:16px;padding:16px}
     html.inapp #gout .btn{height:58px;border-radius:15px;font-size:16px}
     html.inapp #gmeta{font-size:13px}
-    html.inapp #glog{overflow:hidden}
+    html.inapp #glog{overflow:hidden;margin-top:auto!important}
     @media (max-width:345px){
       html.inapp .progsw > .fch{font-size:12.5px;padding:11px 5px}
       html.inapp .filters > .fch{font-size:13px;padding:10px 11px}
+      html.inapp .nav a .lbl{font-size:9px}
     }
   </style>
 </head>
@@ -504,7 +509,20 @@
   </div>
 
 <script>
-  if (/MixoraAdmin/i.test(navigator.userAgent) || /[?&]app=admin(&|$)/.test(location.search)) { try { document.documentElement.classList.add('inapp'); } catch (e) {} }
+  // تخطيط الموبايل بيتفعّل لما الشاشة تبقى ضيقة (<700px) أو لما نكون جوه تطبيق Mixora Admin
+  var APP_FORCE = /MixoraAdmin/i.test(navigator.userAgent) || /[?&]app=admin(&|$)/.test(location.search);
+  var MQ_NARROW = window.matchMedia ? window.matchMedia('(max-width:699px)') : null;
+  function applyLayout() {
+    var on = APP_FORCE || !!(MQ_NARROW && MQ_NARROW.matches);
+    try { document.documentElement.classList.toggle('inapp', on); } catch (e) {}
+    return on;
+  }
+  applyLayout();
+  if (MQ_NARROW) {
+    var onLayoutChange = function () { applyLayout(); try { if (typeof render === 'function') render(); } catch (e) {} };
+    if (MQ_NARROW.addEventListener) MQ_NARROW.addEventListener('change', onLayoutChange);
+    else if (MQ_NARROW.addListener) MQ_NARROW.addListener(onLayoutChange);
+  }
   var TOKEN = localStorage.getItem('mixora.adminToken') || '';
   var STATE = { programs: [], devices: [], requests: [], tab: '', filter: 'all', lic: {}, view: 'dash', trash: [] };
 
