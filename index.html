@@ -97,6 +97,10 @@
     .nav a.on{background:rgba(42,216,216,.12);border-color:rgba(42,216,216,.45);color:#fff;font-weight:600}
     .nav a .cnt{margin-inline-start:auto;font-size:11px;color:#8fc3d4;background:#0e2c39;border:1px solid #17465a;border-radius:9px;padding:1px 7px}
     .side .sfoot{margin-top:auto;font-size:10.5px;color:#5f8fa3;line-height:1.7}
+    #verBtn{display:none;align-items:center;gap:5px}
+    html.inapp #verBtn{display:inline-flex}
+    .vlbl{font-size:12px}
+    @media (max-width:999px){ .vlbl{display:none} #verBtn{padding:6px 9px} }
     .main{flex:1;min-width:0;padding:16px 18px 24px}
     .ptitle{font-size:17px;margin:0}
     .psub{font-size:11px;color:#8fc3d4;margin-top:3px}
@@ -374,7 +378,10 @@
    <main class="main">
     <div class="top" style="margin-bottom:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
       <div><h1 class="ptitle" id="ptitle">لوحة التحكم</h1><div class="psub" id="psub">نظرة سريعة على الأجهزة والطلبات</div></div>
-      <button class="out" onclick="logout()" title="خروج — بيمسح التوكن من المتصفح">خروج</button>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button class="out" id="verBtn" onclick="openVersion()" title="الإصدار" aria-label="الإصدار"><svg viewBox="0 0 24 24" style="width:13px;height:13px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.9"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.4v.1"/></svg><span class="vlbl">الإصدار</span></button>
+        <button class="out" onclick="logout()" title="خروج — بيمسح التوكن من المتصفح">خروج</button>
+      </div>
     </div>
     <div id="warn" style="display:none"></div>
     <div class="progsw" id="progsw"></div>
@@ -903,7 +910,6 @@
                  ['trial-requests', 'طلبات التجربة', IC.req, (STATE.requests || []).filter(function (r) { return r.status !== 'تم'; }).length],
                  ['gen', 'مولّد أكواد يدوي', IC.gen, ''],
                  ['trash', 'سلة المحذوفات', IC.trash, (STATE.trash || []).length]];
-    if (document.documentElement.className.indexOf('inapp') > -1) items.push(['version', 'الإصدار', IC.ver, '']);
     document.getElementById('nav').innerHTML = items.map(function (it) {
       return '<a data-k="' + it[0] + '" class="' + (STATE.view === it[0] ? 'on' : '') + '" title="' + it[1] + '" aria-label="' + it[1] + '" onclick="' + (it[0] === 'version' ? 'openVersion()' : ('pick(\'' + it[0] + '\')')) + '">'
         + '<span class="ic">' + it[2] + '</span><span class="lbl">' + it[1] + '</span>'
