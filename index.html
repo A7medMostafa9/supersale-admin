@@ -778,9 +778,9 @@
     if (d.phone) pr.push(pairM('تليفون', d.phone, 1));
     var ident = pr.length ? pr.join('<span class="dot">•</span>') : '<span class="pair"><span class="k">منشأة / صاحب المكان / تليفون</span><span class="v">—</span></span>';
     return '<div class="mrow">'
-      + '<div class="l1"><div class="nm">' + esc(d.deviceName || d.company || d.deviceCode) + '</div><span class="chip ' + cls + '">' + label + '</span>' + (isRevoked(d) ? '<span class="chip lock">موقوف من السيرفر</span>' : '')
+      + '<div class="l1"><div class="nm">' + esc(d.deviceName || d.company || d.deviceCode) + '</div><span class="chip ' + cls + '">' + label + '</span>'
       + '<div class="ics">' + acts + '</div></div>'
-      + '<div class="idl">' + ident + '</div>'
+      + '<div class="idl">' + (isRevoked(d) ? '<span class="chip lock">موقوف من السيرفر</span>' : '') + ident + '</div>'
       + '<div class="l3"><span class="k">كود الجهاز</span><span class="code">' + d.deviceCode + '</span></div>'
       + '<div class="g2"><div class="cell"><b>آخر اتصال</b><span class="num">' + fmtDT2(d.lastSeen) + '</span></div>'
       + '<div class="cell"><b>الانتهاء</b><span class="num">' + expText(d) + '</span></div></div>'
