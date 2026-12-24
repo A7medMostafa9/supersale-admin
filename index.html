@@ -357,7 +357,10 @@
     html.inapp .nav a .ic svg{width:22px;height:22px}
     html.inapp .nav a .lbl{font-size:11px;margin-top:4px}
     html.inapp .top{margin-bottom:0!important}
-    html.inapp .ptitle{font-size:21px}
+    html.inapp .top{flex-wrap:nowrap;align-items:center!important}
+    html.inapp .top > div:first-child{min-width:0;flex:1 1 auto}
+    html.inapp .top > div:last-child{flex:0 0 auto}
+    html.inapp .ptitle{font-size:21px;line-height:1.25}
     html.inapp .psub{font-size:12.5px;margin-top:4px}
     html.inapp .out{height:44px;border-radius:13px;font-size:14px;padding:0 16px}
     html.inapp #verBtn{height:44px;border-radius:13px}
@@ -367,10 +370,10 @@
     html.inapp .stat span{font-size:13.5px;margin-top:9px;white-space:normal}
     html.inapp .progsw{display:flex;gap:9px;flex-wrap:nowrap}
     html.inapp .progsw > *{flex:1 1 0;min-width:0;text-align:center;padding:12px 8px;font-size:14px;border-radius:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    html.inapp .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    html.inapp .filters{flex-wrap:wrap;overflow:visible;gap:8px}
     html.inapp .filters > *{flex:0 0 auto}
     html.inapp body[data-view="devices"] #stats,html.inapp body[data-view="trial-requests"] #stats,html.inapp body[data-view="trash"] #stats{display:none}
-    html.inapp body[data-view="devices"] .filters,html.inapp body[data-view="trial-requests"] .filters{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px}
+    html.inapp body[data-view="devices"] .filters,html.inapp body[data-view="trial-requests"] .filters{display:flex;flex-wrap:wrap;overflow:visible;gap:8px}
     html.inapp .filters::-webkit-scrollbar{display:none}
     html.inapp .fch{font-size:14px;padding:11px 14px}
     html.inapp .search{height:50px;border-radius:14px;font-size:14px}
@@ -402,6 +405,7 @@
     html.inapp .drowsum{font-size:14.5px;padding:9px 0}
     html.inapp .drowsum b{font-size:16px}
     html.inapp #gen{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+    html.inapp .hintfoot{display:none!important}
     html.inapp #gen h3{font-size:18px}
     html.inapp #gen .gfield{height:56px;border-radius:14px;font-size:16px}
     html.inapp #gen .btn-primary{height:58px;border-radius:15px;font-size:17px}
@@ -410,6 +414,10 @@
     html.inapp #gout .btn{height:58px;border-radius:15px;font-size:16px}
     html.inapp #gmeta{font-size:13px}
     html.inapp #glog{overflow:hidden}
+    @media (max-width:345px){
+      html.inapp .progsw > .fch{font-size:12.5px;padding:11px 5px}
+      html.inapp .filters > .fch{font-size:13px;padding:10px 11px}
+    }
   </style>
 </head>
 <body>
@@ -491,7 +499,7 @@
       <div id="glog" style="margin-top:14px"></div>
     </div>
 
-    <p class="muted" style="margin-top:12px">الصفحة بتفتح من الموبايل والكمبيوتر على نفس البيانات.</p>
+    <p class="muted hintfoot" style="margin-top:12px">الصفحة بتفتح من الموبايل والكمبيوتر على نفس البيانات.</p>
   </main>
   </div>
 
@@ -1086,7 +1094,9 @@
     document.querySelector('.tablewrap').style.display = '';
     progsw.innerHTML = STATE.programs.map(function (p) {
       var count = STATE.devices.filter(function (d) { return d.program === p.key; }).length;
-      return '<div class="fch' + (STATE.tab === p.key ? ' on' : '') + '" onclick="pickProgram(\'' + p.key + '\')">' + p.name + ' <span style="opacity:.7">(' + count + ')</span></div>';
+      var nm = p.name;
+      if (document.documentElement.classList.contains('inapp')) nm = String(nm).split('—')[0].trim();
+      return '<div class="fch' + (STATE.tab === p.key ? ' on' : '') + '" onclick="pickProgram(\'' + p.key + '\')">' + nm + ' <span style="opacity:.7">(' + count + ')</span></div>';
     }).join('');
     setDeviceHead();
 
