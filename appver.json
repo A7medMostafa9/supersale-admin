@@ -2,12 +2,12 @@
  "updated": "2026-12-25",
  "apps": {
   "mixora-clients": {
-   "versionCode": 38,
-   "versionName": "3.5.16",
-   "url": "https://a7medmostafa9.github.io/supersale-admin/apps/Mixora-Clients-3.5.16.apk",
-   "md5": "6810b68fd707650c0b86fbba6af824fe",
-   "size": 1951970,
-   "notes": "زرار الرجوع + رسالة تأكيد الخروج، وبانر تحديث جوه التطبيق"
+   "versionCode": 40,
+   "versionName": "3.5.18",
+   "url": "https://a7medmostafa9.github.io/supersale-admin/apps/Mixora-Clients-3.5.18.apk",
+   "md5": "99f8a3f7c5f51308d063b3ba6e6e9503",
+   "size": 1952642,
+   "notes": "بوكس خروج بشكل التطبيق (خلفية صلبة ومتوسّط) + زرار الرجوع + بانر تحديث جوه التطبيق"
   },
   "super-sale-mobile": {
    "versionCode": 8,
