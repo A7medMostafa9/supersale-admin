@@ -2,12 +2,12 @@
  "updated": "2026-12-25",
  "apps": {
   "mixora-clients": {
-   "versionCode": 35,
-   "versionName": "3.5.13",
-   "url": "https://a7medmostafa9.github.io/supersale-admin/apps/Mixora-Clients-3.5.13.apk",
+   "versionCode": 37,
+   "versionName": "3.5.15",
+   "url": "https://a7medmostafa9.github.io/supersale-admin/apps/Mixora-Clients-3.5.15.apk",
    "md5": "2d8fb90ceef1b9da11e148d889d7e397",
    "size": 1951376,
-   "notes": "تحديث جوه التطبيق: بانر «تحديث» + تنزيل وتثبيت مع تقدّم"
+   "notes": "فحص التحديث من Java + بانر «تحديث» + تنزيل وتثبيت جوه التطبيق"
   },
   "super-sale-mobile": {
    "versionCode": 8,
