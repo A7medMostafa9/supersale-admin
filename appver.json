@@ -1,29 +1,29 @@
 {
-  "updated": "2026-12-25",
-  "apps": {
-    "mixora-clients": {
-      "versionCode": 24,
-      "versionName": "3.5.2",
-      "url": "https://a7medmostafa9.github.io/supersale-admin/apps/Mixora-Clients-3.5.2.apk",
-      "md5": "04927e92b406a8a4cf7649979038a37a",
-      "size": 1948625,
-      "notes": "تحديث من جوه التطبيق"
-    },
-    "super-sale-mobile": {
-      "versionCode": 8,
-      "versionName": "1.5.1",
-      "url": "https://a7medmostafa9.github.io/supersale-admin/apps/SuperSale-Mobile-1.5.1.apk",
-      "md5": "15a6dee1b9f53e165b0d31e0ed7e2ac7",
-      "size": 210113,
-      "notes": "تحديث من جوه التطبيق"
-    },
-    "mixora-admin": {
-      "versionCode": 34,
-      "versionName": "3.3.5",
-      "url": "https://a7medmostafa9.github.io/supersale-admin/apps/Mixora-Admin-3.3.5.apk",
-      "md5": "dbf687fca1b2e6f674d798e91c6060a0",
-      "size": 1489152,
-      "notes": "شاشة «الإصدار» بتعرض المثبَّت → الأحدث، وكشف التطبيق بقى بالـUA + جسر MixoraNative.shell()، والتحميل مباشر من نفس السيرفر بدون تحويل."
-    }
+ "updated": "2026-12-25",
+ "apps": {
+  "mixora-clients": {
+   "versionCode": 33,
+   "versionName": "3.5.11",
+   "url": "https://a7medmostafa9.github.io/supersale-admin/apps/Mixora-Clients-3.5.11.apk",
+   "md5": "e251313050f8779ff9a288ddee328dc1",
+   "size": 1950168,
+   "notes": "بانر «في تحديث جديد» جوه البرنامج (بألوان التطبيق) + زرار تحميل بيفتح المتصفح برّه الويب-فيو"
+  },
+  "super-sale-mobile": {
+   "versionCode": 8,
+   "versionName": "1.5.1",
+   "url": "https://a7medmostafa9.github.io/supersale-admin/apps/SuperSale-Mobile-1.5.1.apk",
+   "md5": "15a6dee1b9f53e165b0d31e0ed7e2ac7",
+   "size": 210113,
+   "notes": "تحديث من جوه التطبيق"
+  },
+  "mixora-admin": {
+   "versionCode": 34,
+   "versionName": "3.3.5",
+   "url": "https://a7medmostafa9.github.io/supersale-admin/apps/Mixora-Admin-3.3.5.apk",
+   "md5": "dbf687fca1b2e6f674d798e91c6060a0",
+   "size": 1489152,
+   "notes": "شاشة «الإصدار» بتعرض المثبَّت → الأحدث، وكشف التطبيق بقى بالـUA + جسر MixoraNative.shell()، والتحميل مباشر من نفس السيرفر بدون تحويل."
   }
+ }
 }
