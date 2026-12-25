@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "apps": {
     "mixora-clients": {
-      "versionCode": 24,
-      "versionName": "3.5.2",
-      "url": "https://a7medmostafa9.github.io/supersale-admin/apps/Mixora-Clients-3.5.2.apk",
-      "md5": "04927e92b406a8a4cf7649979038a37a",
-      "size": 1948625,
-      "notes": "تحديث من جوه التطبيق"
+      "versionCode": 27,
+      "versionName": "3.5.5",
+      "url": "https://a7medmostafa9.github.io/supersale-admin/apps/Mixora-Clients-3.5.5.apk",
+      "md5": "e49ae1b5edc9a0d9e4b236c54717c1aa",
+      "size": 1953273,
+      "notes": "تحديث من جوه التطبيق — شاشة «الإصدار» بتعرض المثبَّت → الأحدث، وكود فك إيقاف (24 ساعة، مرة واحدة)، وتصليح رسالة الإيقاف."
     },
     "super-sale-mobile": {
       "versionCode": 8,
