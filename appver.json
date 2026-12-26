@@ -1,0 +1,29 @@
+{
+ "updated": "2026-12-25",
+ "apps": {
+  "mixora-clients": {
+   "versionCode": 40,
+   "versionName": "3.5.18",
+   "url": "https://a7medmostafa9.github.io/smart-admin/apps/Mixora-Clients-3.5.18.apk",
+   "md5": "99f8a3f7c5f51308d063b3ba6e6e9503",
+   "size": 1952642,
+   "notes": "بوكس خروج بشكل التطبيق (خلفية صلبة ومتوسّط) + زرار الرجوع + بانر تحديث جوه التطبيق"
+  },
+  "super-sale-mobile": {
+   "versionCode": 8,
+   "versionName": "1.5.1",
+   "url": "https://a7medmostafa9.github.io/smart-admin/apps/SuperSale-Mobile-1.5.1.apk",
+   "md5": "15a6dee1b9f53e165b0d31e0ed7e2ac7",
+   "size": 210113,
+   "notes": "تحديث من جوه التطبيق"
+  },
+  "mixora-admin": {
+   "versionCode": 34,
+   "versionName": "3.3.5",
+   "url": "https://a7medmostafa9.github.io/smart-admin/apps/Mixora-Admin-3.3.5.apk",
+   "md5": "dbf687fca1b2e6f674d798e91c6060a0",
+   "size": 1489152,
+   "notes": "شاشة «الإصدار» بتعرض المثبَّت → الأحدث، وكشف التطبيق بقى بالـUA + جسر MixoraNative.shell()، والتحميل مباشر من نفس السيرفر بدون تحويل."
+  }
+ }
+}
