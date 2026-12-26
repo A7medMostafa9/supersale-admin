@@ -432,7 +432,24 @@
       html.inapp .filters > .fch{font-size:13px;padding:10px 11px}
       html.inapp .nav a .lbl{font-size:9px}
     }
-  </style>
+  
+    /* === تاب توريد النسخ التجريبية === */
+    #cards.trials{display:none}
+    .tablewrap table.trials{width:100%}
+    .tablewrap table.trials th,.tablewrap table.trials td{padding:6px 4px;font-size:11px}
+    .tablewrap table.trials th:last-child,.tablewrap table.trials td.acts{width:auto;min-width:172px}
+    .tablewrap table.trials td.acts .btns{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-items:center}
+    .tablewrap table.trials td.acts .btns button{padding:5px 7px;font-size:10.5px;white-space:nowrap}
+    .tablewrap table.trials td.acts .btns input{height:26px;min-width:44px;width:44px;padding:0 2px;text-align:center;font-size:11px}
+    .tablewrap table.trials .code{font-size:10px}
+    @media (max-width:640px){
+      .tablewrap table.trials{display:none}
+      #cards.trials{display:block!important}
+      #cards.trials .cgrid{grid-template-columns:1fr}
+    }
+    html.inapp #cards.trials{display:block!important}
+    html.inapp .tablewrap table.trials{display:none}
+</style>
 </head>
 <body>
 
@@ -545,7 +562,7 @@
     else if (MQ_NARROW.addListener) MQ_NARROW.addListener(onLayoutChange);
   }
   var TOKEN = localStorage.getItem('mixora.adminToken') || '';
-  var STATE = { programs: [], devices: [], requests: [], tab: '', filter: 'all', lic: {}, view: 'dash', trash: [] };
+  var STATE = { programs: [], devices: [], requests: [], tab: '', filter: 'all', lic: {}, view: 'dash', trash: [], trials: [], trialsErr: '', trialFilter: 'all', lastCode: '', lastNote: '', trErr: '', trConfirm: 0 };
 
   function logout() {
     try { localStorage.removeItem('mixora.adminToken'); } catch (e) {}
@@ -802,6 +819,7 @@
       document.getElementById('who').textContent = 'متصل';
       loadCodes();
       loadRequests();
+      loadTrials();
       loadLicences();
       var rb2 = document.getElementById('retryBtn'); if (rb2) rb2.style.display = 'none';
       render();
@@ -1049,13 +1067,197 @@
     dash: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
     devices: '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="11.5" rx="2.2"/><path d="M8.5 20h7M12 16v4"/></svg>',
     req: '<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3.6 7.2 12 13l8.4-5.8"/></svg>',
+    trials: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.4"/><path d="M8 9.5h8M8 13h8M8 16.5h5"/></svg>',
     gen: '<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18.5 12v3M15.5 12v2"/></svg>',
     trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l.9 13h9.2l.9-13"/></svg>',
     ver: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6M12 7.6v.1"/></svg>'
   };
+  // ===== توريد النسخ التجريبية (تجارب + أكواد تفعيل دائمة + تمديد) =====
+  var TR_LABEL = { trial: 'تجريبية', activated: 'مفعّلة', stopped: 'موقوفة' };
+  function loadTrials() {
+    callApi('action=trials&token=' + encodeURIComponent(TOKEN) + '&includeConverted=1', function (res) {
+      STATE.trials = (res && res.ok && res.trials) ? res.trials : [];
+      STATE.trialsErr = (res && !res.ok) ? (res.error || res.err || '') : '';
+      if (STATE.view === 'trials') render();
+    }, function (err) {
+      STATE.trialsErr = String(err);
+      if (STATE.view === 'trials') render();
+    });
+  }
+  function trDate(x) {
+    try { return x ? new Date(x).toLocaleDateString('ar-EG') : '—'; } catch (e) { return '—'; }
+  }
+  function setTrialFilter(k) { STATE.trialFilter = k; render(); }
+  function trialCopy(code) {
+    var done = function () { var b = document.getElementById('trCopied'); if (b) { b.textContent = 'اتنسخ ✓'; setTimeout(function () { if (b) b.textContent = ''; }, 2500); } };
+    try { navigator.clipboard.writeText(code).then(done, done); } catch (e) { done(); }
+  }
+  function trialAdd(el) {
+    var name = (document.getElementById('trName') || {}).value || '';
+    var phone = (document.getElementById('trPhone') || {}).value || '';
+    var dev = cleanDev((document.getElementById('trDev') || {}).value || '');
+    var prog = (document.getElementById('trProg') || {}).value || 'super-sale-desktop';
+    if (!dev) { alert('اكتب كود الجهاز'); return; }
+    if (el) el.disabled = true;
+    callApi('action=trialSave&token=' + encodeURIComponent(TOKEN) + '&program=' + encodeURIComponent(prog)
+      + '&deviceCode=' + encodeURIComponent(dev) + '&name=' + encodeURIComponent(name) + '&phone=' + encodeURIComponent(phone),
+      function (res) {
+        if (el) el.disabled = false;
+        if (!res || !res.ok) { alert('مش قادر أضيف: ' + ((res && (res.error || res.err)) || 'رد غير متوقع')); return; }
+        STATE.lastCode = '';
+        loadTrials();
+      },
+      function (err) { if (el) el.disabled = false; alert('مش قادر أضيف: ' + err); });
+  }
+  function trialCodeGen(id, code, prog, el) {
+    if (el) el.disabled = true;
+    callApi('action=trialCode&token=' + encodeURIComponent(TOKEN) + '&program=' + encodeURIComponent(prog)
+      + '&deviceCode=' + encodeURIComponent(code) + '&id=' + encodeURIComponent(id),
+      function (res) {
+        if (el) el.disabled = false;
+        if (!res || !res.ok || !res.activationCode) { alert('مش قادر أولّد كود: ' + ((res && (res.error || res.err)) || 'رد غير متوقع')); return; }
+        STATE.lastCode = res.activationCode;
+        STATE.lastNote = 'كود تفعيل دائم للجهاز ' + res.deviceCode + ' — الصقه في البرنامج';
+        load();
+      },
+      function (err) { if (el) el.disabled = false; alert('مش قادر أولّد كود: ' + err); });
+  }
+  function trialSent(id) {
+    callApi('action=trialSave&token=' + encodeURIComponent(TOKEN) + '&id=' + encodeURIComponent(id) + '&sentTo=' + encodeURIComponent('واتساب'),
+      function (res) { if (!res || !res.ok) { alert('مش قادر أسجّل الإرسال: ' + ((res && (res.error || res.err)) || '')); return; } loadTrials(); },
+      function (err) { alert('مش قادر أسجّل الإرسال: ' + err); });
+  }
+  function trialStatus(id, st) {
+    callApi('action=trialSave&token=' + encodeURIComponent(TOKEN) + '&id=' + encodeURIComponent(id) + '&status=' + encodeURIComponent(st),
+      function (res) { if (!res || !res.ok) { alert('مش قادر أغيّر الحالة: ' + ((res && (res.error || res.err)) || '')); return; } loadTrials(); },
+      function (err) { alert('مش قادر أغيّر الحالة: ' + err); });
+  }
+  function trialExtend(id, el) {
+    var inp = document.getElementById('ext-' + id);
+    var n = Number((inp && inp.value) || 10) || 10;
+    if (!(n > 0)) { STATE.trErr = 'اكتب عدد فواتير صحيح'; render(); return; }
+    if (el) el.disabled = true;
+    callApi('action=trialExtend&token=' + encodeURIComponent(TOKEN) + '&id=' + encodeURIComponent(id) + '&count=' + encodeURIComponent(n),
+      function (res) {
+        if (el) el.disabled = false;
+        if (!res || !res.ok) { STATE.trErr = 'مش قادر أمدّد: ' + ((res && (res.error || res.err)) || 'رد غير متوقع'); render(); return; }
+        STATE.trErr = '';
+        STATE.lastCode = res.activationCode || '';
+        STATE.lastNote = 'تمديد ' + res.added + ' فاتورة للجهاز ' + res.deviceCode + ' · الإجمالي ' + res.extCount + ' فاتورة';
+        loadTrials();
+      },
+      function (err) { if (el) el.disabled = false; STATE.trErr = 'مش قادر أمدّد: ' + err; render(); });
+  }
+  function trialDelAsk(id) { STATE.trConfirm = id; render(); }
+  function trialDelCancel() { STATE.trConfirm = 0; render(); }
+  function trialDel(id, el) {
+    if (el) el.disabled = true;
+    callApi('action=trialDelete&token=' + encodeURIComponent(TOKEN) + '&id=' + encodeURIComponent(id),
+      function (res) {
+        if (el) el.disabled = false;
+        if (!res || !res.ok) { STATE.trErr = 'مش قادر أحذف: ' + ((res && (res.error || res.err)) || ''); render(); return; }
+        STATE.trConfirm = 0; STATE.trErr = '';
+        loadTrials();
+      },
+      function (err) { if (el) el.disabled = false; STATE.trErr = 'مش قادر أحذف: ' + err; render(); });
+  }
+  function renderTrials() {
+    var tw = document.querySelector('.tablewrap'); if (tw) tw.style.display = '';
+    var g = document.getElementById('gen'); if (g) g.style.display = 'none';
+    var te = document.getElementById('tempty'); if (te) te.style.display = 'none';
+    var all = STATE.trials || [];
+    var counts = { all: all.length, trial: 0, activated: 0, stopped: 0 };
+    all.forEach(function (t) { var k = t.status || 'trial'; if (counts[k] !== undefined) counts[k]++; });
+    var lbl = { all: 'الكل', trial: 'تجريبية', activated: 'مفعّلة', stopped: 'موقوفة' };
+    var f = document.getElementById('filters');
+    if (f) f.innerHTML = ['all', 'trial', 'activated', 'stopped'].map(function (k) {
+      return '<button class="fch' + (STATE.trialFilter === k ? ' on' : '') + '" onclick="setTrialFilter(\'' + k + '\')">' + lbl[k] + ' (' + counts[k] + ')</button>';
+    }).join('');
+    var stats = document.getElementById('stats');
+    if (stats) { stats.style.display = ''; stats.innerHTML = stat(counts.all, 'صفوف') + stat(counts.trial, 'تجريبية') + stat(counts.stopped, 'موقوفة'); }
+    var top = document.getElementById('trTop');
+    if (!top && tw) { top = document.createElement('div'); top.id = 'trTop'; tw.parentNode.insertBefore(top, tw); }
+    if (top) {
+      var progOpts = (STATE.programs || []).map(function (p) { return '<option value="' + p.key + '">' + esc(p.name) + '</option>'; }).join('');
+      top.innerHTML = '<div class="sumcard"><div class="sumhd">إضافة نسخة تجريبية</div>'
+        + '<div class="grow" style="margin-bottom:8px">'
+        + '<input class="gfield" id="trName" placeholder="اسم العميل">'
+        + '<input class="gfield" id="trPhone" placeholder="التليفون" dir="ltr">'
+        + '<input class="gfield" id="trDev" placeholder="كود الجهاز" dir="ltr">'
+        + '<select class="gfield" id="trProg">' + progOpts + '</select>'
+        + '</div><div class="grow"><button class="btn-primary" onclick="trialAdd(this)">إضافة</button></div></div>'
+        + (STATE.lastCode ? ('<div class="sumcard"><div class="sumhd">آخر كود اتولد</div><div class="codebig" style="margin:6px 0">' + STATE.lastCode + '</div>'
+          + (STATE.lastNote ? '<div class="muted" style="margin-bottom:6px">' + esc(STATE.lastNote) + '</div>' : '')
+          + '<div class="grow"><button onclick="trialCopy(\'' + STATE.lastCode + '\')">نسخ الكود</button><span id="trCopied" class="muted"></span></div></div>') : '')
+        + (STATE.trErr ? ('<div class="sumcard" style="border-color:#ff7a66"><div class="sumhd" style="color:#ffb3a6">' + esc(STATE.trErr) + '</div></div>') : '');
+    }
+    var list = all.filter(function (t) { return STATE.trialFilter === 'all' || (t.status || 'trial') === STATE.trialFilter; });
+    var tb = document.querySelector('.tablewrap table');
+    if (tb) { tb.classList.remove('dev', 'no-org', 'req'); tb.classList.add('trials'); }
+    var th = document.querySelector('.tablewrap table thead');
+    if (th) th.innerHTML = '<tr><th>العميل</th><th>التليفون</th><th>البرنامج</th><th>كود الجهاز</th><th>التسليم</th><th>الحالة</th><th>التمديد</th><th>الكود</th><th>أعمال</th></tr>';
+    var rows = document.getElementById('rows');
+    var cards = document.getElementById('cards');
+    if (cards) cards.className = 'cards trials';
+    if (STATE.trialsErr) {
+      if (rows) rows.innerHTML = '<tr><td colspan="9" class="empty">قسم التوريد مش متفعّل على السيرفر — ' + esc(STATE.trialsErr) + '</td></tr>';
+      if (cards) cards.innerHTML = '<div class="empty">قسم التوريد مش متفعّل على السيرفر</div>';
+      return;
+    }
+    if (!list.length) {
+      if (rows) rows.innerHTML = '';
+      if (cards) cards.innerHTML = '';
+      if (te) { te.textContent = 'مفيش صفوف في القسم ده'; te.style.display = 'block'; }
+      return;
+    }
+    var progName = function (k) { return k === 'mixora-clients' ? 'Mixora' : 'Super Sale'; };
+    var actions = function (t) {
+      var st = t.status || 'trial';
+      return '<button onclick="trialCodeGen(\'' + t.id + '\',\'' + t.deviceCode + '\',\'' + t.program + '\',this)">كود</button>'
+        + (t.code ? '<button onclick="trialCopy(\'' + t.code + '\')">نسخ</button>' : '')
+        + '<button onclick="trialSent(\'' + t.id + '\',this)">إرسال</button>'
+        + '<input class="gfield" id="ext-' + t.id + '" value="10" inputmode="numeric" aria-label="عدد فواتير التمديد" title="عدد الفواتير اللي التمديد بيضيفها" style="flex:0 0 58px;width:58px;min-width:58px;max-width:58px;height:30px;padding:0 4px;text-align:center">'
+        + '<button onclick="trialExtend(\'' + t.id + '\',this)">تمديد</button>'
+        + (st === 'stopped'
+          ? '<button class="ok" onclick="trialStatus(\'' + t.id + '\',\'trial\')">إرجاع</button>'
+          : '<button class="no" onclick="trialStatus(\'' + t.id + '\',\'stopped\')">إيقاف</button>')
+        + (String(STATE.trConfirm) === String(t.id)
+          ? '<button class="no" onclick="trialDel(\'' + t.id + '\',this)">تأكيد الحذف</button><button onclick="trialDelCancel()">إلغاء</button>'
+          : '<button class="no" onclick="trialDelAsk(\'' + t.id + '\')">حذف</button>');
+    };
+    if (rows) rows.innerHTML = list.map(function (t) {
+      var st = t.status || 'trial';
+      var cls = st === 'activated' ? 'act' : st === 'stopped' ? 'stop' : 'pend';
+      return '<tr><td data-l="العميل">' + esc(t.name || '—') + '</td>'
+        + '<td data-l="التليفون" dir="ltr">' + esc(t.phone || '—') + '</td>'
+        + '<td data-l="البرنامج">' + progName(t.program) + '</td>'
+        + '<td data-l="كود الجهاز"><span class="code">' + t.deviceCode + '</span></td>'
+        + '<td data-l="التسليم" class="muted">' + trDate(t.deliveredAt) + '</td>'
+        + '<td data-l="الحالة"><span class="chip ' + cls + '">' + (TR_LABEL[st] || st) + '</span></td>'
+        + '<td data-l="التمديد">' + (t.extCount ? (t.extCount + ' فاتورة · ' + (t.extTimes || 0) + ' مرة') : '—') + '</td>'
+        + '<td data-l="الكود"><span class="code" dir="ltr">' + (t.code || '—') + '</span>'
+        + (t.sentAt ? ('<span class="csm" style="display:block;font-size:9px;color:#7fa9b9">اتبعت ' + fmtDT(t.sentAt) + '</span>') : '') + '</td>'
+        + '<td class="acts"><div class="btns">' + actions(t) + '</div></td></tr>';
+    }).join('');
+    if (cards) cards.innerHTML = list.map(function (t) {
+      var st = t.status || 'trial';
+      var cls = st === 'activated' ? 'act' : st === 'stopped' ? 'stop' : 'pend';
+      return '<div class="card"><div class="chd"><div class="cnm">' + esc(t.name || 'بدون اسم') + '</div>'
+        + '<span class="chip ' + cls + '">' + (TR_LABEL[st] || st) + '</span></div>'
+        + '<div class="cgrid">'
+        + '<div class="cf"><b>التليفون</b><span dir="ltr">' + esc(t.phone || '—') + '</span></div>'
+        + '<div class="cf"><b>البرنامج</b><span>' + progName(t.program) + '</span></div>'
+        + '<div class="cf wide"><b>كود الجهاز</b><span class="codeln">' + t.deviceCode + '</span></div>'
+        + '<div class="cf"><b>التسليم</b><span>' + trDate(t.deliveredAt) + '</span></div>'
+        + '<div class="cf"><b>التمديد</b><span>' + (t.extCount ? (t.extCount + ' فاتورة') : '—') + '</span></div>'
+        + '<div class="cf wide"><b>الكود</b><span class="codeln">' + (t.code || '—') + '</span></div>'
+        + '</div><div class="cacts">' + actions(t) + '</div></div>';
+    }).join('');
+  }
   function renderNav() {
     var items = [['dash', 'لوحة التحكم', IC.dash, ''], ['devices', 'أجهزتي', IC.devices, STATE.devices.length],
                  ['trial-requests', 'طلبات التجربة', IC.req, (STATE.requests || []).filter(function (r) { return r.status !== 'تم'; }).length],
+                 ['trials', 'توريد النسخ التجريبية', IC.trials, (STATE.trials || []).length],
                  ['gen', 'مولّد أكواد يدوي', IC.gen, ''],
                  ['trash', 'سلة المحذوفات', IC.trash, (STATE.trash || []).length]];
     document.getElementById('nav').innerHTML = items.map(function (it) {
@@ -1164,6 +1366,7 @@
     document.body.setAttribute('data-view', STATE.view || '');
     var _te=document.getElementById("tempty"); if(_te) _te.style.display="none";
     var _ds=document.getElementById("dashsum"); if(_ds) _ds.style.display="none";
+    var _tt=document.getElementById("trTop"); if(_tt) _tt.style.display = (STATE.view==='trials') ? '' : 'none';
     var _cb=document.getElementById("cards"); if(_cb && STATE.view!=="trial-requests"){ _cb.className="cards"; _cb.innerHTML=""; }
     if(STATE.view!=="devices" && STATE.view!=="trial-requests"){ var _ml=document.getElementById("mlist"); if(_ml) _ml.innerHTML=""; var _tw=document.querySelector('.tablewrap'); if(_tw) _tw.classList.remove('m-hide'); }
     document.body.setAttribute('data-view', STATE.view || 'dash');
@@ -1171,13 +1374,14 @@
     renderNav();
     showGen(STATE.view === 'gen');
     var _fl=document.getElementById("flt"), _sw=_fl?_fl.parentNode:null;
-    if(_sw) _sw.style.display = (STATE.view==="dash" || STATE.view==="gen") ? "none" : "";
+    if(_sw) _sw.style.display = (STATE.view==="dash" || STATE.view==="gen" || STATE.view==="trials") ? "none" : "";
     var title = document.getElementById('ptitle'), sub = document.getElementById('psub');
     var progsw = document.getElementById('progsw');
     progsw.innerHTML = '';
     if (STATE.view === 'gen') { title.textContent = 'مولّد أكواد يدوي'; sub.textContent = 'كود تفعيل لجهاز أوفلاين — من غير ما يتصل بالسيرفر'; document.querySelector('.tablewrap').style.display = 'none'; document.getElementById('cards').innerHTML = ''; return; }
     if (STATE.view === 'trash') { title.textContent = 'سلة المحذوفات'; sub.textContent = 'الأجهزة المحذوفة — تقدر ترجّع أي واحد'; renderTrash(); return; }
     if (STATE.view === 'trial-requests') { title.textContent = 'طلبات التجربة'; sub.textContent = 'طلبات النسخة التجريبية'; renderRequests(); return; }
+    if (STATE.view === 'trials') { title.textContent = 'توريد النسخ التجريبية'; sub.textContent = 'التجارب، أكواد التفعيل الدائمة، والتمديد'; renderTrials(); return; }
     if (STATE.view !== 'devices') { title.textContent = 'لوحة التحكم'; sub.textContent = 'نظرة سريعة على الأجهزة والطلبات'; renderDash(); return; }
     title.textContent = 'أجهزتي'; sub.textContent = 'إدارة أجهزة كل برنامج';
     document.querySelector('.tablewrap').style.display = '';
@@ -1305,6 +1509,7 @@
     STATE.view = key; STATE.filter = 'all';
     var f = document.getElementById('flt'); if (f) f.value = '';
     if (key === 'trash') loadTrash();
+    if (key === 'trials') { STATE.lastCode = ''; loadTrials(); }
     render();
   }
   function pickProgram(key) { STATE.tab = key; STATE.filter = 'all'; render(); }
