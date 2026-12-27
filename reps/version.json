@@ -1,7 +1,7 @@
 {
-  "version": "1.9.6",
-  "versionCode": 17,
-  "url": "https://a7medmostafa9.github.io/supersale-admin/reps/SuperSaleReps-1.9.6.apk",
-  "notes": "لوحة ألوان جديدة (أخضر واحد للبراند، خلفية أغمق، كارت إيصالات أخضر، زر خروج هادي) في الفاتح والغامق",
+  "version": "1.9.7",
+  "versionCode": 18,
+  "url": "https://a7medmostafa9.github.io/supersale-admin/reps/SuperSaleReps-1.9.7.apk",
+  "notes": "شاشة الإعدادات اتعملت من جديد في أربع أقسام (الجهاز · المزامنة والتحديث · الحساب · تسجيل الخروج) وكل صف بشكل واحد",
   "buildDate": "2026-12-27"
 }
