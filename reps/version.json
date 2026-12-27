@@ -1,7 +1,7 @@
 {
-  "version": "1.9.7",
-  "versionCode": 18,
-  "url": "https://a7medmostafa9.github.io/supersale-admin/reps/SuperSaleReps-1.9.7.apk",
-  "notes": "شاشة الإعدادات اتعملت من جديد في أربع أقسام (الجهاز · المزامنة والتحديث · الحساب · تسجيل الخروج) وكل صف بشكل واحد",
+  "version": "1.9.8",
+  "versionCode": 19,
+  "url": "https://a7medmostafa9.github.io/supersale-admin/reps/SuperSaleReps-1.9.8.apk",
+  "notes": "شريط الحالة بقى بلون التطبيق، شاشة الدخول على نفس اللوحة، ولوجو Super Sale الجديد (شاشة الدخول + أيقونة التطبيق)",
   "buildDate": "2026-12-27"
 }
