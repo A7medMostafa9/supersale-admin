@@ -1,7 +1,7 @@
 {
-  "version": "1.9.3",
-  "versionCode": 14,
-  "url": "https://a7medmostafa9.github.io/supersale-admin/reps/SuperSaleReps-1.9.3.apk",
-  "notes": "المزامنة والتحديث والإصدار في الإعدادات · كارت الأصناف والأسعار في الرئيسية · فواتير وتحصيل الموبايل باسم المندوب",
+  "version": "1.9.5",
+  "versionCode": 16,
+  "url": "https://a7medmostafa9.github.io/supersale-admin/reps/SuperSaleReps-1.9.5.apk",
+  "notes": "كارت منفصل للإيصالات وكارت للمبيعات لوحده · الزيارات المكررة اتشالت · كارت الهدف أكبر · الوضع الليلي في الإعدادات · تصحيح كشف المندوب: عمود «مدفوع على الفاتورة» والمحصّل للإيصالات",
   "buildDate": "2026-12-27"
 }
