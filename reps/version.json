@@ -1,7 +1,7 @@
 {
-  "version": "1.9.8",
-  "versionCode": 19,
-  "url": "https://a7medmostafa9.github.io/supersale-admin/reps/SuperSaleReps-1.9.8.apk",
-  "notes": "شريط الحالة بقى بلون التطبيق، شاشة الدخول على نفس اللوحة، ولوجو Super Sale الجديد (شاشة الدخول + أيقونة التطبيق)",
+  "version": "1.9.10",
+  "versionCode": 21,
+  "url": "https://a7medmostafa9.github.io/smart-admin/apps/SuperSaleReps-1.9.10.apk",
+  "notes": "إصلاح المزامنة: كل عملية بتتحفظ في الطابور بهويتها وبقت تتصنّف صح، والمزامنة مع الكمبيوتر اتظبطت",
   "buildDate": "2026-12-27"
 }
