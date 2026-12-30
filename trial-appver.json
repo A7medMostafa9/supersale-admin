@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.17",
-  "versionCode": 18,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.31-trial.exe",
-  "sha256": "0b16254924dc7d072399c26acb9574cd12bb3a5a5b5a590aced31e6ebd0818a1",
-  "md5": "448e02de8c74e00a68800d743a5414ea",
-  "size": 15401545,
-  "notes": "قايمة العميل بقت تحت خانتها بالحرف (dx=0) زي باقي قوايم الهيدر"
+  "latestVersion": "1.2.18",
+  "versionCode": 19,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.32-trial.exe",
+  "sha256": "974f118ecd494550a4bb1430203ed4cc60363904de8863b2e2f9e64f4cce9df6",
+  "md5": "cb86e3871f350966b7ce1d87037fecb7",
+  "size": 15631070,
+  "notes": "بحث العميل بيفلتر فعلاً + صف «لا توجد نتائج»؛ قوايم الهيدر جوه الخانة (مايلة مع الزووم)؛ الترخيص: رقم السيرفر ووقت آخر فحص + تنبيه لو التحديث فشل"
 }
