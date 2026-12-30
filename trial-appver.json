@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.47",
-  "versionCode": 47,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.54-trial.exe",
-  "sha256": "cb018364f217e1cbc34f421bbfad89c5125e486ba0fd50e4b4c8d71abbbe0942",
-  "md5": "bcc544dd9adedd14c9b3c18368bc58ea",
+  "latestVersion": "1.2.51",
+  "versionCode": 51,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.55-trial.exe",
+  "sha256": "d058ad2bd433eab1ba1dd98bb3288b43229438115f323d23eda5559104ac538f",
+  "md5": "2007a80e1e64523cacab7a73d90aa96e",
   "size": 15648478,
-  "notes": "مرتجع البيع: دروب نوع الفاتورة بياخد نوع الفاتورة الأصلية (نقدي/آجل/تقسيط) لما تتحمل، وشاشة المرتجع تاب عادي"
+  "notes": "مرتجع البيع: زرار إغلاق واضح، هيدر سطر واحد (المبلغ والملاحظات نزلوا للشريط السفلي)، جدول أطول، مقاس ثابت للشاشتين، وأزرار مرتجع جديد/Excel بتختفي جوه الشاشة"
 }
