@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.29",
-  "versionCode": 30,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.40-trial.exe",
-  "sha256": "602733156c20bcb5f145f47238e48edf41578aa1a11e82ba5e5b980d9dc1185c",
-  "md5": "f8fd12e43bc6821943a382a37ea9fe93",
-  "size": 15635678,
-  "notes": "شيل شريط التشخيص من تحت البحث؛ الأسهم فوق وتحت شغالة على كل الصفوف؛ Enter بيقفل القايمة"
+  "latestVersion": "1.2.30",
+  "versionCode": 31,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.41-trial.exe",
+  "sha256": "bb2c4a98979eb01c60eb16cebe54180f5b6322314aa4bdaf1c401be8fdb65039",
+  "md5": "50d91d39f230f66012754c9b80ec72fb",
+  "size": 15631070,
+  "notes": "قايمة بحث الأصناف بقت ملزوقة في الخانة (4 بكسل) وبعرض الخانة بالظبط في وضع الكروت ووضع الباركود"
 }
