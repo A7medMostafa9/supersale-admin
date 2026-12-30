@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.46",
-  "versionCode": 46,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.53-trial.exe",
-  "sha256": "3b6e246f1142c363127af48ea73a0630ddad01abfa67032f9f4820232417e46f",
-  "md5": "df52c697298778f3121880dc3f6f27a9",
+  "latestVersion": "1.2.47",
+  "versionCode": 47,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.54-trial.exe",
+  "sha256": "cb018364f217e1cbc34f421bbfad89c5125e486ba0fd50e4b4c8d71abbbe0942",
+  "md5": "bcc544dd9adedd14c9b3c18368bc58ea",
   "size": 15648478,
-  "notes": "مرتجع البيع: رقم الفاتورة الأصلية من غير نوعها، وتوجل نوع الفاتورة بياخد نوع الفاتورة الأصلية لما تتحمل، وشاشة المرتجع بقت تاب عادي مش عائمة فوق التابات"
+  "notes": "مرتجع البيع: دروب نوع الفاتورة بياخد نوع الفاتورة الأصلية (نقدي/آجل/تقسيط) لما تتحمل، وشاشة المرتجع تاب عادي"
 }
