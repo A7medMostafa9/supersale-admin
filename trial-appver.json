@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.28",
-  "versionCode": 29,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.39-trial.exe",
-  "sha256": "0cb106d3fad7bad888bdaadd60b7a34a90105994f9c006c91794ec49a65d3d2e",
-  "md5": "23696661a6a0d32c3ad0e86cca1357fe",
-  "size": 15636702,
-  "notes": "الأسهم فوق وتحت بتمشي على كل الصفوف (بما فيها عميل نقدي) وبتلفّ؛ الهوفر ما بيغلبش الكيبورد؛ شريط التشخيص لسه موجود"
+  "latestVersion": "1.2.29",
+  "versionCode": 30,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.40-trial.exe",
+  "sha256": "602733156c20bcb5f145f47238e48edf41578aa1a11e82ba5e5b980d9dc1185c",
+  "md5": "f8fd12e43bc6821943a382a37ea9fe93",
+  "size": 15635678,
+  "notes": "شيل شريط التشخيص من تحت البحث؛ الأسهم فوق وتحت شغالة على كل الصفوف؛ Enter بيقفل القايمة"
 }
