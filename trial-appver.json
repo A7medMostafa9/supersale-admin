@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.35",
-  "versionCode": 37,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.47-trial.exe",
-  "sha256": "512d2a2a48ff595ea10349c85b36d598c5b82e924afa98525ed7823483b5e45b",
-  "md5": "05aca210ab1b87006328f41dc74d71a0",
-  "size": 15646942,
-  "notes": "شريط رأس شاشة المبيعات بقى سطرين بعرض واحد: التاريخ بمقاسه الطبيعي، اسم الحساب 70%، ونوع البيع/المندوب/قائمة الأسعار 30%، والمخزن ضيّق والخزنة واخدة باقي السطر؛ وقوايم الاختيار بتفتح وتبان تحت خانتها"
+  "latestVersion": "1.2.36",
+  "versionCode": 38,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.48-trial.exe",
+  "sha256": "c00f3a3759cf046bbbb971274302d549205fca54b61248855ca719ecf109679a",
+  "md5": "4d7f8b5a3c4a881e8fa580598eef76df",
+  "size": 15647454,
+  "notes": "شريط رأس شاشة المبيعات بقى سطر واحد: التاريخ | نوع البيع | المندوب | الحساب | قائمة الأسعار | المخزن | الخزنة، والخزنة واخدة الباقي؛ وخانة الباركود بإطار أزرق ثابت"
 }
