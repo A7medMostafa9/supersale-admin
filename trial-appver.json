@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.52",
-  "versionCode": 52,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.56-trial.exe",
-  "sha256": "b9a68b8872687e3e6e7ec2ec6de80d363b72c01116e00b80e163d94338b189da",
-  "md5": "0eab40923b79fe31f56cd66f127b5613",
-  "size": 15648990,
-  "notes": "مرتجع البيع: بوكس الخزينة قبل المبلغ المردود الآن بالرصيد، والمبلغ المردود بيتخصم منها، والخزينة مطلوبة لو المبلغ أكبر من صفر؛ والمخزن والمندوب في المرتجع العام بقوا بنفس عرض الهيدر"
+  "latestVersion": "1.2.54",
+  "versionCode": 54,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.57-trial.exe",
+  "sha256": "82c854d9ab2a872c79c03eec49506f98df7f8bc32078bb18306976127eeb5ca2",
+  "md5": "7653d33f7bd33c1b26eac53360e125c9",
+  "size": 15713502,
+  "notes": "مرتجع البيع: بوكس الخزينة بيقول «اختر الخزينة» بدل «اختر الوسيلة»، وعرضه اتوسّع 250px عشان اسم الخزينة يظهر كامل"
 }
