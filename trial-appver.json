@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.38",
-  "versionCode": 40,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.50-trial.exe",
-  "sha256": "bcabe126ba75b15b258c2047e481dfa8ad654328152e9f526df4e43bb996ec95",
-  "md5": "587a5a59c79aef32adf26c6fe4897058",
+  "latestVersion": "1.2.41",
+  "versionCode": 41,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.51-trial.exe",
+  "sha256": "76b7e78ad4ed6450ca43c4c244609dfc6aa5a7669c6ab4163527d59c12ac4bcb",
+  "md5": "55dbb714e96b4c6bdd0678af7def3429",
   "size": 15647966,
-  "notes": "شاشة مرتجع البيع بقت بحجم مساحة المحتوى كله، وشبكة الأصناف بنفس عروض أعمدة شاشة المبيعات (اسم الصنف واخد الباقي)، وخانات السعر والخصم جوه أعمدةها"
+  "notes": "مرتجع البيع: ليبل «اسم الحساب» بقى اسم الحقل بدل ما يكرر «عميل نقدي»، وبوكس اسم الحساب صغر 10% والفاتورة الأصلية خدت المساحة دي"
 }
