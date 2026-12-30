@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.33",
-  "versionCode": 35,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.45-trial.exe",
-  "sha256": "8d00765c231370259cd566aa91940e05cf5ce0422e83c86abef9c07b6f75bc4a",
-  "md5": "63c5ddf6ae583c05f4e4e0d0dd244b77",
+  "latestVersion": "1.2.34",
+  "versionCode": 36,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.46-trial.exe",
+  "sha256": "e27ddfb35497b5fadc3b265c8fed5a4cdf085c4d02e92452b89f540272c19bb9",
+  "md5": "f8ce5484c2adea9d274b26adef08dfa7",
   "size": 15646942,
-  "notes": "إصلاح عدم تشغيل البرنامج: ملفات تشغيل السيرفر رجعت لشكلها الصح (self-contained) + إصلاح ربط وسيلة الدفع بالخزنة + قايمة طريقة الدفع"
+  "notes": "شريط رأس شاشة المبيعات: التاريخ بمقاسه الطبيعي، اسم الحساب 70%، ونوع البيع/المندوب/قائمة الأسعار 30%، المخزن والخزنة في سطر تحت؛ وقوايم الاختيار بقت بتفتح وتبان تحت خانتها. والتقسيمة ما بتفتحش على مدفوع صفر"
 }
