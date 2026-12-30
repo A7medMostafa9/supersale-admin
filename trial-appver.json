@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.26",
-  "versionCode": 27,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.38-trial.exe",
-  "sha256": "ed83ab0e80af35755a0064fe024466ccd3f956e6ffa9f3d06915b8d207064ac4",
-  "md5": "b50567ecc6e586507129f700b368231a",
+  "latestVersion": "1.2.28",
+  "versionCode": 29,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.39-trial.exe",
+  "sha256": "0cb106d3fad7bad888bdaadd60b7a34a90105994f9c006c91794ec49a65d3d2e",
+  "md5": "23696661a6a0d32c3ad0e86cca1357fe",
   "size": 15636702,
-  "notes": "الأسهم فوق وتحت بتمشي صح والعميل بيتحدد مع الحركة؛ Enter بيقفل القايمة بس؛ شريط التشخيص تحت الخانة"
+  "notes": "الأسهم فوق وتحت بتمشي على كل الصفوف (بما فيها عميل نقدي) وبتلفّ؛ الهوفر ما بيغلبش الكيبورد؛ شريط التشخيص لسه موجود"
 }
