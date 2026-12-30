@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.7",
-  "versionCode": 8,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.23-trial.exe",
-  "sha256": "92be061d3ccca1142baaed05a83d46c17fdf442afcb56dd0d6bfe348b9dd1936",
-  "md5": "e9c6273b7d899c84f4d85145a78f3485",
-  "size": 15401033,
-  "notes": "إصلاح سواد الشاشة بعد إلغاء المعاينة، ورجوع المعاينة الداخلية لو النافذة المنفصلة مش متاحة"
+  "latestVersion": "1.2.8",
+  "versionCode": 9,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.24-trial.exe",
+  "sha256": "8806631d13ac92b01babadc2236b7592edc7af12787c351b5c2a6e8cb15433fe",
+  "md5": "fdc775d77336a2838fb9dad2dd083278",
+  "size": 15401545,
+  "notes": "الطباعة الحرارية 72 مم بهوامش صفر، لف النص بدل القص، وإصلاح سواد الشاشة بعد إلغاء المعاينة"
 }
