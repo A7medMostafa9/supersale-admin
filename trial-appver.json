@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.19",
-  "versionCode": 20,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.33-trial.exe",
-  "sha256": "d3bdab4bc873ad6a5a922a6cf2f615627fe8c6f3960c6b4b79eb2affd4df386c",
-  "md5": "ec881f57cb3bdbc12f3fe13daea5943e",
-  "size": 15632606,
-  "notes": "الترخيص: بياخد رقم السيرفر صح، ولو الفحص فشل بيقول بصراحة + إعادة المحاولة؛ سطر بالمضيف اللي بيكلمه؛ بحث العميل بيفلتر؛ قوايم الهيدر ثابتة مع الزووم"
+  "latestVersion": "1.2.20",
+  "versionCode": 21,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.34-trial.exe",
+  "sha256": "14624e8e7aa0376d12fc0332edfe662f847504f7926bb533f6027eda1e5997a9",
+  "md5": "66ce9b09300bc2882aaedcfcfd9a520e",
+  "size": 15633118,
+  "notes": "رقم النسخة بقى صح + البرنامج بيعرض إصدار الملفات المثبتة؛ الترخيص بياخد رقم السيرفر وبيقول لو الفحص فشل؛ بحث العميل بيفلتر؛ قوايم الهيدر ثابتة مع الزووم"
 }
