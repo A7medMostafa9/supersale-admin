@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.30",
-  "versionCode": 31,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.41-trial.exe",
-  "sha256": "bb2c4a98979eb01c60eb16cebe54180f5b6322314aa4bdaf1c401be8fdb65039",
-  "md5": "50d91d39f230f66012754c9b80ec72fb",
+  "latestVersion": "1.2.31",
+  "versionCode": 32,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.42-trial.exe",
+  "sha256": "8653d30703a0c56bf1ed0f58d798169cbdfb453f5eefe09f04dcafff19861c60",
+  "md5": "cac3b0e922aca3fe0ed9a42f5c98e948",
   "size": 15631070,
-  "notes": "قايمة بحث الأصناف بقت ملزوقة في الخانة (4 بكسل) وبعرض الخانة بالظبط في وضع الكروت ووضع الباركود"
+  "notes": "قايمة بحث الأصناف مش بتنزل غير لما تكتب كلام؛ الخانة الفاضية مالهاش قايمة في وضع الكروت ولا وضع الباركود، ومسح الكلام بيقفلها"
 }
