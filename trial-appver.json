@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.36",
-  "versionCode": 38,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.48-trial.exe",
-  "sha256": "c00f3a3759cf046bbbb971274302d549205fca54b61248855ca719ecf109679a",
-  "md5": "4d7f8b5a3c4a881e8fa580598eef76df",
-  "size": 15647454,
-  "notes": "شريط رأس شاشة المبيعات بقى سطر واحد: التاريخ | نوع البيع | المندوب | الحساب | قائمة الأسعار | المخزن | الخزنة، والخزنة واخدة الباقي؛ وخانة الباركود بإطار أزرق ثابت"
+  "latestVersion": "1.2.38",
+  "versionCode": 40,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.50-trial.exe",
+  "sha256": "bcabe126ba75b15b258c2047e481dfa8ad654328152e9f526df4e43bb996ec95",
+  "md5": "587a5a59c79aef32adf26c6fe4897058",
+  "size": 15647966,
+  "notes": "شاشة مرتجع البيع بقت بحجم مساحة المحتوى كله، وشبكة الأصناف بنفس عروض أعمدة شاشة المبيعات (اسم الصنف واخد الباقي)، وخانات السعر والخصم جوه أعمدةها"
 }
