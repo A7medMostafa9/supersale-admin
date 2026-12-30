@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.8",
-  "versionCode": 9,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.24-trial.exe",
-  "sha256": "8806631d13ac92b01babadc2236b7592edc7af12787c351b5c2a6e8cb15433fe",
-  "md5": "fdc775d77336a2838fb9dad2dd083278",
+  "latestVersion": "1.2.10",
+  "versionCode": 11,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.26-trial.exe",
+  "sha256": "6b559b5212790c053d1db85bc1e13e9852949e10ad8a16c2ab2f582b3cc6eb7d",
+  "md5": "2b69b5e1db521b99425e9c58e50c63d3",
   "size": 15401545,
-  "notes": "الطباعة الحرارية 72 مم بهوامش صفر، لف النص بدل القص، وإصلاح سواد الشاشة بعد إلغاء المعاينة"
+  "notes": "زوم الكاشير على الشاشة نفسها مش على النافذة (إصلاح فراغ لوحة التحكم) + الطباعة الحرارية 72/70 مم"
 }
