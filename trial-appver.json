@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.21",
-  "versionCode": 22,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.35-trial.exe",
-  "sha256": "559d303e4be1b8c4ee7395f79d9d4470e357309ef6046262e49ba7afd0e3cd03",
-  "md5": "a852a8e3f85d0eac111cca4e45136de4",
-  "size": 15634654,
-  "notes": "Enter بيختار العميل المظلّل في بحث العميل (والأسهم شغالة والاختيار ما بيرجعش لعميل نقدي)؛ رقم النسخة مطابق للملفات؛ تنبيه لو التحديث ما اتركبش؛ الترخيص بياخد رقم السيرفر"
+  "latestVersion": "1.2.23",
+  "versionCode": 24,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.36-trial.exe",
+  "sha256": "b1c765adf86d9cb325f5ed4ebbf1a48494d35dca66aeb2e7ccc9d5820ebe4d24",
+  "md5": "91b8aada99fb0e8fd3540f3a3b3c8453",
+  "size": 15635678,
+  "notes": "بحث العميل: Enter بيختار أول نتيجة مطابقة (مش عميل نقدي)، وكل صف ظاهر مطابق للبحث؛ قوايم الهيدر ثابتة؛ الترخيص برقم السيرفر؛ رقم النسخة مطابق"
 }
