@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.51",
-  "versionCode": 51,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.55-trial.exe",
-  "sha256": "d058ad2bd433eab1ba1dd98bb3288b43229438115f323d23eda5559104ac538f",
-  "md5": "2007a80e1e64523cacab7a73d90aa96e",
-  "size": 15648478,
-  "notes": "مرتجع البيع: زرار إغلاق واضح، هيدر سطر واحد (المبلغ والملاحظات نزلوا للشريط السفلي)، جدول أطول، مقاس ثابت للشاشتين، وأزرار مرتجع جديد/Excel بتختفي جوه الشاشة"
+  "latestVersion": "1.2.52",
+  "versionCode": 52,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.56-trial.exe",
+  "sha256": "b9a68b8872687e3e6e7ec2ec6de80d363b72c01116e00b80e163d94338b189da",
+  "md5": "0eab40923b79fe31f56cd66f127b5613",
+  "size": 15648990,
+  "notes": "مرتجع البيع: بوكس الخزينة قبل المبلغ المردود الآن بالرصيد، والمبلغ المردود بيتخصم منها، والخزينة مطلوبة لو المبلغ أكبر من صفر؛ والمخزن والمندوب في المرتجع العام بقوا بنفس عرض الهيدر"
 }
