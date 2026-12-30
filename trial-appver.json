@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.32",
-  "versionCode": 33,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.43-trial.exe",
-  "sha256": "c475fe925ba6c52bfe5a29bc8534740b960e6eccb4ae4c67453ed2c6250ccddf",
-  "md5": "2740108c2d1ca7225c7a2dbb8ba8877a",
-  "size": 15644382,
-  "notes": "ربط وسيلة الدفع بالخزنة بقى شغال في الاتجاهين (كل خزنة بتعرض وسائلها)؛ والخزنة مش بتتحفظ من غير وسيلة دفع"
+  "latestVersion": "1.2.33",
+  "versionCode": 35,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.45-trial.exe",
+  "sha256": "8d00765c231370259cd566aa91940e05cf5ce0422e83c86abef9c07b6f75bc4a",
+  "md5": "63c5ddf6ae583c05f4e4e0d0dd244b77",
+  "size": 15646942,
+  "notes": "إصلاح عدم تشغيل البرنامج: ملفات تشغيل السيرفر رجعت لشكلها الصح (self-contained) + إصلاح ربط وسيلة الدفع بالخزنة + قايمة طريقة الدفع"
 }
