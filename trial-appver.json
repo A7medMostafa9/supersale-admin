@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.25",
-  "versionCode": 26,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.37-trial.exe",
-  "sha256": "05cdb565901035372c62c32cb602a33b266c528ba3607e951e466120b58361b3",
-  "md5": "a5675c06a917e1d1764a36405249dc8b",
+  "latestVersion": "1.2.26",
+  "versionCode": 27,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.38-trial.exe",
+  "sha256": "ed83ab0e80af35755a0064fe024466ccd3f956e6ffa9f3d06915b8d207064ac4",
+  "md5": "b50567ecc6e586507129f700b368231a",
   "size": 15636702,
-  "notes": "بحث العميل: العميل بيتحدد بمجرد الحركة على الصف (من غير Enter)، وEnter بيقفل القايمة بس؛ شريط تشخيص تحت الخانة"
+  "notes": "الأسهم فوق وتحت بتمشي صح والعميل بيتحدد مع الحركة؛ Enter بيقفل القايمة بس؛ شريط التشخيص تحت الخانة"
 }
