@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.41",
-  "versionCode": 41,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.51-trial.exe",
-  "sha256": "76b7e78ad4ed6450ca43c4c244609dfc6aa5a7669c6ab4163527d59c12ac4bcb",
-  "md5": "55dbb714e96b4c6bdd0678af7def3429",
-  "size": 15647966,
-  "notes": "مرتجع البيع: ليبل «اسم الحساب» بقى اسم الحقل بدل ما يكرر «عميل نقدي»، وبوكس اسم الحساب صغر 10% والفاتورة الأصلية خدت المساحة دي"
+  "latestVersion": "1.2.44",
+  "versionCode": 44,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.52-trial.exe",
+  "sha256": "fa05023ce2619cd39b6fe3c6f65e748606450120ab0359dc5045c692b4414cbe",
+  "md5": "0845924476659cae85440dc177d57a40",
+  "size": 15648478,
+  "notes": "مرتجع البيع: بوكسات الهيدر بارتفاع واحد، بوكس اسم الحساب بقى بنفس كنترول شاشة المبيعات (عميل نقدي أول صف، أسهم وEnter)، وبوكس الباركود في المرتجع العام عليه هايلايت أزرق والأسهم وEnter بيضيفوا الصنف، والتوجل نقدي/آجل رجع زي ما كان"
 }
