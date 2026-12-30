@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.31",
-  "versionCode": 32,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.42-trial.exe",
-  "sha256": "8653d30703a0c56bf1ed0f58d798169cbdfb453f5eefe09f04dcafff19861c60",
-  "md5": "cac3b0e922aca3fe0ed9a42f5c98e948",
-  "size": 15631070,
-  "notes": "قايمة بحث الأصناف مش بتنزل غير لما تكتب كلام؛ الخانة الفاضية مالهاش قايمة في وضع الكروت ولا وضع الباركود، ومسح الكلام بيقفلها"
+  "latestVersion": "1.2.32",
+  "versionCode": 33,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.43-trial.exe",
+  "sha256": "c475fe925ba6c52bfe5a29bc8534740b960e6eccb4ae4c67453ed2c6250ccddf",
+  "md5": "2740108c2d1ca7225c7a2dbb8ba8877a",
+  "size": 15644382,
+  "notes": "ربط وسيلة الدفع بالخزنة بقى شغال في الاتجاهين (كل خزنة بتعرض وسائلها)؛ والخزنة مش بتتحفظ من غير وسيلة دفع"
 }
