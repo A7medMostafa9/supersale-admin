@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.23",
-  "versionCode": 24,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.36-trial.exe",
-  "sha256": "b1c765adf86d9cb325f5ed4ebbf1a48494d35dca66aeb2e7ccc9d5820ebe4d24",
-  "md5": "91b8aada99fb0e8fd3540f3a3b3c8453",
-  "size": 15635678,
-  "notes": "بحث العميل: Enter بيختار أول نتيجة مطابقة (مش عميل نقدي)، وكل صف ظاهر مطابق للبحث؛ قوايم الهيدر ثابتة؛ الترخيص برقم السيرفر؛ رقم النسخة مطابق"
+  "latestVersion": "1.2.25",
+  "versionCode": 26,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.37-trial.exe",
+  "sha256": "05cdb565901035372c62c32cb602a33b266c528ba3607e951e466120b58361b3",
+  "md5": "a5675c06a917e1d1764a36405249dc8b",
+  "size": 15636702,
+  "notes": "بحث العميل: العميل بيتحدد بمجرد الحركة على الصف (من غير Enter)، وEnter بيقفل القايمة بس؛ شريط تشخيص تحت الخانة"
 }
