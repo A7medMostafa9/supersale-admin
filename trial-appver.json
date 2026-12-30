@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-30",
   "channel": "trial",
-  "latestVersion": "1.2.44",
-  "versionCode": 44,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.52-trial.exe",
-  "sha256": "fa05023ce2619cd39b6fe3c6f65e748606450120ab0359dc5045c692b4414cbe",
-  "md5": "0845924476659cae85440dc177d57a40",
+  "latestVersion": "1.2.46",
+  "versionCode": 46,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.53-trial.exe",
+  "sha256": "3b6e246f1142c363127af48ea73a0630ddad01abfa67032f9f4820232417e46f",
+  "md5": "df52c697298778f3121880dc3f6f27a9",
   "size": 15648478,
-  "notes": "مرتجع البيع: بوكسات الهيدر بارتفاع واحد، بوكس اسم الحساب بقى بنفس كنترول شاشة المبيعات (عميل نقدي أول صف، أسهم وEnter)، وبوكس الباركود في المرتجع العام عليه هايلايت أزرق والأسهم وEnter بيضيفوا الصنف، والتوجل نقدي/آجل رجع زي ما كان"
+  "notes": "مرتجع البيع: رقم الفاتورة الأصلية من غير نوعها، وتوجل نوع الفاتورة بياخد نوع الفاتورة الأصلية لما تتحمل، وشاشة المرتجع بقت تاب عادي مش عائمة فوق التابات"
 }
