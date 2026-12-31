@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.103",
-  "versionCode": 103,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.89-trial.exe",
-  "sha256": "a29b39dd83f8d0bc63d9ce1cd0984c96260e3ffd361f0c1cb559385978261998",
-  "md5": "8fdc0559888382c2f8dbfd5841800de2",
-  "size": 15738590,
-  "notes": "المرتجع العام: نوع الفاتورة نقدي/آجل اختيار مثبت + الوحدة الافتراضية من كارت الصنف. مرتجع بالفاتورة: وحدة الفاتورة افتراضيًا، وتغيير الوحدة بيحوّل السعر والكمية والقيمة ما تعديش المبيع. خصم الفاتورة جوّه بوكس"
+  "latestVersion": "1.2.106",
+  "versionCode": 106,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.92-trial.exe",
+  "sha256": "0f22132a6004d1d4b27583cc40e170b135e7c661409a2d14094a161db77a639d",
+  "md5": "7d35564728e6624862beb2bd6384eca1",
+  "size": 15739614,
+  "notes": "حفظ واعتماد المسودة بقى يترحّل فعلًا، ولو الفاتورة مش موجودة بيتحول لفاتورة جديدة. مرتجع: نقدي/آجل اختياري، الحساب من صاحب الفاتورة، الكمية ما تعديش المبيع، خصم الفاتورة في بوكس"
 }
