@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.72",
-  "versionCode": 72,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.66-trial.exe",
-  "sha256": "f89f1dad018a543b4a0990a99186a9ff475c84c4c4d5e97facd8f44561bfb396",
-  "md5": "f4311c125508704c4513903aa2344cf2",
-  "size": 15715550,
-  "notes": "رجوع عروض أعمدة الكاشير زي ما كانت + خانة الحذف ظاهرة كاملة ومحاذية على حد البوكس + شيل صف اختر الحساب من القايمة"
+  "latestVersion": "1.2.73",
+  "versionCode": 73,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.67-trial.exe",
+  "sha256": "07fda4f69e16ebc9d78872af3437d6acba627de28ce5d5530698a84044205b6c",
+  "md5": "f913dccc8d733243378fba7a3d9d73b4",
+  "size": 15716062,
+  "notes": "الكاشير: أعمدة ثابتة بالبكسل، أيقونة حذف سلة واضحة جوه الصف، وشيل صف اختر الحساب"
 }
