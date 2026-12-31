@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.76",
-  "versionCode": 76,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.70-trial.exe",
-  "sha256": "6f9b48f9a91220fd66b6c3bdefe13b15516fa884569f05435b16a056c4f6e3fd",
-  "md5": "81613fe49673f7f198d644ba9b09d15a",
-  "size": 15720158,
-  "notes": "المرحلة 1 من تصميم شاشة الكاشير: شريط أدوات + سحب حدود الأعمدة + حفظ/إلغاء/رجّع الافتراضي على مستوى الجهاز"
+  "latestVersion": "1.2.81",
+  "versionCode": 81,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.71-trial.exe",
+  "sha256": "f9962abb77631cbf10e966d6d6461f5971fce9aa4cf2879c20be7fce4ded2bd9",
+  "md5": "44f95dec98c90b69c377e3873f31392b",
+  "size": 15721182,
+  "notes": "وضع التعديل ظاهر من الإعدادات + التاب بالعربي + الأعمدة بتملا البوكس بدون فراغ"
 }
