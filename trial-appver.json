@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.93",
-  "versionCode": 93,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.79-trial.exe",
-  "sha256": "477283ed8e2b4999acd0b97fa5dbc67bd4b48f7166f59bdd4ac217a1d159ab1d",
-  "md5": "2ce9ea207df714e42577cc46cfd2351a",
+  "latestVersion": "1.2.94",
+  "versionCode": 94,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.80-trial.exe",
+  "sha256": "fd7b77cd24341e6c9e50fffe324481a9004098e2fd2d8a0f35316f4fb563eb85",
+  "md5": "d9819d4f2b37e46ee668b2b9f913721d",
   "size": 15730910,
-  "notes": "وضع التصميم بقى يشمل صف الترويسة وصف الإجماليات وشريط الوردية: لوحة ملزوقة لكل عنصر + مقابض سحب + عرض/ارتفاع/فونت/ترتيب، والإعداد على الجهاز ده + دروب الوحدة جوه الخانة"
+  "notes": "قايمة الوحدة بقت فوق صفوف الجدول بخلفية معتمة صريحة وحد وظل وعلامة ✓ بيضاء، ومعاها وضع التصميم للترويسة وصف الإجماليات وشريط الوردية"
 }
