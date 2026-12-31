@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.92",
-  "versionCode": 92,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.78-trial.exe",
-  "sha256": "ccd17d7d4fd93ce978577e2eb14d836ddd5729e7327e27c3e72abae49181aa88",
-  "md5": "b4351a109c1f1684c762a3c923c6c358",
-  "size": 15729374,
-  "notes": "دروب الوحدة بقى جوه الخانة نفسها (مش portal) فمحاذاته مضمونة مع أي تكبير شاشة، والقايمة بتفتح فوق لو المساحة تحت قليلة جوه بوكس الفاتورة"
+  "latestVersion": "1.2.93",
+  "versionCode": 93,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.79-trial.exe",
+  "sha256": "477283ed8e2b4999acd0b97fa5dbc67bd4b48f7166f59bdd4ac217a1d159ab1d",
+  "md5": "2ce9ea207df714e42577cc46cfd2351a",
+  "size": 15730910,
+  "notes": "وضع التصميم بقى يشمل صف الترويسة وصف الإجماليات وشريط الوردية: لوحة ملزوقة لكل عنصر + مقابض سحب + عرض/ارتفاع/فونت/ترتيب، والإعداد على الجهاز ده + دروب الوحدة جوه الخانة"
 }
