@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.98",
-  "versionCode": 98,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.84-trial.exe",
-  "sha256": "3483a5142c4b0e4d2dd21db58c1f4ed001ecec067735598e21c0adeeddb17e60",
-  "md5": "2e4f02dc4fd646c09632bcc1f76b9c7a",
-  "size": 15734494,
-  "notes": "شاشة المبيعات: عرض الترويسة (اسم الحساب 249.7 · التاريخ 153 · المخزن 179) + عمود التسلسل زي الباركود + اسم الحساب جوه خانته + قايمة الوحدة بتفتح جوه الخانة"
+  "latestVersion": "1.2.100",
+  "versionCode": 100,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.86-trial.exe",
+  "sha256": "4df20734d1c5a5ac686f8d3459bfe083acc57ef976e7be54df2209253e228a5b",
+  "md5": "a9c3e2d1ab22f077ffc9808ee3194531",
+  "size": 15735518,
+  "notes": "شاشة المبيعات: تعديل المسودة/المعلقة من فواتير المبيعات + رصيد اسم الحساب زي الكاشير + قايمة الحسابات"
 }
