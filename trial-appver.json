@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.82",
-  "versionCode": 82,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.72-trial.exe",
-  "sha256": "4e6ccf65dac51c9c87754abb97702e0e07f657f12334b4b49b65ac9d68edb0e8",
-  "md5": "5257b35ce28caa1ec5eef461cbef3bf9",
-  "size": 15721182,
-  "notes": "عمود الحذف بقى معنون «حذف» وضيقه 56 — مفيش خانة فاضية في آخر الصف"
+  "latestVersion": "1.2.87",
+  "versionCode": 87,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.73-trial.exe",
+  "sha256": "c1505adfa7cd7b7734999bc7fcf140f61588fd0fc46aed83b5f6c690c8204534",
+  "md5": "c48dab3a8443c7ad32b8bea5570d58da",
+  "size": 15722206,
+  "notes": "المرحلة 2: فونت كل عمود لوحده من لوحة العمود في وضع التعديل + خانة الحذف في مكانها بدون تراكب"
 }
