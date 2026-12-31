@@ -1,11 +1,11 @@
 {
   "updated": "2027-01-01",
   "channel": "trial",
-  "latestVersion": "1.2.119",
-  "versionCode": 119,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.98-trial.exe",
-  "sha256": "5e839e75c5d726a71958b6b3838c26b3eb6d57504d559b8d12c9717fde9e4589",
-  "md5": "2f74d62382e08d41f4534d7c77e2229d",
-  "size": 15740126,
-  "notes": "تصدير واستيراد Excel في تكويد الحسابات: بند التصدير بقى ظاهر صح، وصف المثال المعدّل في القالب مابقاش يتشال + إرجاع علامة القناة التجريبية"
+  "latestVersion": "1.2.125",
+  "versionCode": 125,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.100-trial.exe",
+  "sha256": "2e94fa5e68a1a59f88852f96b1a2545fd99b957a1527af371a1afc462097a348",
+  "md5": "a99f881d42aa2844b7e86ab297fd7d9e",
+  "size": 15741152,
+  "notes": "المنطقة بقت إجبارية في استيراد الحسابات للعملاء زي شاشة التكويد (صف من غير منطقة = مرفوض «المنطقة مطلوبة»، والموردين اختياري) + عمود «المنطقة *» في القالب + إنشاء المناطق غير المعروفة تلقائيًا + عمود الكود هو المرجع + الاستيراد كلّه أو مفيش"
 }
