@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.109",
-  "versionCode": 109,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.95-trial.exe",
-  "sha256": "81a34da812b313e46d3aebd41d171d138969cee17b15874fe08ad0a73c23e81f",
-  "md5": "3e1f7ef80af52397e18ec15f04dd674a",
+  "latestVersion": "1.2.110",
+  "versionCode": 110,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.96-trial.exe",
+  "sha256": "00ffdd5b88d985dde13508b3d0633fc879312825b4287310aa68447fba2480c6",
+  "md5": "12fb99d4069ffaf9a1f8b4caa451a6dc",
   "size": 15741150,
-  "notes": "عرض السعر: خانة الخصم منفصلة عن سويتش قيمة/نسبة بمساحة واضحة + عمود الوحدة + أرقام لاتينية"
+  "notes": "ترتيب الخصم: البوكس يمين والقيمة/نسبة شمال في كل الشاشات"
 }
