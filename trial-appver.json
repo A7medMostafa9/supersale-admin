@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.101",
-  "versionCode": 101,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.87-trial.exe",
-  "sha256": "5fb645d10dc230bf0d930ff78b9edbb90e3174d0985cb9e5c68e1450d9cc5ed5",
-  "md5": "c21e457f7974d724d1de9af123986c21",
-  "size": 15736542,
-  "notes": "المسودة المفتوحة للتعديل: الوحدة والكمية والسعر والمخزون بيتحملوا من الفاتورة وكارت الصنف، والمدفوع صفر والمستحق = الإجمالي"
+  "latestVersion": "1.2.102",
+  "versionCode": 102,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.88-trial.exe",
+  "sha256": "4551db482007da2dc591cc19567e3585c766209dabd9d0dc32f99ec77f80c16b",
+  "md5": "54388b8dcd4545df18912456ecd572e7",
+  "size": 15737566,
+  "notes": "الكاشير: كروت الأصناف بتنزل بالوحدة الافتراضية من كارت الصنف. قايمة بحث الحساب بقت كاملة ومعتمة، وإنتر بيحدد المطابق ويظهره في الخانة (مبيعات + كاشير + مرتجعات)"
 }
