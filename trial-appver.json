@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "channel": "trial",
-  "latestVersion": "1.2.118",
-  "versionCode": 118,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.97-trial.exe",
-  "sha256": "9cb36eebb9d02e7c10261102a29fd828919d440381852e6c0342a9533e94f327",
-  "md5": "eb13a5a63ec27bf140404a382d9e1b96",
-  "size": 15745246,
-  "notes": "إعداد «السماح بالبيع بالسالب» في الإعدادات + صلاحية مستقلة + علامة «تحتاج مراجعة» على الفاتورة السالبة"
+  "latestVersion": "1.2.119",
+  "versionCode": 119,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.98-trial.exe",
+  "sha256": "5e839e75c5d726a71958b6b3838c26b3eb6d57504d559b8d12c9717fde9e4589",
+  "md5": "2f74d62382e08d41f4534d7c77e2229d",
+  "size": 15740126,
+  "notes": "تصدير واستيراد Excel في تكويد الحسابات: بند التصدير بقى ظاهر صح، وصف المثال المعدّل في القالب مابقاش يتشال + إرجاع علامة القناة التجريبية"
 }
