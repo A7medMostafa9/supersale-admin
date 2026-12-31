@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.96",
-  "versionCode": 96,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.82-trial.exe",
-  "sha256": "1aeb812fe4e7683f023f7d636e06e188fdf5a3e06917a0a6bd69e254fc231d0e",
-  "md5": "cfc0f9877812a348c1b3dc7502b25735",
-  "size": 15733470,
-  "notes": "وضع التعديل: الضغط على أي عنصر بيحدده بس من غير تنفيذ وظيفته، وسحب جسم العنصر بيحرّكه (محفوظ على الجهاز مع منع الخروج بره الشاشة والتراكب)"
+  "latestVersion": "1.2.98",
+  "versionCode": 98,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.84-trial.exe",
+  "sha256": "3483a5142c4b0e4d2dd21db58c1f4ed001ecec067735598e21c0adeeddb17e60",
+  "md5": "2e4f02dc4fd646c09632bcc1f76b9c7a",
+  "size": 15734494,
+  "notes": "شاشة المبيعات: عرض الترويسة (اسم الحساب 249.7 · التاريخ 153 · المخزن 179) + عمود التسلسل زي الباركود + اسم الحساب جوه خانته + قايمة الوحدة بتفتح جوه الخانة"
 }
