@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.90",
-  "versionCode": 90,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.76-trial.exe",
-  "sha256": "de3c67d230564a858ff68c981915192f75d22a838a8af0d8a7bb003f67bccb18",
-  "md5": "906503ccb93bdc7ac1128340019f1f6b",
-  "size": 15728350,
-  "notes": "لوحة تصميم البوكسات: لوحة صغيرة ملزوقة بالبوكس المحدد (عرض/ارتفاع/فونت/ترتيب) + مقابض سحب على الحواف + إصلاح محاذاة دروب الوحدة مع خانته"
+  "latestVersion": "1.2.92",
+  "versionCode": 92,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.78-trial.exe",
+  "sha256": "ccd17d7d4fd93ce978577e2eb14d836ddd5729e7327e27c3e72abae49181aa88",
+  "md5": "b4351a109c1f1684c762a3c923c6c358",
+  "size": 15729374,
+  "notes": "دروب الوحدة بقى جوه الخانة نفسها (مش portal) فمحاذاته مضمونة مع أي تكبير شاشة، والقايمة بتفتح فوق لو المساحة تحت قليلة جوه بوكس الفاتورة"
 }
