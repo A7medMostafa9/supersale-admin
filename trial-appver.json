@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.100",
-  "versionCode": 100,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.86-trial.exe",
-  "sha256": "4df20734d1c5a5ac686f8d3459bfe083acc57ef976e7be54df2209253e228a5b",
-  "md5": "a9c3e2d1ab22f077ffc9808ee3194531",
-  "size": 15735518,
-  "notes": "شاشة المبيعات: تعديل المسودة/المعلقة من فواتير المبيعات + رصيد اسم الحساب زي الكاشير + قايمة الحسابات"
+  "latestVersion": "1.2.101",
+  "versionCode": 101,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.87-trial.exe",
+  "sha256": "5fb645d10dc230bf0d930ff78b9edbb90e3174d0985cb9e5c68e1450d9cc5ed5",
+  "md5": "c21e457f7974d724d1de9af123986c21",
+  "size": 15736542,
+  "notes": "المسودة المفتوحة للتعديل: الوحدة والكمية والسعر والمخزون بيتحملوا من الفاتورة وكارت الصنف، والمدفوع صفر والمستحق = الإجمالي"
 }
