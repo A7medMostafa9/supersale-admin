@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.65",
-  "versionCode": 65,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.63-trial.exe",
-  "sha256": "aacf9d0ff53a3b0d3eca5ea07916bcf6dcd29a810707876dc29acf1c14c2d7a3",
-  "md5": "831d2da10f0ae37adde69881ad845e75",
+  "latestVersion": "1.2.69",
+  "versionCode": 69,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.64-trial.exe",
+  "sha256": "41964fe6ebcb7899df8b13748b7668a1e16bdcc536c52f1b1099e7a446bdc392",
+  "md5": "b401dc7cbde3d0459a835653fda8e738",
   "size": 15715550,
-  "notes": "بوكس الحساب: أيقونة بحث بدل شارة F2، صف «اختر الحساب» اتشال من القايمة، وأول ضغطة سهم بتنقل على الحساب اللي بعده"
+  "notes": "شاشة المبيعات: دروب الوحدة بقى بيسحب وحدات الصنف (قطعة/كرتونة)، بوكس الحساب زي باقي البوكسات من غير هايلايت، فونت التاريخ موحّد، وتوجل نوع الفاتورة في المرتجع بيتبع الفاتورة"
 }
