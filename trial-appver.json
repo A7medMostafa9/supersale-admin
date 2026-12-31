@@ -1,11 +1,11 @@
 {
   "updated": "2027-01-01",
   "channel": "trial",
-  "latestVersion": "1.2.126",
-  "versionCode": 126,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.101-trial.exe",
-  "sha256": "da44c615799e78e37683cdca6910f5a946fd6d1e0044b4585f53f0b8937e3444",
-  "md5": "6359d34480a9c732d5d8a67c4f525585",
-  "size": 15742176,
-  "notes": "عمود «نوع الحساب» في استيراد/تصدير الحسابات بعد «الاسم» (عميل / مورد / عميل ومورد، والفاضي = عميل ومورد، وأي قيمة غلط بترفض الصف) + المنطقة إجبارية للعميل والعميل‑مورد واختيارية للمورد + القالب بقى 13 عمود"
+  "latestVersion": "1.2.127",
+  "versionCode": 127,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.102-trial.exe",
+  "sha256": "b7d894f5e853fc1a98241ee394ce171e6fbdc6a0692f25c9853123443b1223e8",
+  "md5": "fd300973ca38ff25e6ba938485dce91a",
+  "size": 15742688,
+  "notes": "كشف الحساب الموحّد: شريط الملخص بقى ٤ كروت بالترتيب — الرصيد السابق (قبل تاريخ «من»)، مجموع مدين، مجموع دائن، الرصيد الحالي (السابق + مدين − دائن) — على الشاشة وفي بلوك الطباعة، والرصيد السابق بيتغيّر مع الفترة المختارة"
 }
