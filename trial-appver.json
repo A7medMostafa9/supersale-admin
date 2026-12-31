@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.87",
-  "versionCode": 87,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.73-trial.exe",
-  "sha256": "c1505adfa7cd7b7734999bc7fcf140f61588fd0fc46aed83b5f6c690c8204534",
-  "md5": "c48dab3a8443c7ad32b8bea5570d58da",
-  "size": 15722206,
-  "notes": "المرحلة 2: فونت كل عمود لوحده من لوحة العمود في وضع التعديل + خانة الحذف في مكانها بدون تراكب"
+  "latestVersion": "1.2.88",
+  "versionCode": 88,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.74-trial.exe",
+  "sha256": "857c9d642ff976b36ed9a709734cc8df9780cba2e955c7e2a73a6f107afe963d",
+  "md5": "a08514f82c69880bdd0bbaac78e8d3aa",
+  "size": 15725790,
+  "notes": "المرحلة 3: تحكم في عرض وارتفاع وفونت وترتيب بوكسات الباركود والكروت والفاتورة + أيقونة الحذف في نص الخانة + دروب وحدة داخلي بعلامة ✓ + فونت الخصم والمخزون"
 }
