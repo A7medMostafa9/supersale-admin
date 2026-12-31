@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.73",
-  "versionCode": 73,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.67-trial.exe",
-  "sha256": "07fda4f69e16ebc9d78872af3437d6acba627de28ce5d5530698a84044205b6c",
-  "md5": "f913dccc8d733243378fba7a3d9d73b4",
-  "size": 15716062,
-  "notes": "الكاشير: أعمدة ثابتة بالبكسل، أيقونة حذف سلة واضحة جوه الصف، وشيل صف اختر الحساب"
+  "latestVersion": "1.2.75",
+  "versionCode": 75,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.69-trial.exe",
+  "sha256": "0e63fb53b1811ee185e0722a419890bde5c19e51b6cb936090e30aa3c54d0b80",
+  "md5": "c4f519e81c099b8cfabb09479ce56567",
+  "size": 15716574,
+  "notes": "رجوع ستايل الكاشير زي 1.2.72 + خانة الكمية بقت بتعرض الرقم كامل + دروب الوحدة بيعرض اسم الوحدة"
 }
