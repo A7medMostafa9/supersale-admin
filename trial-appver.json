@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.95",
-  "versionCode": 95,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.81-trial.exe",
-  "sha256": "97ee17be07abd55aaf1d027bab48ae2553bd3608c558e0888a60a03beefcd99f",
-  "md5": "29d10825883fafe77b7630bf6d8ee3a3",
-  "size": 15731934,
-  "notes": "وضع التصميم بقى على كل عنصر لوحده: شريط الوردية وعناصره، الترويسة وخاناتها السبع (بما فيها الخزينة)، صف الإجماليات وبوكساته، والبوكسات الثلاثة والأعمدة"
+  "latestVersion": "1.2.96",
+  "versionCode": 96,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.82-trial.exe",
+  "sha256": "1aeb812fe4e7683f023f7d636e06e188fdf5a3e06917a0a6bd69e254fc231d0e",
+  "md5": "cfc0f9877812a348c1b3dc7502b25735",
+  "size": 15733470,
+  "notes": "وضع التعديل: الضغط على أي عنصر بيحدده بس من غير تنفيذ وظيفته، وسحب جسم العنصر بيحرّكه (محفوظ على الجهاز مع منع الخروج بره الشاشة والتراكب)"
 }
