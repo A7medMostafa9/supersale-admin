@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.71",
-  "versionCode": 71,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.65-trial.exe",
-  "sha256": "beee59460c105ecaeebed5be2afb218b4fddc12ed867b1d18b276f492e9e5540",
-  "md5": "a62f0f807e9e8bd65921f1cdb36ce633",
-  "size": 15716062,
-  "notes": "الكاشير: زرار الحذف الأحمر ظاهر كامل وخانته مربعة وملزوقة على حد البوكس، والجدول بيملا البوكس بدون سكرول مخفي"
+  "latestVersion": "1.2.72",
+  "versionCode": 72,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.66-trial.exe",
+  "sha256": "f89f1dad018a543b4a0990a99186a9ff475c84c4c4d5e97facd8f44561bfb396",
+  "md5": "f4311c125508704c4513903aa2344cf2",
+  "size": 15715550,
+  "notes": "رجوع عروض أعمدة الكاشير زي ما كانت + خانة الحذف ظاهرة كاملة ومحاذية على حد البوكس + شيل صف اختر الحساب من القايمة"
 }
