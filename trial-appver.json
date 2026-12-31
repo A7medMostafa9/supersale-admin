@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.94",
-  "versionCode": 94,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.80-trial.exe",
-  "sha256": "fd7b77cd24341e6c9e50fffe324481a9004098e2fd2d8a0f35316f4fb563eb85",
-  "md5": "d9819d4f2b37e46ee668b2b9f913721d",
-  "size": 15730910,
-  "notes": "قايمة الوحدة بقت فوق صفوف الجدول بخلفية معتمة صريحة وحد وظل وعلامة ✓ بيضاء، ومعاها وضع التصميم للترويسة وصف الإجماليات وشريط الوردية"
+  "latestVersion": "1.2.95",
+  "versionCode": 95,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.81-trial.exe",
+  "sha256": "97ee17be07abd55aaf1d027bab48ae2553bd3608c558e0888a60a03beefcd99f",
+  "md5": "29d10825883fafe77b7630bf6d8ee3a3",
+  "size": 15731934,
+  "notes": "وضع التصميم بقى على كل عنصر لوحده: شريط الوردية وعناصره، الترويسة وخاناتها السبع (بما فيها الخزينة)، صف الإجماليات وبوكساته، والبوكسات الثلاثة والأعمدة"
 }
