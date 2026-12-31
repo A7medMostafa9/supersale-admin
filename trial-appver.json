@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.62",
-  "versionCode": 62,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.61-trial.exe",
-  "sha256": "76d8b1b54327d5d7e8e97eca6c2d4b620d4ad9683af6f0b2689a16cbb636fa23",
-  "md5": "48ac8f33875f70e70b70c1f09a269b43",
-  "size": 15715038,
-  "notes": "بوكس الحساب بتصميم «بارز» في الكاشير والمبيعات والمرتجع، أول ضغطة سهم بتنقل، القايمة جوه الإطار، شيل تظليل عمود الباركود، ونسب هيدر مرتجع عام"
+  "latestVersion": "1.2.63",
+  "versionCode": 63,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.62-trial.exe",
+  "sha256": "a24fd0799c5baa49a8995976d93a46fb56283998219e94faa53663d05700fab5",
+  "md5": "1628a6053622ef578ecaba6211a1e748",
+  "size": 15715550,
+  "notes": "الكاشير والمبيعات: دروب الوحدة غامق وجوه الصف، زرار الحذف جوه مربع الصف، واسم الصنف درجة أكبر"
 }
