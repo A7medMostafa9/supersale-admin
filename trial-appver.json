@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.58",
-  "versionCode": 58,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.59-trial.exe",
-  "sha256": "66de0bd5b28a4d210bd1fea547feaf5b2ae380aa8fa12b94d3ed277d0bf5c3f5",
-  "md5": "89b0a0c5bfede281c7db6205d8ac701b",
-  "size": 15714526,
-  "notes": "مرتجع البيع: ليبل اسم الحساب والرصيد بقوا على سطر واحد من غير تراكب، خانة الخصم باينة كخانة إدخال، والتوحيد والتاريخ وشيل أعمدة مرتجع عام زي ما هو"
+  "latestVersion": "1.2.62",
+  "versionCode": 62,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.61-trial.exe",
+  "sha256": "76d8b1b54327d5d7e8e97eca6c2d4b620d4ad9683af6f0b2689a16cbb636fa23",
+  "md5": "48ac8f33875f70e70b70c1f09a269b43",
+  "size": 15715038,
+  "notes": "بوكس الحساب بتصميم «بارز» في الكاشير والمبيعات والمرتجع، أول ضغطة سهم بتنقل، القايمة جوه الإطار، شيل تظليل عمود الباركود، ونسب هيدر مرتجع عام"
 }
