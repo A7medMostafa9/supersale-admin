@@ -1,11 +1,11 @@
 {
   "updated": "2027-01-01",
   "channel": "trial",
-  "latestVersion": "1.2.119",
-  "versionCode": 119,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.98-trial.exe",
-  "sha256": "5e839e75c5d726a71958b6b3838c26b3eb6d57504d559b8d12c9717fde9e4589",
-  "md5": "2f74d62382e08d41f4534d7c77e2229d",
-  "size": 15740126,
-  "notes": "تصدير واستيراد Excel في تكويد الحسابات: بند التصدير بقى ظاهر صح، وصف المثال المعدّل في القالب مابقاش يتشال + إرجاع علامة القناة التجريبية"
+  "latestVersion": "1.2.124",
+  "versionCode": 124,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.99-trial.exe",
+  "sha256": "8f41e0dfde0eb050240a980410387e0b5a1ef543ddb67e0e0812bd83a74e69f2",
+  "md5": "a7eeb0c4df70efac435cbd4c5044f6f6",
+  "size": 15741662,
+  "notes": "عمود المنطقة في قالب تصدير/استيراد الحسابات مع إنشاء المناطق غير المعروفة تلقائيًا + الاستيراد بقى كلّه أو مفيش (أي صف غلط = مفيش استيراد، والأخطاء صف صف) + عمود الكود هو المرجع فالصف المرفوض مبيعيدش ترقيم اللي بعده"
 }
