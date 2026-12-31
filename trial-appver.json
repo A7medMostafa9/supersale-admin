@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.75",
-  "versionCode": 75,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.69-trial.exe",
-  "sha256": "0e63fb53b1811ee185e0722a419890bde5c19e51b6cb936090e30aa3c54d0b80",
-  "md5": "c4f519e81c099b8cfabb09479ce56567",
-  "size": 15716574,
-  "notes": "رجوع ستايل الكاشير زي 1.2.72 + خانة الكمية بقت بتعرض الرقم كامل + دروب الوحدة بيعرض اسم الوحدة"
+  "latestVersion": "1.2.76",
+  "versionCode": 76,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.70-trial.exe",
+  "sha256": "6f9b48f9a91220fd66b6c3bdefe13b15516fa884569f05435b16a056c4f6e3fd",
+  "md5": "81613fe49673f7f198d644ba9b09d15a",
+  "size": 15720158,
+  "notes": "المرحلة 1 من تصميم شاشة الكاشير: شريط أدوات + سحب حدود الأعمدة + حفظ/إلغاء/رجّع الافتراضي على مستوى الجهاز"
 }
