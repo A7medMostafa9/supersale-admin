@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.102",
-  "versionCode": 102,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.88-trial.exe",
-  "sha256": "4551db482007da2dc591cc19567e3585c766209dabd9d0dc32f99ec77f80c16b",
-  "md5": "54388b8dcd4545df18912456ecd572e7",
-  "size": 15737566,
-  "notes": "الكاشير: كروت الأصناف بتنزل بالوحدة الافتراضية من كارت الصنف. قايمة بحث الحساب بقت كاملة ومعتمة، وإنتر بيحدد المطابق ويظهره في الخانة (مبيعات + كاشير + مرتجعات)"
+  "latestVersion": "1.2.103",
+  "versionCode": 103,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.89-trial.exe",
+  "sha256": "a29b39dd83f8d0bc63d9ce1cd0984c96260e3ffd361f0c1cb559385978261998",
+  "md5": "8fdc0559888382c2f8dbfd5841800de2",
+  "size": 15738590,
+  "notes": "المرتجع العام: نوع الفاتورة نقدي/آجل اختيار مثبت + الوحدة الافتراضية من كارت الصنف. مرتجع بالفاتورة: وحدة الفاتورة افتراضيًا، وتغيير الوحدة بيحوّل السعر والكمية والقيمة ما تعديش المبيع. خصم الفاتورة جوّه بوكس"
 }
