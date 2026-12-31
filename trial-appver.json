@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.63",
-  "versionCode": 63,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.62-trial.exe",
-  "sha256": "a24fd0799c5baa49a8995976d93a46fb56283998219e94faa53663d05700fab5",
-  "md5": "1628a6053622ef578ecaba6211a1e748",
+  "latestVersion": "1.2.65",
+  "versionCode": 65,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.63-trial.exe",
+  "sha256": "aacf9d0ff53a3b0d3eca5ea07916bcf6dcd29a810707876dc29acf1c14c2d7a3",
+  "md5": "831d2da10f0ae37adde69881ad845e75",
   "size": 15715550,
-  "notes": "الكاشير والمبيعات: دروب الوحدة غامق وجوه الصف، زرار الحذف جوه مربع الصف، واسم الصنف درجة أكبر"
+  "notes": "بوكس الحساب: أيقونة بحث بدل شارة F2، صف «اختر الحساب» اتشال من القايمة، وأول ضغطة سهم بتنقل على الحساب اللي بعده"
 }
