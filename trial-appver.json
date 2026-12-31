@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.88",
-  "versionCode": 88,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.74-trial.exe",
-  "sha256": "857c9d642ff976b36ed9a709734cc8df9780cba2e955c7e2a73a6f107afe963d",
-  "md5": "a08514f82c69880bdd0bbaac78e8d3aa",
-  "size": 15725790,
-  "notes": "المرحلة 3: تحكم في عرض وارتفاع وفونت وترتيب بوكسات الباركود والكروت والفاتورة + أيقونة الحذف في نص الخانة + دروب وحدة داخلي بعلامة ✓ + فونت الخصم والمخزون"
+  "latestVersion": "1.2.90",
+  "versionCode": 90,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.76-trial.exe",
+  "sha256": "de3c67d230564a858ff68c981915192f75d22a838a8af0d8a7bb003f67bccb18",
+  "md5": "906503ccb93bdc7ac1128340019f1f6b",
+  "size": 15728350,
+  "notes": "لوحة تصميم البوكسات: لوحة صغيرة ملزوقة بالبوكس المحدد (عرض/ارتفاع/فونت/ترتيب) + مقابض سحب على الحواف + إصلاح محاذاة دروب الوحدة مع خانته"
 }
