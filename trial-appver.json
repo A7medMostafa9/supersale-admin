@@ -1,11 +1,11 @@
 {
   "updated": "2027-01-01",
   "channel": "trial",
-  "latestVersion": "1.2.125",
-  "versionCode": 125,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.100-trial.exe",
-  "sha256": "2e94fa5e68a1a59f88852f96b1a2545fd99b957a1527af371a1afc462097a348",
-  "md5": "a99f881d42aa2844b7e86ab297fd7d9e",
-  "size": 15741152,
-  "notes": "المنطقة بقت إجبارية في استيراد الحسابات للعملاء زي شاشة التكويد (صف من غير منطقة = مرفوض «المنطقة مطلوبة»، والموردين اختياري) + عمود «المنطقة *» في القالب + إنشاء المناطق غير المعروفة تلقائيًا + عمود الكود هو المرجع + الاستيراد كلّه أو مفيش"
+  "latestVersion": "1.2.126",
+  "versionCode": 126,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.101-trial.exe",
+  "sha256": "da44c615799e78e37683cdca6910f5a946fd6d1e0044b4585f53f0b8937e3444",
+  "md5": "6359d34480a9c732d5d8a67c4f525585",
+  "size": 15742176,
+  "notes": "عمود «نوع الحساب» في استيراد/تصدير الحسابات بعد «الاسم» (عميل / مورد / عميل ومورد، والفاضي = عميل ومورد، وأي قيمة غلط بترفض الصف) + المنطقة إجبارية للعميل والعميل‑مورد واختيارية للمورد + القالب بقى 13 عمود"
 }
