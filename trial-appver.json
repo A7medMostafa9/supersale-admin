@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.110",
-  "versionCode": 110,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.96-trial.exe",
-  "sha256": "00ffdd5b88d985dde13508b3d0633fc879312825b4287310aa68447fba2480c6",
-  "md5": "12fb99d4069ffaf9a1f8b4caa451a6dc",
-  "size": 15741150,
-  "notes": "ترتيب الخصم: البوكس يمين والقيمة/نسبة شمال في كل الشاشات"
+  "latestVersion": "1.2.118",
+  "versionCode": 118,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.97-trial.exe",
+  "sha256": "9cb36eebb9d02e7c10261102a29fd828919d440381852e6c0342a9533e94f327",
+  "md5": "eb13a5a63ec27bf140404a382d9e1b96",
+  "size": 15745246,
+  "notes": "إعداد «السماح بالبيع بالسالب» في الإعدادات + صلاحية مستقلة + علامة «تحتاج مراجعة» على الفاتورة السالبة"
 }
