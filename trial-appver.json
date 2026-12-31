@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
   "channel": "trial",
-  "latestVersion": "1.2.107",
-  "versionCode": 107,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.93-trial.exe",
-  "sha256": "83646f3d492d079b0585eeca9378781a8da40c2b6216c617e45e41d9729b445f",
-  "md5": "12f60f6853f1f8b6b2a9c029002b9ef1",
-  "size": 15739614,
-  "notes": "المعاينة نافذة واحدة بس (مفيش معايتين ولا إكسين) + إصلاحات المرتجع والمسودة"
+  "latestVersion": "1.2.108",
+  "versionCode": 108,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.94-trial.exe",
+  "sha256": "95d24e030049dde5ce32bbb6be0ffac658a9a45ee071624eea3df91dce351a5b",
+  "md5": "19c466477df5a716f5d96c6c35b57a55",
+  "size": 15741150,
+  "notes": "عرض السعر: عمود الوحدة بالوحدة الافتراضية من كارت الصنف، أعمدة السعر/الخصم ما تتزاحمش، وأرقام لاتينية"
 }
