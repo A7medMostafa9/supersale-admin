@@ -1,11 +1,11 @@
 {
   "updated": "2027-01-01",
   "channel": "trial",
-  "latestVersion": "1.2.127",
-  "versionCode": 127,
-  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.102-trial.exe",
-  "sha256": "b7d894f5e853fc1a98241ee394ce171e6fbdc6a0692f25c9853123443b1223e8",
-  "md5": "fd300973ca38ff25e6ba938485dce91a",
+  "latestVersion": "1.2.128",
+  "versionCode": 128,
+  "downloadUrl": "https://a7medmostafa9.github.io/supersale-admin/trial-updates/SuperSaleUpdate-12.5.103-trial.exe",
+  "sha256": "46c5979c168c7acdf5daac202e5129f4cf67c4171ee79f2444c5f36d7f71ec4e",
+  "md5": "778a6ffa787796cf1ea707cc89864197",
   "size": 15742688,
-  "notes": "كشف الحساب الموحّد: شريط الملخص بقى ٤ كروت بالترتيب — الرصيد السابق (قبل تاريخ «من»)، مجموع مدين، مجموع دائن، الرصيد الحالي (السابق + مدين − دائن) — على الشاشة وفي بلوك الطباعة، والرصيد السابق بيتغيّر مع الفترة المختارة"
+  "notes": "عناوين التقارير مابقتش تقطع الوصف (سطر كامل أو سطرين بدل «...») + وصف أقصر في «تقارير أقساط العملاء» + عمود كشف الحساب في الإكسل بقى «الرصيد السابق» + أعمدة «الفرع»/«المخزن» في «أرصدة المخزون» اتوسّعت فبتظهر كاملة بدون سكرول أفقي عند 1366"
 }
